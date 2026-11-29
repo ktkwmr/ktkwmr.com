@@ -18,7 +18,7 @@ const T = {
 <p class="lead">This policy covers https://ktkwmr.com/ (the list of apps) and what all the apps on ktkwmr.com have in common. Each app also has its own privacy policy, which explains what the app does with the files you open (see “Each app” below). In short: the music, charts, and recordings you use in the apps stay on your device.</p>
 
 <h2 id="operator">1. Operator</h2>
-<p>ktkwmr (an individual). Questions: <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a>.</p>
+<p>ktkwmr (an individual). Questions: <a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> or <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a>.</p>
 
 <h2 id="files">2. Your files</h2>
 <p>The apps work inside your browser. The files you open, what you type, and what you record are processed on your device and are not uploaded. What an app saves in your browser (settings, recent songs) is listed in its own policy; you can remove it by clearing the site's data in your browser.</p>
@@ -68,7 +68,7 @@ ${APPS.map((a) => `  <li><a href="/${a.slug}/privacy/">${escapeHtml(a.name)}</a>
 <p class="lead">このポリシーは、https://ktkwmr.com/（アプリの一覧）と、ktkwmr.com のすべてのアプリに共通することについて説明します。各アプリにもそれぞれのプライバシーポリシーがあり、開いたファイルをアプリがどう扱うかはそちらに書いています（下の「各アプリ」）。要点は、アプリで使う曲・コード譜・録音は端末の外に出ないことです。</p>
 
 <h2 id="operator">1. 運営者</h2>
-<p>ktkwmr（個人）。お問い合わせは <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> へ。</p>
+<p>ktkwmr（個人）。お問い合わせはメール（<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>）か <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> へ。</p>
 
 <h2 id="files">2. あなたのファイル</h2>
 <p>アプリはブラウザの中で動きます。開いたファイル、入力した内容、録音した音は端末の中で処理し、アップロードしません。アプリがブラウザに保存するもの（設定・最近の曲など）は各アプリのポリシーに書いています。ブラウザでこのサイトのデータを削除すると消えます。</p>
