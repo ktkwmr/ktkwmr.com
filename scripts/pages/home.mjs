@@ -241,55 +241,9 @@ const PREVIEW = {
             </div>`,
 };
 
+// 並び順 = トップページ・ポリシーの一覧の順。人気のアプリを上に、関連するアプリを隣どうしに置く
+// （楽譜 → 歌・ボーカル → 音源で練習・制作 → コード・ギター・バンド）。アプリを足すときも、末尾ではなく関連するグループに入れる。
 export const APPS = [
-  {
-    slug: "chordtransposer",
-    name: "Chord Transposer",
-    en: {
-      tag: "Transpose",
-      lead: "Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.",
-      points: ["Sharps / flats notation switch", "Reads scanned PDFs and photos", "Preview, print, and save"],
-      guides: [["guide", "How to use"], ["transposition-basics", "Transposing chords: the basics"], ["capo-chart", "Capo chart"], ["key-chart", "Chords in every key"], ["sharps-and-flats", "Sharps or flats?"], ["chordpro", "The ChordPro format"], ["faq", "FAQ"]],
-    },
-    ja: {
-      tag: "移調",
-      lead: "コード譜を半音単位で移調。貼り付けたテキストのほか、TXT・PDF・画像ファイルも OCR で読み込めます。",
-      points: ["# / ♭ 表記の切り替え", "スキャン PDF や写真も読み込み", "プレビュー・印刷・保存"],
-      guides: [["guide", "使い方ガイド"], ["transposition-basics", "移調・転調の基礎"], ["capo-chart", "カポ位置の早見表"], ["key-chart", "キー別のコード表"], ["sharps-and-flats", "# と ♭ の使い分け"], ["chordpro", "ChordPro 形式の解説"], ["faq", "よくある質問"]],
-    },
-  },
-  {
-    slug: "setlistmetronome",
-    name: "Setlist Metronome",
-    en: {
-      tag: "Tempo",
-      lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
-      points: ["Switch songs with one tap", "8ths, 16ths, triplets, shuffle", "Accents and five sounds"],
-      guides: [["guide", "How to use"], ["tempo-markings", "Tempo markings and BPM"], ["time-signatures", "Time signatures explained"], ["shuffle-and-swing", "Shuffle and swing"], ["faq", "FAQ"]],
-    },
-    ja: {
-      tag: "テンポ",
-      lead: "セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。",
-      points: ["ワンタップで曲を切り替え", "8 分・16 分・3 連・シャッフル", "アクセントと 5 種類の音色"],
-      guides: [["guide", "使い方ガイド"], ["tempo-markings", "テンポ記号と BPM の目安"], ["time-signatures", "拍子の基本"], ["shuffle-and-swing", "シャッフルとハネのリズム"], ["faq", "よくある質問"]],
-    },
-  },
-  {
-    slug: "guitarchordfinder",
-    name: "Guitar Chord Finder",
-    en: {
-      tag: "Tunings",
-      lead: "Chord shapes for DADGAD, Open G, Drop D, and any custom tuning, in low, middle, and high positions.",
-      points: ["Tap a shape to hear it", "Name a chord from the frets", "Custom tunings"],
-      guides: [["guide", "How to use"], ["alternate-tunings", "Alternate tunings explained"], ["dadgad-chords", "DADGAD chords"], ["open-g-chords", "Open G chords"], ["open-d-and-drop-d-chords", "Drop D and Open D chords"], ["faq", "FAQ"]],
-    },
-    ja: {
-      tag: "チューニング",
-      lead: "DADGAD・オープン G・ドロップ D など、変則チューニングのコードの押さえ方をロー・ミドル・ハイの 3 ポジションで。",
-      points: ["タップで音を確認", "押さえた形からコード名を判定", "自由なチューニングにも対応"],
-      guides: [["guide", "使い方ガイド"], ["alternate-tunings", "変則チューニング入門"], ["dadgad-chords", "DADGAD のコード"], ["open-g-chords", "オープン G のコード"], ["open-d-and-drop-d-chords", "ドロップ D・オープン D のコード"], ["faq", "よくある質問"]],
-    },
-  },
   {
     slug: "sheetmusicplayer",
     name: "Sheet Music Player",
@@ -323,19 +277,35 @@ export const APPS = [
     },
   },
   {
-    slug: "looptrainer",
-    name: "Loop Trainer",
+    slug: "vocalharmonymaker",
+    name: "Vocal Harmony Maker",
     en: {
-      tag: "Practice",
-      lead: "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
-      points: ["50–150% speed, key ±6", "Loops snap to the detected beat", "Speeds up a little on every loop"],
-      guides: [["guide", "How to use"], ["learn-by-ear", "Learning by ear"], ["speed-up-practice", "Speeding up step by step"], ["change-key", "Changing the key"], ["faq", "FAQ"]],
+      tag: "Harmony",
+      lead: "Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.",
+      points: ["Upper / lower, 3rd / 5th", "Edit the chords, change the key", "Audio and video files; MP3 save"],
+      guides: [["guide", "How to use"], ["harmony", "Practicing harmonies"], ["chords-and-key", "Chords, tempo, and key change"], ["how-it-works", "How the harmony is made"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "練習",
-      lead: "手持ちの音源のキーとテンポを自由に変えて、好きな区間をループ再生。スロー再生でも音程は変わらないので、耳コピ・フレーズ練習に。",
-      points: ["速度 50〜150%・キー ±6", "検出した拍にループが吸着", "1 周ごとに少しずつ速く"],
-      guides: [["guide", "使い方ガイド"], ["learn-by-ear", "耳コピのやり方"], ["speed-up-practice", "少しずつ速くする練習法"], ["change-key", "キー変更の使い方"], ["faq", "よくある質問"]],
+      tag: "ハモリ",
+      lead: "曲のボーカルにハモリを付けます。AI でボーカルをブラウザの中で分離し、コードを推定して、3 度・5 度の上ハモ・下ハモを歌っている人の声のまま作成。練習用のガイド音つきです。",
+      points: ["上ハモ・下ハモ、3 度・5 度", "コードの修正・キー変更", "音声・動画ファイル、MP3 で保存"],
+      guides: [["guide", "使い方ガイド"], ["harmony", "ハモリの練習"], ["chords-and-key", "コード・テンポの推定とキーの変更"], ["how-it-works", "ボーカルからハモリを作る仕組み"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "karaoketrainer",
+    name: "Karaoke Trainer",
+    en: {
+      tag: "Karaoke",
+      lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
+      points: ["Vocal 0–100%", "Results with the parts that went off", "Key suggestion for your range (optional)"],
+      guides: [["guide", "How to use"], ["faq", "FAQ"]],
+    },
+    ja: {
+      tag: "カラオケ練習",
+      lead: "手持ちの曲を読み込むと、AI でボーカルを小さくでき、歌うと原曲のメロディに自分の音程が重なって表示されます。どこで高すぎた・低すぎたかが一目でわかります。歌いやすい音域を計測する機能もあり、キー変更にも対応。",
+      points: ["ボーカル 0〜100%", "ズレたところがわかる答え合わせ", "音域からおすすめキー（任意）"],
+      guides: [["guide", "使い方ガイド"], ["faq", "よくある質問"]],
     },
   },
   {
@@ -371,6 +341,22 @@ export const APPS = [
     },
   },
   {
+    slug: "looptrainer",
+    name: "Loop Trainer",
+    en: {
+      tag: "Practice",
+      lead: "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
+      points: ["50–150% speed, key ±6", "Loops snap to the detected beat", "Speeds up a little on every loop"],
+      guides: [["guide", "How to use"], ["learn-by-ear", "Learning by ear"], ["speed-up-practice", "Speeding up step by step"], ["change-key", "Changing the key"], ["faq", "FAQ"]],
+    },
+    ja: {
+      tag: "練習",
+      lead: "手持ちの音源のキーとテンポを自由に変えて、好きな区間をループ再生。スロー再生でも音程は変わらないので、耳コピ・フレーズ練習に。",
+      points: ["速度 50〜150%・キー ±6", "検出した拍にループが吸着", "1 周ごとに少しずつ速く"],
+      guides: [["guide", "使い方ガイド"], ["learn-by-ear", "耳コピのやり方"], ["speed-up-practice", "少しずつ速くする練習法"], ["change-key", "キー変更の使い方"], ["faq", "よくある質問"]],
+    },
+  },
+  {
     slug: "demotrackmaker",
     name: "Demo Track Maker",
     en: {
@@ -387,35 +373,51 @@ export const APPS = [
     },
   },
   {
-    slug: "karaoketrainer",
-    name: "Karaoke Trainer",
+    slug: "chordtransposer",
+    name: "Chord Transposer",
     en: {
-      tag: "Karaoke",
-      lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
-      points: ["Vocal 0–100%", "Results with the parts that went off", "Key suggestion for your range (optional)"],
-      guides: [["guide", "How to use"], ["faq", "FAQ"]],
+      tag: "Transpose",
+      lead: "Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.",
+      points: ["Sharps / flats notation switch", "Reads scanned PDFs and photos", "Preview, print, and save"],
+      guides: [["guide", "How to use"], ["transposition-basics", "Transposing chords: the basics"], ["capo-chart", "Capo chart"], ["key-chart", "Chords in every key"], ["sharps-and-flats", "Sharps or flats?"], ["chordpro", "The ChordPro format"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "カラオケ練習",
-      lead: "手持ちの曲を読み込むと、AI でボーカルを小さくでき、歌うと原曲のメロディに自分の音程が重なって表示されます。どこで高すぎた・低すぎたかが一目でわかります。歌いやすい音域を計測する機能もあり、キー変更にも対応。",
-      points: ["ボーカル 0〜100%", "ズレたところがわかる答え合わせ", "音域からおすすめキー（任意）"],
-      guides: [["guide", "使い方ガイド"], ["faq", "よくある質問"]],
+      tag: "移調",
+      lead: "コード譜を半音単位で移調。貼り付けたテキストのほか、TXT・PDF・画像ファイルも OCR で読み込めます。",
+      points: ["# / ♭ 表記の切り替え", "スキャン PDF や写真も読み込み", "プレビュー・印刷・保存"],
+      guides: [["guide", "使い方ガイド"], ["transposition-basics", "移調・転調の基礎"], ["capo-chart", "カポ位置の早見表"], ["key-chart", "キー別のコード表"], ["sharps-and-flats", "# と ♭ の使い分け"], ["chordpro", "ChordPro 形式の解説"], ["faq", "よくある質問"]],
     },
   },
   {
-    slug: "vocalharmonymaker",
-    name: "Vocal Harmony Maker",
+    slug: "guitarchordfinder",
+    name: "Guitar Chord Finder",
     en: {
-      tag: "Harmony",
-      lead: "Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.",
-      points: ["Upper / lower, 3rd / 5th", "Edit the chords, change the key", "Audio and video files; MP3 save"],
-      guides: [["guide", "How to use"], ["harmony", "Practicing harmonies"], ["chords-and-key", "Chords, tempo, and key change"], ["how-it-works", "How the harmony is made"], ["faq", "FAQ"]],
+      tag: "Tunings",
+      lead: "Chord shapes for DADGAD, Open G, Drop D, and any custom tuning, in low, middle, and high positions.",
+      points: ["Tap a shape to hear it", "Name a chord from the frets", "Custom tunings"],
+      guides: [["guide", "How to use"], ["alternate-tunings", "Alternate tunings explained"], ["dadgad-chords", "DADGAD chords"], ["open-g-chords", "Open G chords"], ["open-d-and-drop-d-chords", "Drop D and Open D chords"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "ハモリ",
-      lead: "曲のボーカルにハモリを付けます。AI でボーカルをブラウザの中で分離し、コードを推定して、3 度・5 度の上ハモ・下ハモを歌っている人の声のまま作成。練習用のガイド音つきです。",
-      points: ["上ハモ・下ハモ、3 度・5 度", "コードの修正・キー変更", "音声・動画ファイル、MP3 で保存"],
-      guides: [["guide", "使い方ガイド"], ["harmony", "ハモリの練習"], ["chords-and-key", "コード・テンポの推定とキーの変更"], ["how-it-works", "ボーカルからハモリを作る仕組み"], ["faq", "よくある質問"]],
+      tag: "チューニング",
+      lead: "DADGAD・オープン G・ドロップ D など、変則チューニングのコードの押さえ方をロー・ミドル・ハイの 3 ポジションで。",
+      points: ["タップで音を確認", "押さえた形からコード名を判定", "自由なチューニングにも対応"],
+      guides: [["guide", "使い方ガイド"], ["alternate-tunings", "変則チューニング入門"], ["dadgad-chords", "DADGAD のコード"], ["open-g-chords", "オープン G のコード"], ["open-d-and-drop-d-chords", "ドロップ D・オープン D のコード"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "setlistmetronome",
+    name: "Setlist Metronome",
+    en: {
+      tag: "Tempo",
+      lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
+      points: ["Switch songs with one tap", "8ths, 16ths, triplets, shuffle", "Accents and five sounds"],
+      guides: [["guide", "How to use"], ["tempo-markings", "Tempo markings and BPM"], ["time-signatures", "Time signatures explained"], ["shuffle-and-swing", "Shuffle and swing"], ["faq", "FAQ"]],
+    },
+    ja: {
+      tag: "テンポ",
+      lead: "セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。",
+      points: ["ワンタップで曲を切り替え", "8 分・16 分・3 連・シャッフル", "アクセントと 5 種類の音色"],
+      guides: [["guide", "使い方ガイド"], ["tempo-markings", "テンポ記号と BPM の目安"], ["time-signatures", "拍子の基本"], ["shuffle-and-swing", "シャッフルとハネのリズム"], ["faq", "よくある質問"]],
     },
   },
 ];
