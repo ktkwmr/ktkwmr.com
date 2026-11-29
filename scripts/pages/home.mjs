@@ -35,6 +35,8 @@ const ICON = {
     '<g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A6.5 6.5 0 1 1 14 7.5"/><path d="M11.6 4.9l2.8 2.6-2.8 2.6"/></g><path d="M12 10.8v6.4l5-3.2z" fill="#fff"/>',
   vocalladder:
     '<path d="M3.5 23.5H9V18H14.5V12.5H20V7H24.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.1" cy="20.6" r="1.8" fill="#fff"/><circle cx="11.6" cy="15.1" r="1.8" fill="#fff"/><circle cx="17.1" cy="9.6" r="1.8" fill="#fff"/><circle cx="22.4" cy="4.1" r="1.8" fill="#fff"/>',
+  partpracticeplayer:
+    '<path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/>',
   notenamer:
     '<path d="M5 6.5h18M5 9.5h18M5 12.5h18" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M16.3 3.6v8.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="14.4" cy="12.6" rx="2.3" ry="1.7" transform="rotate(-20 14.4 12.6)" fill="#fff"/><path d="M14 16.1l1.7 2h5.5a1.5 1.5 0 0 1 1.5 1.5v2.9a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-2.9a1.5 1.5 0 0 1 1.5-1.5h5.5z" fill="#fff"/><path d="M8.4 21.1h2.6M12.7 21.1h2.6M17 21.1h2.6" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>',
   demotrackmaker:
@@ -129,6 +131,15 @@ const PREVIEW = {
                 <g font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle"><text x="36" y="70" fill="#fff">R</text><text x="52" y="52">3</text><text x="84" y="34">R</text></g>
               </svg>
               <div class="pv-tunings"><span class="chip on">DADGAD</span><span class="chip">Open G</span><span class="chip">Drop D</span></div>
+            </div>`,
+  // A choral score split into parts: your part (alto) loud, the others soft
+  partpracticeplayer: `
+            <div class="pv-parts" aria-hidden="true">
+              <div class="pv-part"><b>S</b><span><i style="width:26%"></i></span></div>
+              <div class="pv-part on"><b>A</b><span><i style="width:100%"></i></span></div>
+              <div class="pv-part"><b>T</b><span><i style="width:26%"></i></span></div>
+              <div class="pv-part"><b>B</b><span><i style="width:26%"></i></span></div>
+              <div class="pv-part acc"><b>𝄞𝄢</b><span><i style="width:34%"></i></span></div>
             </div>`,
   // A photo of a score is read, then played with a cursor moving along the staff
   sheetmusicplayer: `
@@ -250,13 +261,13 @@ export const APPS = [
     en: {
       tag: "Play",
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
-      points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "PC (Chrome / Edge)"],
+      points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "Phones and computers"],
       guides: [["guide", "How to use"], ["photo-tips", "Photo tips for sheet music"], ["fix-errors", "Fixing reading mistakes"], ["tempo-markings", "Tempo markings and BPM"], ["musicxml", "What is MusicXML?"], ["what-is-omr", "How music recognition works"], ["faq", "FAQ"]],
     },
     ja: {
       tag: "再生",
       lead: "楽譜を写真に撮るか、画像・PDF を開くと、ブラウザの中で音符を読み取って再生。五線の上をカーソルが進みます。",
-      points: ["テンポは楽譜から読み取り、変更も可", "間違いはピアノロールで修正", "PC（Chrome・Edge）"],
+      points: ["テンポは楽譜から読み取り、変更も可", "間違いはピアノロールで修正", "スマホ・PC 対応"],
       guides: [["guide", "使い方ガイド"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["tempo-markings", "速度記号と BPM の一覧"], ["musicxml", "MusicXML とは"], ["what-is-omr", "楽譜を読み取る仕組み（OMR）"], ["faq", "よくある質問"]],
     },
   },
@@ -274,6 +285,22 @@ export const APPS = [
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "partpracticeplayer",
+    name: "Part Practice Player",
+    en: {
+      tag: "Choir",
+      lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
+      points: ["Mine louder / only / all but mine", "Speed 50–150%, loops, Do Re Mi on your part", "Phones and computers; MP3 for your choir"],
+      guides: [["guide", "How to use"], ["learn-your-part", "How to learn your choir part"], ["faq", "FAQ"]],
+    },
+    ja: {
+      tag: "合唱・音取り",
+      lead: "合唱の楽譜を撮るだけで音取り音源に。自分のパートを選ぶと大きく、ほかを小さく鳴らします（自分のみ・自分以外も）。1 段の 2 声部も分け、ピアノは伴奏としてあり・なしを切り替えられます。",
+      points: ["自分を強調・自分のみ・自分以外", "速さ 50〜150%・ループ・自分のパートにドレミ", "スマホ・PC 対応、MP3 で仲間に共有"],
+      guides: [["guide", "使い方ガイド"], ["learn-your-part", "合唱の音取りのやり方"], ["faq", "よくある質問"]],
     },
   },
   {
@@ -615,6 +642,14 @@ export const CSS = `
     .pv-finder svg text { fill: currentColor; }
     .pv-tunings { display: grid; gap: 6px; }
     .pv-player { display: grid; justify-items: center; gap: 12px; }
+    .pv-parts { display: grid; gap: 7px; width: 220px; max-width: 100%; }
+    .pv-part { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 8px; }
+    .pv-part b { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+    .pv-part span { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+    .pv-part i { display: block; height: 100%; border-radius: 4px; background: var(--line-strong); }
+    .pv-part.on b { color: var(--ink); }
+    .pv-part.on i { background: var(--ink); }
+    .pv-part.acc b { font-family: var(--sans); font-weight: 400; }
     .pv-sheet { width: 252px; max-width: 100%; height: auto; overflow: visible; }
     .pv-cursor { fill: var(--ink); opacity: .55; animation: play 4s linear infinite; }
     @keyframes play { 0% { transform: translateX(0); } 90%, 100% { transform: translateX(104px); } }
