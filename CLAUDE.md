@@ -10,7 +10,7 @@ https://ktkwmr.com/ のトップページ（アプリ一覧）と、ドメイン
 - ドメイン: `ktkwmr.com` / 言語: en（既定）+ ja（`/ja/`）
 - Worker 名: `ktkwmr-home` / ルート: `ktkwmr.com/*`（各アプリの `ktkwmr.com/<slug>*` のほうが具体的なので、そちらが優先される）
 - Cloudflare Web Analytics token: `5c53079cb9a64d819d1ca53e8533ca63`（全アプリ共通のサイト）
-- 運営者: ktkwmr / 問い合わせ: 各アプリの GitHub Issues
+- 運営者: ktkwmr / 問い合わせ: ktkwmrdev@gmail.com（公開用）・各アプリの GitHub Issues
 
 ## ルール
 - Google AdSense（パブリッシャー ID `pub-5703073140543525`）: `public/ads.txt` と、トップページの `<head>` の確認用 meta（`google-adsense-account`、`home.mjs`）。広告のコード（`adsbygoogle.js`）はここには入れない（広告はアプリの画面にだけ出す。ポリシーにはアプリ名を書かず「一部のアプリ」とする）。
