@@ -752,6 +752,8 @@ export function renderHome(lang) {
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <title>${escapeHtml(ui.title)}</title>
   <meta name="description" content="${escapeHtml(ui.description)}" />
+  <!-- Google AdSense: verifies the site ktkwmr.com for the account. No ads are shown on this page (only the ad code loads ads, and it is only in some apps) -->
+  <meta name="google-adsense-account" content="ca-pub-5703073140543525" />
   <link rel="canonical" href="${url}" />
   <link rel="alternate" hreflang="en" href="${ORIGIN}${HOME_PATH.en}" />
   <link rel="alternate" hreflang="ja" href="${ORIGIN}${HOME_PATH.ja}" />

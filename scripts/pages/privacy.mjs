@@ -38,12 +38,12 @@ const T = {
 <p>Some apps also download libraries or an AI model from other hosts (such as jsDelivr or Hugging Face). Each app's policy lists them. Your files are not sent with them.</p>
 
 <h2 id="cookies">4. Cookies</h2>
-<p>The site uses cookies only for analytics:</p>
+<p>The site uses cookies for analytics (and, in some apps, for ads; see below):</p>
 <ul>
   <li><b>Your choice in the cookie banner</b> (set by Cloudflare Zaraz when you choose), so the banner is not shown again. One choice applies to every app on ktkwmr.com.</li>
   <li><b>A random ID for Google Analytics</b>, only if you choose “Accept all”, to count returning visits. It does not contain your name or other personal details.</li>
 </ul>
-<p>You can change your choice at any time from “Cookie settings” at the bottom of each page. There are no ads.</p>
+<p>You can change your choice at any time from “Cookie settings” at the bottom of each page. Some apps show ads from Google AdSense on the app screen, and Google and its partners set cookies for them. Each app's policy (below) says whether the app shows ads. This page shows no ads.</p>
 
 <h2 id="analytics">5. Analytics</h2>
 <p>Page views are counted with <b>Cloudflare Web Analytics</b>, without cookies and without tracking visitors across sites.</p>
@@ -57,7 +57,7 @@ ${APPS.map((a) => `  <li><a href="/${a.slug}/privacy/">${escapeHtml(a.name)}</a>
 
 <h2 id="changes">7. Changes</h2>
 <p>We may update this policy when the site changes. The updated policy applies from the time it is posted here.</p>
-<p>Effective: November 28, 2026</p>
+<p>Effective: November 28, 2026 (last updated: November 29, 2026)</p>
 `,
   },
   ja: {
@@ -88,12 +88,12 @@ ${APPS.map((a) => `  <li><a href="/${a.slug}/privacy/">${escapeHtml(a.name)}</a>
 <p>アプリによっては、ライブラリや AI モデルをほかのホスト（jsDelivr・Hugging Face など）からダウンロードします。各アプリのポリシーに書いています。ファイルの内容は送りません。</p>
 
 <h2 id="cookies">4. Cookie</h2>
-<p>アクセス解析のためだけに Cookie を使います。</p>
+<p>アクセス解析のために Cookie を使います（一部のアプリでは広告にも。下記）。</p>
 <ul>
   <li><b>Cookie のバナーでの選択：</b>選んだときに Cloudflare Zaraz が保存し、バナーを再び出さないようにします。1 回の選択が ktkwmr.com のすべてのアプリに効きます。</li>
   <li><b>Google アナリティクス用のランダムな ID：</b>「すべて同意」を選んだ場合のみ。再訪を数えるためのもので、氏名などの個人の情報は含みません。</li>
 </ul>
-<p>選択は、各ページの下にある「Cookie の設定」からいつでも変えられます。広告はありません。</p>
+<p>選択は、各ページの下にある「Cookie の設定」からいつでも変えられます。一部のアプリは、アプリの画面に Google AdSense の広告を表示し、Google とそのパートナーが広告用の Cookie を保存します。広告を表示するかどうかは各アプリのポリシー（下記）に書いています。このページには広告はありません。</p>
 
 <h2 id="analytics">5. アクセス解析</h2>
 <p>ページの閲覧数は <b>Cloudflare Web Analytics</b> で、Cookie を使わず、サイトをまたいだ追跡もせずに数えています。</p>
@@ -107,7 +107,7 @@ ${APPS.map((a) => `  <li><a href="/${a.slug}/ja/privacy/">${escapeHtml(a.name)}<
 
 <h2 id="changes">7. 改定</h2>
 <p>サイトの変更に合わせて、本ポリシーを改定することがあります。改定後のポリシーは、このページに掲載した時点から適用されます。</p>
-<p>制定日：2026 年 11 月 28 日</p>
+<p>制定日：2026 年 11 月 28 日（最終改定日：2026 年 11 月 29 日）</p>
 `,
   },
 };
