@@ -37,6 +37,8 @@ const ICON = {
     '<path d="M3.5 23.5H9V18H14.5V12.5H20V7H24.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.1" cy="20.6" r="1.8" fill="#fff"/><circle cx="11.6" cy="15.1" r="1.8" fill="#fff"/><circle cx="17.1" cy="9.6" r="1.8" fill="#fff"/><circle cx="22.4" cy="4.1" r="1.8" fill="#fff"/>',
   partpracticeplayer:
     '<path d="M6 8.5h16M6 19.5h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/><path d="M6 14h16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="10.5" cy="8.5" r="2" fill="#fff" fill-opacity=".45"/><circle cx="17" cy="14" r="2.9" fill="#fff"/><circle cx="13" cy="19.5" r="2" fill="#fff" fill-opacity=".45"/>',
+  sheetmusicharmonizer:
+    '<path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/>',
   notenamer:
     '<path d="M5 6.5h18M5 9.5h18M5 12.5h18" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M16.3 3.6v8.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="14.4" cy="12.6" rx="2.3" ry="1.7" transform="rotate(-20 14.4 12.6)" fill="#fff"/><path d="M14 16.1l1.7 2h5.5a1.5 1.5 0 0 1 1.5 1.5v2.9a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-2.9a1.5 1.5 0 0 1 1.5-1.5h5.5z" fill="#fff"/><path d="M8.4 21.1h2.6M12.7 21.1h2.6M17 21.1h2.6" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>',
   demotrackmaker:
@@ -131,6 +133,30 @@ const PREVIEW = {
                 <g font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle"><text x="36" y="70" fill="#fff">R</text><text x="52" y="52">3</text><text x="84" y="34">R</text></g>
               </svg>
               <div class="pv-tunings"><span class="chip on">DADGAD</span><span class="chip">Open G</span><span class="chip">Drop D</span></div>
+            </div>`,
+  // A photo of a melody, then the same melody (grey) with a harmony part added above it (3rd above, framed) and chords on top
+  sheetmusicharmonizer: `
+            <div class="pv-player" aria-hidden="true">
+              <svg class="pv-sheet" viewBox="0 0 252 104">
+                <g transform="rotate(-7 38 52)">
+                  <rect x="6" y="14" width="64" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                  <g stroke="#a3a3a3" stroke-width=".8"><path d="M14 30h48M14 34h48M14 38h48M14 42h48M14 46h48"/><path d="M14 62h48M14 66h48M14 70h48M14 74h48M14 78h48"/></g>
+                  <g fill="#000"><circle cx="22" cy="46" r="2"/><circle cx="30" cy="46" r="2"/><circle cx="38" cy="38" r="2"/><circle cx="46" cy="38" r="2"/><circle cx="54" cy="36" r="2"/><circle cx="22" cy="70" r="2"/><circle cx="32" cy="72" r="2"/><circle cx="42" cy="68" r="2"/><circle cx="52" cy="74" r="2"/></g>
+                </g>
+                <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M2 14V4h10M76 4h10v10M2 90v10h10M76 100h10V90"/></g>
+                <path d="M94 52h12M101 46l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="middle">
+                  <g font-weight="700" fill="#000"><text x="146" y="14">C</text><text x="178" y="14">F</text><text x="210" y="14">C</text><text x="242" y="14">G</text></g>
+                  <rect x="116" y="20" width="136" height="26" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                  <path d="M132 27.0h114M132 29.4h114M132 31.8h114M132 34.2h114M132 36.6h114" stroke="#000" stroke-width="0.9"/>
+                  <g fill="#000"><ellipse cx="146" cy="33.0" rx="3.4" ry="2.4" transform="rotate(-20 146 33.0)"/><ellipse cx="162" cy="33.0" rx="3.4" ry="2.4" transform="rotate(-20 162 33.0)"/><ellipse cx="178" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 178 28.2)"/><ellipse cx="194" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 194 28.2)"/><ellipse cx="210" cy="27.0" rx="3.4" ry="2.4" transform="rotate(-20 210 27.0)"/><ellipse cx="226" cy="27.0" rx="3.4" ry="2.4" transform="rotate(-20 226 27.0)"/><ellipse cx="242" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 242 28.2)"/></g>
+                  <text x="124" y="36" fill="#000" font-weight="700">+</text>
+                  <path d="M132 62.0h114M132 64.4h114M132 66.8h114M132 69.2h114M132 71.6h114" stroke="#bdbdbd" stroke-width="0.7"/>
+                  <g fill="#8a8a8a"><ellipse cx="146" cy="71.6" rx="3" ry="2.1" transform="rotate(-20 146 71.6)"/><ellipse cx="162" cy="71.6" rx="3" ry="2.1" transform="rotate(-20 162 71.6)"/><ellipse cx="178" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 178 66.8)"/><ellipse cx="194" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 194 66.8)"/><ellipse cx="210" cy="65.6" rx="3" ry="2.1" transform="rotate(-20 210 65.6)"/><ellipse cx="226" cy="65.6" rx="3" ry="2.1" transform="rotate(-20 226 65.6)"/><ellipse cx="242" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 242 66.8)"/></g>
+                </g>
+                <rect class="pv-cursor" x="137" y="2" width="3" height="96" rx="1.5"/>
+              </svg>
+              <div class="pv-controls"><span class="chip on">&#8593;3</span><span class="chip">&#8595;3</span><span class="chip">&#8595;6</span><span class="chip">&#9654;</span></div>
             </div>`,
   // A choral score split into parts: your part (alto) loud, the others soft
   partpracticeplayer: `
@@ -322,6 +348,22 @@ export const APPS = [
       lead: "合唱の楽譜を撮るだけで音取り音源に。自分のパートを選ぶと大きく、ほかを小さく鳴らします（自分のみ・自分以外も）。1 段の 2 声部も分け、ピアノは伴奏としてあり・なしを切り替えられます。",
       points: ["自分を強調・自分のみ・自分以外", "テンポ変更・ループ・自分のパートにドレミ", "スマホ・PC 対応、MP3 で仲間に共有"],
       guides: [["guide", "使い方ガイド"], ["learn-your-part", "合唱の音取りのやり方"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "sheetmusicharmonizer",
+    name: "Sheet Music Harmonizer",
+    en: {
+      tag: "Harmony",
+      lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
+      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
+      guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
+    },
+    ja: {
+      tag: "ハモリ・楽譜",
+      lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
+      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
+      guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
     },
   },
   {
