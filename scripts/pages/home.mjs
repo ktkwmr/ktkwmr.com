@@ -134,7 +134,7 @@ const PREVIEW = {
               </svg>
               <div class="pv-tunings"><span class="chip on">DADGAD</span><span class="chip">Open G</span><span class="chip">Drop D</span></div>
             </div>`,
-  // A photo of a melody, then the same melody with a harmony part added under it and chords above
+  // A photo of a melody, then the same melody (grey) with a harmony part added above it (3rd above, framed) and chords on top
   sheetmusicharmonizer: `
             <div class="pv-player" aria-hidden="true">
               <svg class="pv-sheet" viewBox="0 0 252 104">
@@ -147,12 +147,12 @@ const PREVIEW = {
                 <path d="M94 52h12M101 46l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="middle">
                   <g font-weight="700" fill="#000"><text x="146" y="14">C</text><text x="178" y="14">F</text><text x="210" y="14">C</text><text x="242" y="14">G</text></g>
-                  <path d="M132 24.0h114M132 26.4h114M132 28.8h114M132 31.2h114M132 33.6h114" stroke="#bdbdbd" stroke-width="0.7"/>
-                  <g fill="#8a8a8a"><ellipse cx="146" cy="33.6" rx="3" ry="2.1" transform="rotate(-20 146 33.6)"/><ellipse cx="162" cy="33.6" rx="3" ry="2.1" transform="rotate(-20 162 33.6)"/><ellipse cx="178" cy="28.8" rx="3" ry="2.1" transform="rotate(-20 178 28.8)"/><ellipse cx="194" cy="28.8" rx="3" ry="2.1" transform="rotate(-20 194 28.8)"/><ellipse cx="210" cy="27.6" rx="3" ry="2.1" transform="rotate(-20 210 27.6)"/><ellipse cx="226" cy="27.6" rx="3" ry="2.1" transform="rotate(-20 226 27.6)"/><ellipse cx="242" cy="28.8" rx="3" ry="2.1" transform="rotate(-20 242 28.8)"/></g>
-                  <rect x="116" y="50" width="136" height="26" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
-                  <path d="M132 57.0h114M132 59.4h114M132 61.8h114M132 64.2h114M132 66.6h114" stroke="#000" stroke-width="0.9"/>
-                  <g fill="#000"><ellipse cx="146" cy="69.0" rx="3.4" ry="2.4" transform="rotate(-20 146 69.0)"/><ellipse cx="162" cy="69.0" rx="3.4" ry="2.4" transform="rotate(-20 162 69.0)"/><ellipse cx="178" cy="64.2" rx="3.4" ry="2.4" transform="rotate(-20 178 64.2)"/><ellipse cx="194" cy="64.2" rx="3.4" ry="2.4" transform="rotate(-20 194 64.2)"/><ellipse cx="210" cy="63.0" rx="3.4" ry="2.4" transform="rotate(-20 210 63.0)"/><ellipse cx="226" cy="63.0" rx="3.4" ry="2.4" transform="rotate(-20 226 63.0)"/><ellipse cx="242" cy="64.2" rx="3.4" ry="2.4" transform="rotate(-20 242 64.2)"/></g>
-                  <text x="124" y="66" fill="#000" font-weight="700">+</text>
+                  <rect x="116" y="20" width="136" height="26" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                  <path d="M132 27.0h114M132 29.4h114M132 31.8h114M132 34.2h114M132 36.6h114" stroke="#000" stroke-width="0.9"/>
+                  <g fill="#000"><ellipse cx="146" cy="33.0" rx="3.4" ry="2.4" transform="rotate(-20 146 33.0)"/><ellipse cx="162" cy="33.0" rx="3.4" ry="2.4" transform="rotate(-20 162 33.0)"/><ellipse cx="178" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 178 28.2)"/><ellipse cx="194" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 194 28.2)"/><ellipse cx="210" cy="27.0" rx="3.4" ry="2.4" transform="rotate(-20 210 27.0)"/><ellipse cx="226" cy="27.0" rx="3.4" ry="2.4" transform="rotate(-20 226 27.0)"/><ellipse cx="242" cy="28.2" rx="3.4" ry="2.4" transform="rotate(-20 242 28.2)"/></g>
+                  <text x="124" y="36" fill="#000" font-weight="700">+</text>
+                  <path d="M132 62.0h114M132 64.4h114M132 66.8h114M132 69.2h114M132 71.6h114" stroke="#bdbdbd" stroke-width="0.7"/>
+                  <g fill="#8a8a8a"><ellipse cx="146" cy="71.6" rx="3" ry="2.1" transform="rotate(-20 146 71.6)"/><ellipse cx="162" cy="71.6" rx="3" ry="2.1" transform="rotate(-20 162 71.6)"/><ellipse cx="178" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 178 66.8)"/><ellipse cx="194" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 194 66.8)"/><ellipse cx="210" cy="65.6" rx="3" ry="2.1" transform="rotate(-20 210 65.6)"/><ellipse cx="226" cy="65.6" rx="3" ry="2.1" transform="rotate(-20 226 65.6)"/><ellipse cx="242" cy="66.8" rx="3" ry="2.1" transform="rotate(-20 242 66.8)"/></g>
                 </g>
                 <rect class="pv-cursor" x="137" y="2" width="3" height="96" rx="1.5"/>
               </svg>
@@ -356,13 +356,13 @@ export const APPS = [
     en: {
       tag: "Harmony",
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
-      points: ["3rd above / below, 6th below, 3 voices", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
+      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
       guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
     },
     ja: {
       tag: "ハモリ・楽譜",
       lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
-      points: ["3度上・3度下・6度下・3声", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
+      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
       guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
     },
   },
