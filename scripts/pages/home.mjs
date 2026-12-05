@@ -317,7 +317,7 @@ export const TAGS = {
   band: { en: "Band", ja: "バンド" },
   live: { en: "Live", ja: "ライブ" },
   recording: { en: "Recording", ja: "録音" },
-  songwriting: { en: "Songwriting", ja: "作曲・宅録" },
+  songwriting: { en: "Songwriting", ja: "作曲" },
 };
 
 // 並び順 = トップページ・ポリシーの一覧の順。人気のアプリを上に、関連するアプリを隣どうしに置く
