@@ -303,7 +303,6 @@ const PREVIEW = {
 // Each app gets 1–4 of them in APPS (`tags`), shown on its card. Pick from two sides:
 // what you start from (sheet music / your audio) and what you want to do or who it is for.
 // Add a new tag only when it fits two or more apps or names a clear purpose (e.g. live), and keep the list short.
-// `tag` in en/ja is a different thing: a one-word summary of the app, shown in the card's header.
 export const TAGS = {
   sheet: { en: "Sheet music", ja: "楽譜" },
   audio: { en: "Audio files", ja: "音源" },
@@ -328,13 +327,11 @@ export const APPS = [
     name: "Sheet Music Player",
     tags: ["sheet"],
     en: {
-      tag: "Play",
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
       points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "Phones and computers"],
       guides: [["guide", "How to use"], ["photo-tips", "Photo tips for sheet music"], ["fix-errors", "Fixing reading mistakes"], ["tempo-markings", "Tempo markings and BPM"], ["musicxml", "What is MusicXML?"], ["what-is-omr", "How music recognition works"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "再生",
       lead: "楽譜を写真に撮るか、画像・PDF を開くと、ブラウザの中で音符を読み取って再生。五線の上をカーソルが進みます。",
       points: ["テンポは楽譜から読み取り、変更も可", "間違いはピアノロールで修正", "スマホ・PC 対応"],
       guides: [["guide", "使い方ガイド"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["tempo-markings", "速度記号と BPM の一覧"], ["musicxml", "MusicXML とは"], ["what-is-omr", "楽譜を読み取る仕組み（OMR）"], ["faq", "よくある質問"]],
@@ -345,13 +342,11 @@ export const APPS = [
     name: "Note Namer",
     tags: ["sheet", "notenames"],
     en: {
-      tag: "Note names",
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
       guides: [["guide", "How to use"], ["note-name-chart", "Note name chart"], ["reading-notes", "Reading notes on the staff"], ["sharps-and-flats", "Sharps, flats, and key signatures"], ["photo-tips", "Photo tips for sheet music"], ["fix-errors", "Fixing reading mistakes"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "音名",
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["faq", "よくある質問"]],
@@ -362,13 +357,11 @@ export const APPS = [
     name: "Part Practice Player",
     tags: ["sheet", "choir", "singing", "notenames"],
     en: {
-      tag: "Choir",
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
       points: ["Mine louder / only / all but mine", "Slow it down, loop measures, Do Re Mi on your part", "Phones and computers; MP3 for your choir"],
       guides: [["guide", "How to use"], ["learn-your-part", "How to learn your choir part"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "合唱・音取り",
       lead: "合唱の楽譜を撮るだけで音取り音源に。自分のパートを選ぶと大きく、ほかを小さく鳴らします（自分のみ・自分以外も）。1 段の 2 声部も分け、ピアノは伴奏としてあり・なしを切り替えられます。",
       points: ["自分を強調・自分のみ・自分以外", "テンポ変更・ループ・自分のパートにドレミ", "スマホ・PC 対応、MP3 で仲間に共有"],
       guides: [["guide", "使い方ガイド"], ["learn-your-part", "合唱の音取りのやり方"], ["faq", "よくある質問"]],
@@ -379,13 +372,11 @@ export const APPS = [
     name: "Sheet Music Harmonizer",
     tags: ["sheet", "harmony", "chords", "key"],
     en: {
-      tag: "Harmony",
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
       points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
       guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "ハモリ・楽譜",
       lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
       points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
       guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
@@ -396,13 +387,11 @@ export const APPS = [
     name: "Vocal Harmony Maker",
     tags: ["audio", "harmony", "singing", "key"],
     en: {
-      tag: "Harmony",
       lead: "Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.",
       points: ["Upper / lower, 3rd / 5th", "Edit the chords, change the key", "Audio and video files; MP3 save"],
       guides: [["guide", "How to use"], ["harmony", "Practicing harmonies"], ["chords-and-key", "Chords, tempo, and key change"], ["how-it-works", "How the harmony is made"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "ハモリ",
       lead: "曲のボーカルにハモリを付けます。AI でボーカルをブラウザの中で分離し、コードを推定して、3 度・5 度の上ハモ・下ハモを歌っている人の声のまま作成。練習用のガイド音つきです。",
       points: ["上ハモ・下ハモ、3 度・5 度", "コードの修正・キー変更", "音声・動画ファイル、MP3 で保存"],
       guides: [["guide", "使い方ガイド"], ["harmony", "ハモリの練習"], ["chords-and-key", "コード・テンポの推定とキーの変更"], ["how-it-works", "ボーカルからハモリを作る仕組み"], ["faq", "よくある質問"]],
@@ -413,13 +402,11 @@ export const APPS = [
     name: "Karaoke Trainer",
     tags: ["audio", "singing", "key"],
     en: {
-      tag: "Karaoke",
       lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
       points: ["Vocal 0–100%", "Results with the parts that went off", "Key suggestion for your range (optional)"],
       guides: [["guide", "How to use"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "カラオケ練習",
       lead: "手持ちの曲を読み込むと、AI でボーカルを小さくでき、歌うと原曲のメロディに自分の音程が重なって表示されます。どこで高すぎた・低すぎたかが一目でわかります。歌いやすい音域を計測する機能もあり、キー変更にも対応。",
       points: ["ボーカル 0〜100%", "ズレたところがわかる答え合わせ", "音域からおすすめキー（任意）"],
       guides: [["guide", "使い方ガイド"], ["faq", "よくある質問"]],
@@ -430,13 +417,11 @@ export const APPS = [
     name: "Vocal Ladder",
     tags: ["singing", "choir"],
     en: {
-      tag: "Warm-up",
       lead: "A piano accompanist for vocal warm-ups: it plays an exercise such as Do-Re-Mi-Fa-Sol-Fa-Mi-Re-Do and moves it up a half step at a time, from the key you start on to the key you end on.",
       points: ["Built-in and your own patterns", "Practice sets that play straight through", "Share sets as a file"],
       guides: [["guide", "How to use"], ["patterns", "Writing your own patterns"], ["warmup-scales", "Warm-up scales and your range"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "発声練習",
       lead: "発声練習のピアノ伴奏を自動で。ドレミファソファミレドなどの練習を、開始のキーから終了のキーまで半音ずつ上げながら弾きます。",
       points: ["基本のパターンとオリジナル", "練習セットを続けて再生", "セットをファイルで共有"],
       guides: [["guide", "使い方ガイド"], ["patterns", "練習パターンの書き方"], ["warmup-scales", "発声練習の音階と音域の決め方"], ["faq", "よくある質問"]],
@@ -447,13 +432,11 @@ export const APPS = [
     name: "Band Stem Mixer",
     tags: ["audio", "band", "ear", "key"],
     en: {
-      tag: "Stems",
       lead: "Split a band song into vocals, drums, bass, and other with AI, right in your browser, then mute, solo, and mix the parts to practice along. It can also change the key. Audio and video files.",
       points: ["Mute, solo, fader; save as MP3", "Key change (all but drums)", "No upload; best on a PC"],
       guides: [["guide", "How to use"], ["minus-one", "Practicing with your part removed"], ["learn-by-ear", "Hearing the bass and drums clearly"], ["key-change", "Changing the key"], ["how-it-works", "How AI separation works"], ["better-results", "Tips for better separation"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "パート分離",
       lead: "バンドの曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。パートごとにミュート・ソロ・音量を変えて練習できます。キーの変更も。音声ファイルと動画に対応。",
       points: ["ミュート・ソロ・音量、MP3 で保存", "キー変更（ドラム以外）", "アップロードなし・PC 推奨"],
       guides: [["guide", "使い方ガイド"], ["minus-one", "自分のパートを消して練習する"], ["learn-by-ear", "ベースとドラムを聞き取る"], ["key-change", "曲のキーを変える"], ["how-it-works", "AI 音源分離の仕組み"], ["better-results", "うまく分離するコツ"], ["faq", "よくある質問"]],
@@ -464,13 +447,11 @@ export const APPS = [
     name: "Loop Trainer",
     tags: ["audio", "ear", "key"],
     en: {
-      tag: "Practice",
       lead: "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
       points: ["50–150% speed, key ±6", "Loops snap to the detected beat", "Speeds up a little on every loop"],
       guides: [["guide", "How to use"], ["learn-by-ear", "Learning by ear"], ["speed-up-practice", "Speeding up step by step"], ["change-key", "Changing the key"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "練習",
       lead: "手持ちの音源のキーとテンポを自由に変えて、好きな区間をループ再生。スロー再生でも音程は変わらないので、耳コピ・フレーズ練習に。",
       points: ["速度 50〜150%・キー ±6", "検出した拍にループが吸着", "1 周ごとに少しずつ速く"],
       guides: [["guide", "使い方ガイド"], ["learn-by-ear", "耳コピのやり方"], ["speed-up-practice", "少しずつ速くする練習法"], ["change-key", "キー変更の使い方"], ["faq", "よくある質問"]],
@@ -481,13 +462,11 @@ export const APPS = [
     name: "Demo Track Maker",
     tags: ["songwriting", "chords", "guitar"],
     en: {
-      tag: "Demo",
       lead: "Type a chord progression and get bass, piano and drums that vary like a real band, then record your voice or guitar on top to make a demo of your song. Effects, and export to WAV, MP3, MIDI or a project file.",
       points: ["Backing from chords, edit any note", "Record and line up takes", "WAV / MP3 / MIDI export"],
       guides: [["guide", "How to use"], ["make-a-demo", "Making a song demo"], ["chord-symbols", "Chord symbols"], ["backing-patterns", "Backing patterns by genre"], ["recording-tips", "Recording tips"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "デモ音源",
       lead: "コード進行を入れると、人が弾くように変化するベース・ピアノ・ドラムの伴奏を自動で作成。その上に歌やギターを重ねて録音し、デモ音源を作れます。エフェクト、WAV・MP3・MIDI・プロジェクトへの書き出しも。",
       points: ["コードから伴奏、1 音ずつ編集", "録音とテイクの位置合わせ", "WAV・MP3・MIDI に書き出し"],
       guides: [["guide", "使い方ガイド"], ["make-a-demo", "デモ音源の作り方"], ["chord-symbols", "コードネームの読み方"], ["backing-patterns", "ジャンル別・伴奏パターン"], ["recording-tips", "宅録のコツ"], ["faq", "よくある質問"]],
@@ -498,13 +477,11 @@ export const APPS = [
     name: "Chord Transposer",
     tags: ["chords", "key", "guitar"],
     en: {
-      tag: "Transpose",
       lead: "Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.",
       points: ["Sharps / flats notation switch", "Reads scanned PDFs and photos", "Preview, print, and save"],
       guides: [["guide", "How to use"], ["transposition-basics", "Transposing chords: the basics"], ["capo-chart", "Capo chart"], ["key-chart", "Chords in every key"], ["sharps-and-flats", "Sharps or flats?"], ["chordpro", "The ChordPro format"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "移調",
       lead: "コード譜を半音単位で移調。貼り付けたテキストのほか、TXT・PDF・画像ファイルも OCR で読み込めます。",
       points: ["# / ♭ 表記の切り替え", "スキャン PDF や写真も読み込み", "プレビュー・印刷・保存"],
       guides: [["guide", "使い方ガイド"], ["transposition-basics", "移調・転調の基礎"], ["capo-chart", "カポ位置の早見表"], ["key-chart", "キー別のコード表"], ["sharps-and-flats", "# と ♭ の使い分け"], ["chordpro", "ChordPro 形式の解説"], ["faq", "よくある質問"]],
@@ -515,13 +492,11 @@ export const APPS = [
     name: "Guitar Chord Finder",
     tags: ["guitar", "chords"],
     en: {
-      tag: "Tunings",
       lead: "Chord shapes for DADGAD, Open G, Drop D, and any custom tuning, in low, middle, and high positions.",
       points: ["Tap a shape to hear it", "Name a chord from the frets", "Custom tunings"],
       guides: [["guide", "How to use"], ["alternate-tunings", "Alternate tunings explained"], ["dadgad-chords", "DADGAD chords"], ["open-g-chords", "Open G chords"], ["open-d-and-drop-d-chords", "Drop D and Open D chords"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "チューニング",
       lead: "DADGAD・オープン G・ドロップ D など、変則チューニングのコードの押さえ方をロー・ミドル・ハイの 3 ポジションで。",
       points: ["タップで音を確認", "押さえた形からコード名を判定", "自由なチューニングにも対応"],
       guides: [["guide", "使い方ガイド"], ["alternate-tunings", "変則チューニング入門"], ["dadgad-chords", "DADGAD のコード"], ["open-g-chords", "オープン G のコード"], ["open-d-and-drop-d-chords", "ドロップ D・オープン D のコード"], ["faq", "よくある質問"]],
@@ -532,13 +507,11 @@ export const APPS = [
     name: "Setlist Metronome",
     tags: ["band", "live"],
     en: {
-      tag: "Tempo",
       lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
       points: ["Switch songs with one tap", "8ths, 16ths, triplets, shuffle", "Accents and five sounds"],
       guides: [["guide", "How to use"], ["tempo-markings", "Tempo markings and BPM"], ["time-signatures", "Time signatures explained"], ["shuffle-and-swing", "Shuffle and swing"], ["faq", "FAQ"]],
     },
     ja: {
-      tag: "テンポ",
       lead: "セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。",
       points: ["ワンタップで曲を切り替え", "8 分・16 分・3 連・シャッフル", "アクセントと 5 種類の音色"],
       guides: [["guide", "使い方ガイド"], ["tempo-markings", "テンポ記号と BPM の目安"], ["time-signatures", "拍子の基本"], ["shuffle-and-swing", "シャッフルとハネのリズム"], ["faq", "よくある質問"]],
@@ -694,7 +667,6 @@ export const CSS = `
     .card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); overflow: hidden; transition: box-shadow .2s, transform .2s; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 16px 36px rgba(0,0,0,.10); }
     .card .panel-head { justify-content: flex-start; }
-    .card .panel-head .tag { margin-left: auto; padding: 1px 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--muted); }
     .app-icon { width: 28px; height: 28px; flex: none; }
     .preview { display: grid; place-items: center; height: 188px; background: var(--canvas); background-image: radial-gradient(#dcdcdc 1px, transparent 1px); background-size: 16px 16px; border-bottom: 1px solid var(--line); text-decoration: none; }
     .card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 22px; }
@@ -828,7 +800,7 @@ function card(lang, app) {
     .map(([slug, label]) => `                <li><a href="${href}${slug}/">${escapeHtml(label)}</a></li>`)
     .join("\n");
   return `        <li class="card">
-          <div class="panel-head">${icon(app.slug)}<span>${app.name}</span><span class="tag">${escapeHtml(t.tag)}</span></div>
+          <div class="panel-head">${icon(app.slug)}<span>${app.name}</span></div>
           <a class="preview" href="${href}" tabindex="-1" aria-hidden="true">${PREVIEW[app.slug]}
           </a>
           <div class="card-body">
