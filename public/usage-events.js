@@ -165,15 +165,50 @@
     } catch (e) {}
     return true;
   }
+  // "Cookie settings" on the policy page: show again what was hidden here (a <dialog> closed here is
+  // opened again), and let Zaraz show its dialog. On the real page the dialog did not come back with
+  // Zaraz's showConsentModal() alone (2026-12), so if no button of the dialog can be seen shortly
+  // after, Zaraz's own switch (zaraz.consent.modal) is turned off and on again.
   function showHiddenConsent() {
+    const wasHidden = hiddenBoxes.size > 0 || ON_POLICY;
     userOpened = true;
-    hiddenBoxes.forEach(function (box) { box.style.removeProperty("display"); });
+    hiddenBoxes.forEach(function (box) {
+      try {
+        box.style.removeProperty("display");
+        if (box.tagName === "DIALOG" && !box.open && box.isConnected) {
+          try { box.showModal(); } catch (e) { box.show(); }
+        }
+      } catch (e) {}
+    });
     hiddenBoxes.clear();
-    try { if (window.zaraz && window.zaraz.consent && "modal" in window.zaraz.consent) window.zaraz.consent.modal = true; } catch (e) {}
+    setModal(true);
+    if (!wasHidden) return;
+    setTimeout(function () {
+      if (consentVisible()) return;
+      setModal(false);
+      setTimeout(function () { setModal(true); fitSoon(true); }, 50);
+    }, 400);
+  }
+  function setModal(on) {
+    try { if (window.zaraz && window.zaraz.consent && "modal" in window.zaraz.consent) window.zaraz.consent.modal = on; } catch (e) {}
+  }
+  // A button of Zaraz's dialog that can be seen (inside a fixed box, with a size)
+  function consentVisible() {
+    try {
+      return consentMarks(document).some(function (m) {
+        if (m.tagName !== "BUTTON") return false;
+        const r = m.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) return false;
+        for (let n = m; n && n !== document.documentElement; n = upOne(n)) {
+          if (n.nodeType === 1 && getComputedStyle(n).position === "fixed") return true;
+        }
+        return false;
+      });
+    } catch (e) { return true; }
   }
   function hideModalOnPolicy() {
     if (!ON_POLICY || userOpened) return;
-    try { if (window.zaraz && window.zaraz.consent && "modal" in window.zaraz.consent) window.zaraz.consent.modal = false; } catch (e) {}
+    setModal(false);
   }
   document.addEventListener("zarazConsentAPIReady", hideModalOnPolicy);
   hideModalOnPolicy();
