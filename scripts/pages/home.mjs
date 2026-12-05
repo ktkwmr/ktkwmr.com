@@ -156,7 +156,7 @@ const PREVIEW = {
                 </g>
                 <rect class="pv-cursor" x="137" y="2" width="3" height="96" rx="1.5"/>
               </svg>
-              <div class="pv-controls"><span class="chip on">&#8593;3</span><span class="chip">&#8595;3</span><span class="chip">&#8595;6</span><span class="chip">&#9654;</span></div>
+              <div class="pv-controls"><span class="chip on">&#8593;3</span><span class="chip">&#8595;3</span><span class="chip">&#8595;5</span><span class="chip">&#8595;6</span><span class="chip">&#9654;</span></div>
             </div>`,
   // A choral score split into parts: your part (alto) loud, the others soft
   partpracticeplayer: `
@@ -355,14 +355,14 @@ export const APPS = [
     name: "Sheet Music Harmonizer",
     en: {
       tag: "Harmony",
-      lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
-      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
+      lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, a 5th below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
+      points: ["Harmony a 3rd above, a 3rd below, a 5th below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
       guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
     },
     ja: {
       tag: "ハモリ・楽譜",
-      lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
-      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
+      lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・5度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
+      points: ["ハモリは 3度上・3度下・5度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
       guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
     },
   },
