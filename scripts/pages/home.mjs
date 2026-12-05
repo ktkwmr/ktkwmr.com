@@ -6,7 +6,7 @@
 // names, descriptions, and guide lists are copied here by hand.
 //
 // To add an app: add its icon to ICON (the same paths as its icons/icon.svg) and an entry to APPS
-// (cards are shown in that order) with 1–4 tags from TAGS, and a PREVIEW: a small picture that shows what the app does
+// (cards are shown in that order) with tags from TAGS (one or more), and a PREVIEW: a small picture that shows what the app does
 // (its main screen, simplified). The preview is required; the build stops without one, because the
 // app icon alone does not tell visitors what the app is for. Guides are optional: without them the
 // list is left out.
@@ -300,7 +300,7 @@ const PREVIEW = {
 };
 
 // Tags: a fixed vocabulary, so the same thing always has the same name (in both languages).
-// Each app gets 1–4 of them in APPS (`tags`), shown on its card. Pick from two sides:
+// Each app gets every one that fits (one or more) in APPS (`tags`), shown on its card. Pick from two sides:
 // what you start from (sheet music / your audio) and what you want to do or who it is for.
 // Add a new tag only when it fits two or more apps or names a clear purpose (e.g. live), and keep the list short.
 export const TAGS = {
@@ -325,7 +325,7 @@ export const APPS = [
   {
     slug: "sheetmusicplayer",
     name: "Sheet Music Player",
-    tags: ["sheet"],
+    tags: ["sheet", "key"],
     en: {
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
       points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "Phones and computers"],
@@ -340,7 +340,7 @@ export const APPS = [
   {
     slug: "notenamer",
     name: "Note Namer",
-    tags: ["sheet", "notenames"],
+    tags: ["sheet", "notenames", "key"],
     en: {
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
@@ -355,7 +355,7 @@ export const APPS = [
   {
     slug: "partpracticeplayer",
     name: "Part Practice Player",
-    tags: ["sheet", "choir", "singing", "notenames"],
+    tags: ["sheet", "choir", "singing", "notenames", "key"],
     en: {
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
       points: ["Mine louder / only / all but mine", "Slow it down, loop measures, Do Re Mi on your part", "Phones and computers; MP3 for your choir"],
@@ -791,7 +791,7 @@ function card(lang, app) {
   // Every card shows what its app does; the app icon alone does not (it is already in the card's header)
   if (!PREVIEW[app.slug]) throw new Error(`scripts/pages/home.mjs: no PREVIEW for "${app.slug}". Add a small picture of the app's main screen.`);
   const tags = app.tags || [];
-  if (tags.length < 1 || tags.length > 4) throw new Error(`scripts/pages/home.mjs: "${app.slug}" has ${tags.length} tags. Give it 1–4 from TAGS.`);
+  if (!tags.length) throw new Error(`scripts/pages/home.mjs: "${app.slug}" has no tags. Give it one or more from TAGS.`);
   for (const id of tags) if (!TAGS[id]) throw new Error(`scripts/pages/home.mjs: unknown tag "${id}" for "${app.slug}". Use one in TAGS, or add it there.`);
   const t = app[lang];
   const ui = UI[lang];
