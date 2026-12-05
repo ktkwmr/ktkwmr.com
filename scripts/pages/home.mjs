@@ -355,15 +355,15 @@ export const APPS = [
   {
     slug: "partpracticeplayer",
     name: "Part Practice Player",
-    tags: ["sheet", "choir", "singing", "notenames", "key"],
+    tags: ["sheet", "choir", "singing", "key"],
     en: {
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
-      points: ["Mine louder / only / all but mine", "Slow it down, loop measures, Do Re Mi on your part", "Phones and computers; MP3 for your choir"],
+      points: ["Mine louder / only / all but mine", "Slow it down, loop measures, transpose", "Phones and computers; MP3 for your choir"],
       guides: [["guide", "How to use"], ["learn-your-part", "How to learn your choir part"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "合唱の楽譜を撮るだけで音取り音源に。自分のパートを選ぶと大きく、ほかを小さく鳴らします（自分のみ・自分以外も）。1 段の 2 声部も分け、ピアノは伴奏としてあり・なしを切り替えられます。",
-      points: ["自分を強調・自分のみ・自分以外", "テンポ変更・ループ・自分のパートにドレミ", "スマホ・PC 対応、MP3 で仲間に共有"],
+      points: ["自分を強調・自分のみ・自分以外", "テンポ変更・ループ・移調", "スマホ・PC 対応、MP3 で仲間に共有"],
       guides: [["guide", "使い方ガイド"], ["learn-your-part", "合唱の音取りのやり方"], ["faq", "よくある質問"]],
     },
   },
