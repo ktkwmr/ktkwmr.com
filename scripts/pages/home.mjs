@@ -325,7 +325,7 @@ export const APPS = [
   {
     slug: "sheetmusicplayer",
     name: "Sheet Music Player",
-    tags: ["sheet"],
+    tags: ["sheet", "key"],
     en: {
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
       points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "Phones and computers"],
@@ -340,7 +340,7 @@ export const APPS = [
   {
     slug: "notenamer",
     name: "Note Namer",
-    tags: ["sheet", "notenames"],
+    tags: ["sheet", "notenames", "key"],
     en: {
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
@@ -355,7 +355,7 @@ export const APPS = [
   {
     slug: "partpracticeplayer",
     name: "Part Practice Player",
-    tags: ["sheet", "choir", "singing", "notenames"],
+    tags: ["sheet", "choir", "notenames", "key"],
     en: {
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
       points: ["Mine louder / only / all but mine", "Slow it down, loop measures, Do Re Mi on your part", "Phones and computers; MP3 for your choir"],
