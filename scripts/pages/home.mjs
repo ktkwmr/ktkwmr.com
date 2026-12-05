@@ -6,7 +6,7 @@
 // names, descriptions, and guide lists are copied here by hand.
 //
 // To add an app: add its icon to ICON (the same paths as its icons/icon.svg) and an entry to APPS
-// (cards are shown in that order), and a PREVIEW: a small picture that shows what the app does
+// (cards are shown in that order) with 1–4 tags from TAGS, and a PREVIEW: a small picture that shows what the app does
 // (its main screen, simplified). The preview is required; the build stops without one, because the
 // app icon alone does not tell visitors what the app is for. Guides are optional: without them the
 // list is left out.
@@ -299,12 +299,34 @@ const PREVIEW = {
             </div>`,
 };
 
+// Tags: a fixed vocabulary, so the same thing always has the same name (in both languages).
+// Each app gets 1–4 of them in APPS (`tags`), shown on its card. Pick from two sides:
+// what you start from (sheet music / your audio) and what you want to do or who it is for.
+// Add a new tag only when it fits two or more apps or names a clear purpose (e.g. live), and keep the list short.
+// `tag` in en/ja is a different thing: a one-word summary of the app, shown in the card's header.
+export const TAGS = {
+  sheet: { en: "Sheet music", ja: "楽譜" },
+  audio: { en: "Audio files", ja: "音源" },
+  singing: { en: "Singing", ja: "歌" },
+  harmony: { en: "Harmony", ja: "ハモリ" },
+  choir: { en: "Choir", ja: "合唱" },
+  notenames: { en: "Note names", ja: "ドレミ" },
+  ear: { en: "Learn by ear", ja: "耳コピ" },
+  key: { en: "Key change", ja: "キー変更" },
+  chords: { en: "Chords", ja: "コード" },
+  guitar: { en: "Guitar", ja: "ギター" },
+  band: { en: "Band", ja: "バンド" },
+  live: { en: "Live", ja: "ライブ" },
+  songwriting: { en: "Songwriting", ja: "作曲・宅録" },
+};
+
 // 並び順 = トップページ・ポリシーの一覧の順。人気のアプリを上に、関連するアプリを隣どうしに置く
 // （楽譜 → 歌・ボーカル → 音源で練習・制作 → コード・ギター・バンド）。アプリを足すときも、末尾ではなく関連するグループに入れる。
 export const APPS = [
   {
     slug: "sheetmusicplayer",
     name: "Sheet Music Player",
+    tags: ["sheet"],
     en: {
       tag: "Play",
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
@@ -321,6 +343,7 @@ export const APPS = [
   {
     slug: "notenamer",
     name: "Note Namer",
+    tags: ["sheet", "notenames"],
     en: {
       tag: "Note names",
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
@@ -337,6 +360,7 @@ export const APPS = [
   {
     slug: "partpracticeplayer",
     name: "Part Practice Player",
+    tags: ["sheet", "choir", "singing", "notenames"],
     en: {
       tag: "Choir",
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
@@ -353,6 +377,7 @@ export const APPS = [
   {
     slug: "sheetmusicharmonizer",
     name: "Sheet Music Harmonizer",
+    tags: ["sheet", "harmony", "chords", "key"],
     en: {
       tag: "Harmony",
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
@@ -369,6 +394,7 @@ export const APPS = [
   {
     slug: "vocalharmonymaker",
     name: "Vocal Harmony Maker",
+    tags: ["audio", "harmony", "singing", "key"],
     en: {
       tag: "Harmony",
       lead: "Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.",
@@ -385,6 +411,7 @@ export const APPS = [
   {
     slug: "karaoketrainer",
     name: "Karaoke Trainer",
+    tags: ["audio", "singing", "key"],
     en: {
       tag: "Karaoke",
       lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
@@ -401,6 +428,7 @@ export const APPS = [
   {
     slug: "vocalladder",
     name: "Vocal Ladder",
+    tags: ["singing", "choir"],
     en: {
       tag: "Warm-up",
       lead: "A piano accompanist for vocal warm-ups: it plays an exercise such as Do-Re-Mi-Fa-Sol-Fa-Mi-Re-Do and moves it up a half step at a time, from the key you start on to the key you end on.",
@@ -417,6 +445,7 @@ export const APPS = [
   {
     slug: "bandstemmixer",
     name: "Band Stem Mixer",
+    tags: ["audio", "band", "ear", "key"],
     en: {
       tag: "Stems",
       lead: "Split a band song into vocals, drums, bass, and other with AI, right in your browser, then mute, solo, and mix the parts to practice along. It can also change the key. Audio and video files.",
@@ -433,6 +462,7 @@ export const APPS = [
   {
     slug: "looptrainer",
     name: "Loop Trainer",
+    tags: ["audio", "ear", "key"],
     en: {
       tag: "Practice",
       lead: "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
@@ -449,6 +479,7 @@ export const APPS = [
   {
     slug: "demotrackmaker",
     name: "Demo Track Maker",
+    tags: ["songwriting", "chords", "guitar"],
     en: {
       tag: "Demo",
       lead: "Type a chord progression and get bass, piano and drums that vary like a real band, then record your voice or guitar on top to make a demo of your song. Effects, and export to WAV, MP3, MIDI or a project file.",
@@ -465,6 +496,7 @@ export const APPS = [
   {
     slug: "chordtransposer",
     name: "Chord Transposer",
+    tags: ["chords", "key", "guitar"],
     en: {
       tag: "Transpose",
       lead: "Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.",
@@ -481,6 +513,7 @@ export const APPS = [
   {
     slug: "guitarchordfinder",
     name: "Guitar Chord Finder",
+    tags: ["guitar", "chords"],
     en: {
       tag: "Tunings",
       lead: "Chord shapes for DADGAD, Open G, Drop D, and any custom tuning, in low, middle, and high positions.",
@@ -497,6 +530,7 @@ export const APPS = [
   {
     slug: "setlistmetronome",
     name: "Setlist Metronome",
+    tags: ["band", "live"],
     en: {
       tag: "Tempo",
       lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
@@ -527,6 +561,7 @@ export const UI = {
     appsTitle: "Apps",
     open: "Open app",
     guidesLabel: "Guides",
+    tagsLabel: "Tags",
     whyTitle: "Every app, the same promises",
     why: [
       ["Free, no sign-up", "No accounts, no paywalls. Open the page and start playing."],
@@ -553,6 +588,7 @@ export const UI = {
     appsTitle: "アプリ",
     open: "アプリを開く",
     guidesLabel: "ガイド",
+    tagsLabel: "タグ",
     whyTitle: "どのアプリにも共通すること",
     why: [
       ["無料・登録不要", "アカウントも課金もありません。開いたらすぐに使えます。"],
@@ -665,6 +701,8 @@ export const CSS = `
     .card h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
     .card h3 a { text-decoration: none; }
     .card h3 a:hover { text-decoration: underline; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; padding: 0; list-style: none; }
+    .tags li { padding: 1px 8px; border-radius: 4px; background: var(--canvas); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
     .card .desc { margin: 0 0 14px; text-wrap: pretty; color: var(--muted); font-size: 14px; }
     .points { margin: 0 0 20px; padding: 0; list-style: none; font-size: 14px; }
     .points li { display: flex; gap: 10px; align-items: baseline; padding: 3px 0; }
@@ -780,6 +818,9 @@ export const CSS = `
 function card(lang, app) {
   // Every card shows what its app does; the app icon alone does not (it is already in the card's header)
   if (!PREVIEW[app.slug]) throw new Error(`scripts/pages/home.mjs: no PREVIEW for "${app.slug}". Add a small picture of the app's main screen.`);
+  const tags = app.tags || [];
+  if (tags.length < 1 || tags.length > 4) throw new Error(`scripts/pages/home.mjs: "${app.slug}" has ${tags.length} tags. Give it 1–4 from TAGS.`);
+  for (const id of tags) if (!TAGS[id]) throw new Error(`scripts/pages/home.mjs: unknown tag "${id}" for "${app.slug}". Use one in TAGS, or add it there.`);
   const t = app[lang];
   const ui = UI[lang];
   const href = appPath(lang, app.slug);
@@ -792,6 +833,7 @@ function card(lang, app) {
           </a>
           <div class="card-body">
             <h3><a href="${href}">${app.name}</a></h3>
+            <ul class="tags" aria-label="${ui.tagsLabel}">${tags.map((id) => `<li>${escapeHtml(TAGS[id][lang])}</li>`).join("")}</ul>
             <p class="desc">${escapeHtml(t.lead)}</p>
             <ul class="points">
 ${t.points.map((p) => `              <li>${escapeHtml(p)}</li>`).join("\n")}
@@ -827,6 +869,7 @@ export function renderHome(lang) {
       name: a.name,
       url: ORIGIN + appPath(lang, a.slug),
       description: a[lang].lead,
+      keywords: a.tags.map((id) => TAGS[id][lang]).join(", "),
       applicationCategory: "MultimediaApplication",
       operatingSystem: "Any",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
