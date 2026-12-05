@@ -316,6 +316,7 @@ export const TAGS = {
   guitar: { en: "Guitar", ja: "ギター" },
   band: { en: "Band", ja: "バンド" },
   live: { en: "Live", ja: "ライブ" },
+  recording: { en: "Recording", ja: "録音" },
   songwriting: { en: "Songwriting", ja: "作曲・宅録" },
 };
 
@@ -400,7 +401,7 @@ export const APPS = [
   {
     slug: "karaoketrainer",
     name: "Karaoke Trainer",
-    tags: ["audio", "singing", "key"],
+    tags: ["audio", "singing", "key", "recording"],
     en: {
       lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
       points: ["Vocal 0–100%", "Results with the parts that went off", "Key suggestion for your range (optional)"],
@@ -460,7 +461,7 @@ export const APPS = [
   {
     slug: "demotrackmaker",
     name: "Demo Track Maker",
-    tags: ["songwriting", "chords", "guitar"],
+    tags: ["songwriting", "chords", "guitar", "recording"],
     en: {
       lead: "Type a chord progression and get bass, piano and drums that vary like a real band, then record your voice or guitar on top to make a demo of your song. Effects, and export to WAV, MP3, MIDI or a project file.",
       points: ["Backing from chords, edit any note", "Record and line up takes", "WAV / MP3 / MIDI export"],
