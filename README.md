@@ -37,7 +37,7 @@ wrangler.jsonc
 
 ## Adding or updating an app / アプリの追加・更新
 
-1. `scripts/pages/home.mjs`: add the icon to `ICON` (the paths inside the app's `icons/icon.svg`) and an entry to `APPS` (name, description, points, guides; English and Japanese), with 1–4 `tags` from `TAGS` (a fixed vocabulary: what you start from, such as sheet music or audio files, and what it is for, such as harmony or choir).
+1. `scripts/pages/home.mjs`: add the icon to `ICON` (the paths inside the app's `icons/icon.svg`) and an entry to `APPS` (name, description, points, guides; English and Japanese), with `tags` from `TAGS` (a fixed vocabulary; every one that fits: what you start from, such as sheet music or audio files, and what it is for, such as harmony or choir).
 2. `public/robots.txt`: add `Sitemap: https://ktkwmr.com/<slug>/sitemap.xml`.
 3. `node scripts/build.mjs`, then a PR.
 
