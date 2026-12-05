@@ -68,6 +68,7 @@
     // "Cookie settings" in the footer: open Zaraz's consent banner again
     if (el.classList.contains("cookie-settings")) {
       e.preventDefault();
+      showHiddenConsent();
       try { if (window.zaraz && typeof window.zaraz.showConsentModal === "function") window.zaraz.showConsentModal(); } catch (err) {}
       setTimeout(function () { fitSoon(true); }, 100);
     }
@@ -144,6 +145,39 @@
     root.querySelectorAll("*").forEach(function (el) { if (el.shadowRoot) out.push.apply(out, consentMarks(el.shadowRoot)); });
     return out;
   }
+  // ---- On a privacy policy page, the dialog is not shown by itself ----
+  // Its text links to the policy, and the policy page showed the dialog again over itself, so the
+  // policy could not be read before choosing (2026-12). On /privacy/ (and /<slug>/privacy/) the dialog
+  // Zaraz shows by itself is hidden; "Cookie settings" at the bottom of the page opens it as usual.
+  const ON_POLICY = /\/privacy\/$/.test(location.pathname);
+  let userOpened = false;
+  const hiddenBoxes = new Set();
+  function hideOnPolicy(outer) {
+    if (!ON_POLICY || userOpened) return false;
+    try {
+      if (outer.tagName === "DIALOG" && outer.open) outer.close();
+      outer.style.setProperty("display", "none", "important");
+      hiddenBoxes.add(outer);
+      // Zaraz may stop the page from scrolling while its dialog is open
+      [document.documentElement, document.body].forEach(function (el) {
+        if (el && el.style.overflow === "hidden") el.style.removeProperty("overflow");
+      });
+    } catch (e) {}
+    return true;
+  }
+  function showHiddenConsent() {
+    userOpened = true;
+    hiddenBoxes.forEach(function (box) { box.style.removeProperty("display"); });
+    hiddenBoxes.clear();
+    try { if (window.zaraz && window.zaraz.consent && "modal" in window.zaraz.consent) window.zaraz.consent.modal = true; } catch (e) {}
+  }
+  function hideModalOnPolicy() {
+    if (!ON_POLICY || userOpened) return;
+    try { if (window.zaraz && window.zaraz.consent && "modal" in window.zaraz.consent) window.zaraz.consent.modal = false; } catch (e) {}
+  }
+  document.addEventListener("zarazConsentAPIReady", hideModalOnPolicy);
+  hideModalOnPolicy();
+
   // Only when a button (or the link) is out of the visible screen: a dialog that fits is left as
   // Zaraz draws it (its button bar is drawn past the edge of its box, and scrolling the box cut it).
   const FIT_PROPS = ["max-height", "overflow-y", "overscroll-behavior", "-webkit-overflow-scrolling", "padding-bottom"];
@@ -163,6 +197,7 @@
           if (n.nodeType === 1 && getComputedStyle(n).position === "fixed") { outer = n; inner = below; }
         }
         if (!outer) return;
+        if (hideOnPolicy(outer)) return;
         const g = groups.get(outer) || { inner: inner, marks: [] };
         g.marks.push(mark);
         groups.set(outer, g);
