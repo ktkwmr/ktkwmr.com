@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <title>ktkwmr – Web apps of musicians, by musicians, for musicians</title>
-  <meta name="description" content="Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser, need no sign-up, and work offline." />
+  <meta name="description" content="Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser and need no sign-up." />
   <!-- Google AdSense: verifies the site ktkwmr.com for the account. No ads are shown on this page (only the ad code loads ads, and it is only in some apps) -->
   <meta name="google-adsense-account" content="ca-pub-5703073140543525" />
   <link rel="canonical" href="https://ktkwmr.com/" />
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ktkwmr" />
   <meta property="og:title" content="ktkwmr – Web apps of musicians, by musicians, for musicians" />
-  <meta property="og:description" content="Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser, need no sign-up, and work offline." />
+  <meta property="og:description" content="Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser and need no sign-up." />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:url" content="https://ktkwmr.com/" />
@@ -32,7 +32,7 @@
     "@type": "WebSite",
     "name": "ktkwmr",
     "url": "https://ktkwmr.com/",
-    "description": "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser, need no sign-up, and work offline.",
+    "description": "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser and need no sign-up.",
     "inLanguage": "en",
     "publisher": {
       "@type": "Person",
@@ -397,7 +397,7 @@
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -441,10 +441,7 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -490,7 +487,7 @@
     <section class="hero">
       <div>
       <h1>Web apps of musicians,<br />by musicians,<br />for musicians.</h1>
-      <p class="lead">Tools a player actually wanted, made one at a time. They open instantly in your browser, work offline, and never ask you to sign up.</p>
+      <p class="lead">Tools a player actually wanted, made one at a time. They open instantly in your browser and never ask you to sign up.</p>
       <div class="hero-actions">
         <a class="btn" href="#apps">See the apps<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -704,7 +701,7 @@
             <ul class="points">
               <li>Harmony a 3rd above, a 3rd below, or a 6th below</li>
               <li>Chords from the score, the piano, or the melody; editable</li>
-              <li>Read in your browser, no upload; works offline</li>
+              <li>Read in your browser, no upload</li>
             </ul>
             <a class="btn" href="/sheetmusicharmonizer/" aria-label="Open app: Sheet Music Harmonizer">Open app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <details class="guides">
@@ -1066,7 +1063,7 @@
       <section class="panel" aria-labelledby="guides-title">
         <div class="panel-head"><h2 id="guides-title" style="font-size:15px">Guides</h2><span class="path">/guides/</span></div>
         <div class="panel-body">
-          <p>67 articles on using the apps and on the music behind them: reading scores, tempo markings, keys, harmony, and more.</p>
+          <p>How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.</p>
           <a class="btn ghost" href="/guides/">See all guides</a>
         </div>
       </section>
@@ -1087,8 +1084,7 @@
       <ul>
         <li><span class="num">01</span><h3>Free, no sign-up</h3><p>No accounts, no paywalls. Open the page and start playing.</p></li>
         <li><span class="num">02</span><h3>Stays on your device</h3><p>Your charts and setlists are processed and saved in your browser, never uploaded.</p></li>
-        <li><span class="num">03</span><h3>Works offline</h3><p>Add any app to your home screen. After the first visit, it opens without a connection.</p></li>
-        <li><span class="num">04</span><h3>English and Japanese</h3><p>Every app and guide is written in both languages, chosen from your browser.</p></li>
+        <li><span class="num">03</span><h3>English and Japanese</h3><p>Every app and guide is written in both languages, chosen from your browser.</p></li>
       </ul>
     </section>
   </main>

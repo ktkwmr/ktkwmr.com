@@ -533,7 +533,7 @@
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -577,10 +577,7 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -647,7 +644,7 @@
   <main class="wrap doc">
     <h1>Guides</h1>
 
-<p class="lead">67 guides for 13 apps. Each app has a “How to use” guide and an FAQ; most also explain the music behind the app, such as how tempo markings map to BPM or how a capo changes the key. Every guide is also available in Japanese.</p>
+<p class="lead">How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony, and practice.</p>
 <section class="app-guides" aria-labelledby="g-sheetmusicplayer">
   <h2 id="g-sheetmusicplayer"><a href="/sheetmusicplayer/">Sheet Music Player</a></h2>
   <ul class="tags"><li>Sheet music</li><li>Key change</li></ul>

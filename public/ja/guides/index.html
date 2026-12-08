@@ -533,7 +533,7 @@
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -577,10 +577,7 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -647,7 +644,7 @@
   <main class="wrap doc">
     <h1>ガイド一覧</h1>
 
-<p class="lead">13 個のアプリのガイド記事 67 本。各アプリに「使い方」とよくある質問があり、多くのアプリには、速度記号と BPM の関係やカポでキーがどう変わるかなど、アプリの背景にある音楽の知識の記事もあります。どの記事も英語でも読めます。</p>
+<p class="lead">各アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリ・練習のしかたなどの基本をまとめています。</p>
 <section class="app-guides" aria-labelledby="g-sheetmusicplayer">
   <h2 id="g-sheetmusicplayer"><a href="/sheetmusicplayer/ja/">Sheet Music Player</a></h2>
   <ul class="tags"><li>楽譜</li><li>キー変更</li></ul>

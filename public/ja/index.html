@@ -389,7 +389,7 @@
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -433,10 +433,7 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -482,7 +479,7 @@
     <section class="hero">
       <div>
       <h1>ミュージシャンの<br />ミュージシャンによる<br />ミュージシャンのための<br />Web アプリ</h1>
-      <p class="lead">歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、オフラインでも動き、登録は必要ありません。</p>
+      <p class="lead">歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、登録は必要ありません。</p>
       <div class="hero-actions">
         <a class="btn" href="#apps">アプリを見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -696,7 +693,7 @@
             <ul class="points">
               <li>ハモリは 3度上・3度下・6度下</li>
               <li>コードは楽譜・伴奏・メロディから推定、修正可</li>
-              <li>ブラウザ内で処理・アップロードなし・オフライン</li>
+              <li>ブラウザ内で処理・アップロードなし</li>
             </ul>
             <a class="btn" href="/sheetmusicharmonizer/ja/" aria-label="アプリを開く: Sheet Music Harmonizer">アプリを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <details class="guides">
@@ -1058,7 +1055,7 @@
       <section class="panel" aria-labelledby="guides-title">
         <div class="panel-head"><h2 id="guides-title" style="font-size:15px">ガイド</h2><span class="path">/ja/guides/</span></div>
         <div class="panel-body">
-          <p>アプリの使い方と、その背景にある音楽の知識の記事が 67 本。楽譜の読み方、速度記号、キー、ハモリなど。</p>
+          <p>アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。</p>
           <a class="btn ghost" href="/ja/guides/">ガイドの一覧へ</a>
         </div>
       </section>
@@ -1079,8 +1076,7 @@
       <ul>
         <li><span class="num">01</span><h3>無料・登録不要</h3><p>アカウントも課金もありません。開いたらすぐに使えます。</p></li>
         <li><span class="num">02</span><h3>データは端末の中だけ</h3><p>コード譜やセットリストはブラウザ内で処理・保存され、サーバーには送られません。</p></li>
-        <li><span class="num">03</span><h3>オフラインで動く</h3><p>ホーム画面に追加でき、一度開けば通信がなくても使えます。</p></li>
-        <li><span class="num">04</span><h3>日本語と英語</h3><p>アプリもガイドも両方の言語で。ブラウザの言語で自動で切り替わります。</p></li>
+        <li><span class="num">03</span><h3>日本語と英語</h3><p>アプリもガイドも両方の言語で。ブラウザの言語で自動で切り替わります。</p></li>
       </ul>
     </section>
   </main>

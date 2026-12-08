@@ -1,7 +1,7 @@
 // All guides of all apps on one page (https://ktkwmr.com/guides/ and /ja/guides/), grouped by app in the order of APPS.
 // The list comes from each app's `guides` in APPS (home.mjs), so this page needs no change of its own.
 import { ORIGIN, escapeHtml } from "./util.mjs";
-import { APPS, TAGS, GUIDES_PATH, HOME_PATH, appPath, guideCount } from "./home.mjs";
+import { APPS, TAGS, GUIDES_PATH, HOME_PATH, appPath } from "./home.mjs";
 import { renderDoc } from "./layout.mjs";
 
 const T = {
@@ -9,14 +9,14 @@ const T = {
     title: "Guides – using the apps on ktkwmr.com, and the music behind them",
     heading: "Guides",
     description: "Every guide on ktkwmr.com in one list: how to use each app, and articles on reading scores, tempo markings, keys, harmony, and practice.",
-    lead: (apps, n) => `${n} guides for ${apps} apps. Each app has a “How to use” guide and an FAQ; most also explain the music behind the app, such as how tempo markings map to BPM or how a capo changes the key. Every guide is also available in Japanese.`,
+    lead: "How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony, and practice.",
     open: "Open the app",
   },
   ja: {
     title: "ガイド一覧 – ktkwmr.com のアプリの使い方と音楽の知識",
     heading: "ガイド一覧",
     description: "ktkwmr.com のガイド記事の一覧。各アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリ・練習のしかたなどの記事。",
-    lead: (apps, n) => `${apps} 個のアプリのガイド記事 ${n} 本。各アプリに「使い方」とよくある質問があり、多くのアプリには、速度記号と BPM の関係やカポでキーがどう変わるかなど、アプリの背景にある音楽の知識の記事もあります。どの記事も英語でも読めます。`,
+    lead: "各アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリ・練習のしかたなどの基本をまとめています。",
     open: "アプリを開く",
   },
 };
@@ -36,7 +36,7 @@ export function renderGuides(lang) {
   const p = T[lang];
   const apps = APPS.filter((a) => (a[lang].guides || []).length);
   const body = `
-<p class="lead">${p.lead(apps.length, guideCount())}</p>
+<p class="lead">${p.lead}</p>
 ${apps
   .map((a) => {
     const href = appPath(lang, a.slug);

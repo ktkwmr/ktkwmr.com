@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
   <title>運営者情報 – ktkwmr.com</title>
-  <meta name="description" content="ktkwmr.com は、歌う人・弾く人のための無料のブラウザアプリを個人で作っているサイトです。運営者、アプリとガイドの作り方、お問い合わせ先。" />
+  <meta name="description" content="ktkwmr.com は、歌とギターと作曲をやるエンジニア ktkwmr が運営する、歌う人・弾く人のための無料の Web アプリのサイトです。" />
   <link rel="canonical" href="https://ktkwmr.com/ja/about/" />
   <link rel="alternate" hreflang="en" href="https://ktkwmr.com/about/" />
   <link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/about/" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ktkwmr" />
   <meta property="og:title" content="運営者情報 – ktkwmr.com" />
-  <meta property="og:description" content="ktkwmr.com は、歌う人・弾く人のための無料のブラウザアプリを個人で作っているサイトです。運営者、アプリとガイドの作り方、お問い合わせ先。" />
+  <meta property="og:description" content="ktkwmr.com は、歌とギターと作曲をやるエンジニア ktkwmr が運営する、歌う人・弾く人のための無料の Web アプリのサイトです。" />
   <meta property="og:url" content="https://ktkwmr.com/ja/about/" />
   <meta property="og:image" content="https://ktkwmr.com/og-image.png" />
   <script type="application/ld+json">
@@ -206,7 +206,7 @@
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -250,10 +250,7 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -315,27 +312,18 @@
   <main class="wrap doc">
     <h1>運営者情報</h1>
 
-<p class="lead">ktkwmr.com は、歌う人・弾く人のための無料の Web アプリ集です。楽譜からパートを練習する、ハモリを作る、曲のキーを変える、発声練習をする、ステージでテンポを保つ、といった場面の道具をそろえています。アプリは 13 個、ガイド記事は 67 本で、すべて日本語と英語で読めます。</p>
+<p class="lead">歌う人・弾く人のための Web アプリのサイトです。楽譜から自分のパートを練習する、ハモリを付ける、曲のキーを変える、といった場面で使えます。</p>
 
 <h2 id="operator">運営者</h2>
-<p>ktkwmr.com は、歌と楽器をやる個人の開発者 <b>ktkwmr</b> が作り、運営しています。会社ではなく、ほかにスタッフはいません。どのアプリも、自分の練習や一緒に演奏する仲間のために欲しかった道具から始まりました。既存のアプリでは手間がかかる、高い、アカウントが必要、と感じたものです。</p>
+<p>ktkwmr.com は、歌とギターと作曲をやるエンジニア ktkwmr が運営しています。自分が欲しいもの、音楽仲間が欲しいもの、家族が欲しいものなど、身近な人の「こういうのが欲しかった」を具現化したいと思い、日々作成しています。</p>
 <ul>
-  <li>運営者：ktkwmr（個人）</li>
-  <li>サイト：<a href="https://ktkwmr.com/ja/">https://ktkwmr.com/ja/</a></li>
   <li>お問い合わせ：<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a></li>
   <li>ソースコード：<a href="https://github.com/ktkwmr" rel="noopener">github.com/ktkwmr</a></li>
 </ul>
 
-<h2 id="principles">どのアプリにも共通すること</h2>
-<ul>
-  <li><b>無料・登録不要。</b>開いたらすぐに使えます。登録や課金をしないと使えない機能はありません。</li>
-  <li><b>ファイルは端末の中だけ。</b>楽譜・音源・コード譜はブラウザの中で処理し、アップロードしません。アプリによっては最初にライブラリや AI モデルをダウンロードしますが、開いたファイルを送ることはありません。</li>
-  <li><b>オフラインで動く。</b>一度開けばホーム画面に追加でき、通信がなくても使えます（スタジオの中などでも）。</li>
-  <li><b>日本語と英語。</b>アプリもガイドも両方の言語で書いています。</li>
-</ul>
-<p>無料で続けるため、一部のアプリではアプリの画面に Google AdSense の広告を表示しています。ガイド記事・このページ・トップページには広告はありません。集める情報と止め方は<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
-
-<h2 id="apps">アプリ</h2>
+<h2 id="principles">アプリについて</h2>
+<p>どのアプリも無料で、登録は要りません。開いた楽譜・音源・コード譜はブラウザの中で処理し、サーバーには送りません。最初にライブラリや AI モデルをダウンロードするアプリもありますが、ファイルを送ることはありません。アプリもガイドも日本語と英語で用意しています。</p>
+<p>一部のアプリでは、アプリの画面に Google AdSense の広告を表示しています。ガイド・このページ・トップページに広告はありません。詳しくは<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
 <ul>
   <li><a href="/sheetmusicplayer/ja/">Sheet Music Player</a>: 楽譜を写真に撮るか、画像・PDF を開くと、ブラウザの中で音符を読み取って再生。五線の上をカーソルが進みます。</li>
   <li><a href="/notenamer/ja/">Note Namer</a>: 楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。</li>
@@ -352,26 +340,18 @@
   <li><a href="/setlistmetronome/ja/">Setlist Metronome</a>: セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。</li>
 </ul>
 
-<h2 id="how">アプリとガイドの作り方</h2>
-<p>何を作るか・どう動くべきかは、自分の練習といただいたご意見から決め、AI のコーディング支援を使って作っています。変更は公開前にサイトのプレビューをスマホと PC で確かめ、公開後にも本番で確かめています。</p>
-<p>各アプリには<a href="/ja/guides/">ガイド記事</a>があります。使い方と、その背景にある音楽の知識（速度記号と BPM の関係、カポでキーがどう変わるか、楽譜を読み取る仕組みなど）です。記事は次の決まりで書いています。</p>
-<ul>
-  <li>画面写真は実際のアプリから撮り、アプリが変わったら撮り直します。</li>
-  <li>表や数値（キー・テンポ・音名など）は、アプリと同じデータから生成し、アプリと食い違わないようにしています。</li>
-  <li>一般的な知識は、仕様書や公式の資料などの一次資料で確かめます。資料によって違う場合は、そう書きます。</li>
-  <li>譜例は自作か、著作権の切れたものだけを使います。</li>
-  <li>どの記事も、公開前にプレビューで運営者が読んでいます。</li>
-</ul>
-<p>間違いを見つけたら、<a href="mailto:ktkwmrdev@gmail.com">メール</a>か <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> で教えてください。日英の両方を直し、アプリの動きが変わるものは下の更新履歴に書きます。</p>
+<h2 id="how">作り方</h2>
+<p>何を作るかは、自分の練習や、使ってくれる人の声から決めています。開発には AI のコーディング支援を使い、変更はスマホと PC で試してから公開しています。</p>
+<p><a href="/ja/guides/">ガイド</a>の画面写真は実際のアプリから撮り、キーやテンポの表はアプリと同じデータから作っています。一般的な知識は仕様書や公式の資料で確かめ、譜例は自作か著作権の切れた曲だけを使っています。間違いに気づいたら教えてください。</p>
 
 <h2 id="contact">お問い合わせ</h2>
-<p>ご質問・不具合の報告・機能の要望を歓迎します。メール（<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>）か、<a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub の Issues</a>（アプリごとのリポジトリにもあります）へどうぞ。お返事には数日かかることがあります。</p>
+<p>質問・不具合の報告・要望は、メール（<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>）か <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> へどうぞ。返信に数日かかることがあります。</p>
 
 <h2 id="disclaimer">免責事項</h2>
-<p>アプリは、楽譜の読み取り・コードの推定・パートの分離・音程の推定などを自動で行います。結果には誤りが含まれることがあるため、本番の演奏などで使う前に確かめてください。アプリとガイドは現状のまま提供しており、利用によって生じた損害について運営者は責任を負いません。アプリは予告なく変更・終了することがあります。</p>
+<p>楽譜の読み取り・コードの推定・パートの分離・音程の検出は自動で行うため、間違うことがあります。本番で使う前に確かめてください。アプリとガイドは現状のまま提供し、予告なく変更・終了することがあります。</p>
 
 <h2 id="copyright">著作権</h2>
-<p>このサイトの文章・画像・デザインの著作権は ktkwmr にあります（© 2026 ktkwmr）。アプリのソースコードは MIT ライセンスで公開しています。アプリが使うライブラリや AI モデルはそれぞれのライセンスに従い、各アプリの「このアプリについて」に一覧があります。読み込む曲・楽譜は、使う権利のあるものをお使いください。開いたファイルは端末の中だけにあり、アプリが公開することはありません。</p>
+<p>このサイトの文章・画像・デザインの著作権は ktkwmr にあります（© 2026 ktkwmr）。アプリのソースコードはオープンソースで、使っているライブラリや AI モデルはそれぞれのライセンスに従います（各アプリに一覧があります）。読み込む曲や楽譜は、使う権利のあるものをお使いください。</p>
 
 <h2 id="history">更新履歴</h2>
 <ul class="updates">

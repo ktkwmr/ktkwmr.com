@@ -381,12 +381,12 @@ export const APPS = [
     tags: ["sheet", "harmony", "chords", "key"],
     en: {
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
-      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
+      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload"],
       guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
-      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
+      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
     },
   },
@@ -554,10 +554,10 @@ export const UI = {
   en: {
     locale: "en_US",
     title: "ktkwmr – Web apps of musicians, by musicians, for musicians",
-    description: "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser, need no sign-up, and work offline.",
+    description: "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser and need no sign-up.",
     other: { lang: "ja", label: "日本語", href: "/ja/" },
     heading: "Web apps of musicians,<br />by musicians,<br />for musicians.",
-    lead: "Tools a player actually wanted, made one at a time. They open instantly in your browser, work offline, and never ask you to sign up.",
+    lead: "Tools a player actually wanted, made one at a time. They open instantly in your browser and never ask you to sign up.",
     cta: "See the apps",
     devices: "Works on PC, tablet, and phone",
     appsTitle: "Apps",
@@ -568,13 +568,12 @@ export const UI = {
     why: [
       ["Free, no sign-up", "No accounts, no paywalls. Open the page and start playing."],
       ["Stays on your device", "Your charts and setlists are processed and saved in your browser, never uploaded."],
-      ["Works offline", "Add any app to your home screen. After the first visit, it opens without a connection."],
       ["English and Japanese", "Every app and guide is written in both languages, chosen from your browser."],
     ],
     purposeTitle: "Find an app by what you want to do",
     purposeLead: "Start from what you have (sheet music, a recording) or what you want to practice.",
     guidesTitle: "Guides",
-    guidesLead: (n) => `${n} articles on using the apps and on the music behind them: reading scores, tempo markings, keys, harmony, and more.`,
+    guidesLead: "How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.",
     allGuides: "See all guides",
     updatesTitle: "What's new",
     allUpdates: "Full history",
@@ -593,7 +592,7 @@ export const UI = {
     description: "ミュージシャンが作った、ミュージシャンのための無料 Web アプリ。コード譜・テンポ・ギターのコードなど、演奏に役立つ道具をブラウザだけで。登録不要で、オフラインでも使えます。",
     other: { lang: "en", label: "English", href: "/?lang=en" },
     heading: "ミュージシャンの<br />ミュージシャンによる<br />ミュージシャンのための<br />Web アプリ",
-    lead: "歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、オフラインでも動き、登録は必要ありません。",
+    lead: "歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、登録は必要ありません。",
     cta: "アプリを見る",
     devices: "PC・タブレット・スマホに対応",
     appsTitle: "アプリ",
@@ -604,13 +603,12 @@ export const UI = {
     why: [
       ["無料・登録不要", "アカウントも課金もありません。開いたらすぐに使えます。"],
       ["データは端末の中だけ", "コード譜やセットリストはブラウザ内で処理・保存され、サーバーには送られません。"],
-      ["オフラインで動く", "ホーム画面に追加でき、一度開けば通信がなくても使えます。"],
       ["日本語と英語", "アプリもガイドも両方の言語で。ブラウザの言語で自動で切り替わります。"],
     ],
     purposeTitle: "やりたいことからアプリを探す",
     purposeLead: "手元にあるもの（楽譜・音源）や、練習したいことから選べます。",
     guidesTitle: "ガイド",
-    guidesLead: (n) => `アプリの使い方と、その背景にある音楽の知識の記事が ${n} 本。楽譜の読み方、速度記号、キー、ハモリなど。`,
+    guidesLead: "アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。",
     allGuides: "ガイドの一覧へ",
     updatesTitle: "更新情報",
     allUpdates: "これまでの更新",
@@ -788,7 +786,7 @@ export const CSS = `
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
@@ -832,10 +830,7 @@ export const CSS = `
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split { grid-template-columns: 1fr; }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -902,7 +897,6 @@ ${guides}
 
 // Tags in the order of TAGS, only those some app has
 export const usedTags = () => Object.keys(TAGS).filter((id) => APPS.some((a) => a.tags.includes(id)));
-export const guideCount = () => APPS.reduce((n, a) => n + (a.en.guides || []).length, 0);
 
 export function updateItem(lang, u) {
   const text = escapeHtml(u[lang]);
@@ -1018,7 +1012,7 @@ ${usedTags()
       <section class="panel" aria-labelledby="guides-title">
         <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
         <div class="panel-body">
-          <p>${ui.guidesLead(guideCount())}</p>
+          <p>${ui.guidesLead}</p>
           <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
         </div>
       </section>
