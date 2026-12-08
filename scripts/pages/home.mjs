@@ -527,27 +527,6 @@ export const APPS = [
   },
 ];
 
-// 更新情報（新しい順）。トップページに最新の数件、運営者情報（/about/）に全部を出す。
-// アプリの追加・大きな機能やガイドの追加・サイト全体の変更を、公開した日（本番に出た日）で足す。`slug` があればアプリへリンクする。
-export const UPDATES = [
-  { date: "2026-12-08", en: "Added this site's About page and a list of all guides.", ja: "運営者情報のページと、ガイドの一覧ページを追加しました。" },
-  { date: "2026-12-05", slug: "sheetmusicharmonizer", en: "New app: Sheet Music Harmonizer, which adds harmony lines to a photographed score.", ja: "新しいアプリ「Sheet Music Harmonizer」を公開しました。楽譜の写真からハモリを書き加えます。" },
-  { date: "2026-12-05", en: "Apps are now tagged by what you start from and what they are for.", ja: "アプリに、素材と目的のタグを付けました。" },
-  { date: "2026-12-01", slug: "partpracticeplayer", en: "New app: Part Practice Player, which turns a choir score into a practice track for your part.", ja: "新しいアプリ「Part Practice Player」を公開しました。合唱の楽譜を自分のパートの音取り音源にします。" },
-  { date: "2026-11-28", en: "Published the privacy policy for the whole site.", ja: "サイト全体のプライバシーポリシーを公開しました。" },
-  { date: "2026-11-27", slug: "vocalharmonymaker", en: "New app: Vocal Harmony Maker, which creates harmony vocals from a song in the singer's own voice.", ja: "新しいアプリ「Vocal Harmony Maker」を公開しました。曲のボーカルから、歌っている人の声のままハモリを作ります。" },
-  { date: "2026-11-22", slug: "karaoketrainer", en: "New app: Karaoke Trainer, which shows your pitch over the song's melody as you sing.", ja: "新しいアプリ「Karaoke Trainer」を公開しました。歌うと原曲のメロディに自分の音程が重なって表示されます。" },
-  { date: "2026-11-10", slug: "notenamer", en: "New app: Note Namer, which writes note names under every note of a photographed score.", ja: "新しいアプリ「Note Namer」を公開しました。楽譜の写真のすべての音符にドレミを書きます。" },
-  { date: "2026-11-02", slug: "demotrackmaker", en: "New app: Demo Track Maker, which builds a band backing from a chord progression.", ja: "新しいアプリ「Demo Track Maker」を公開しました。コード進行から伴奏を作り、歌やギターを重ねて録音できます。" },
-  { date: "2026-10-31", slug: "bandstemmixer", en: "Band Stem Mixer: key change and two new guides.", ja: "Band Stem Mixer にキー変更と、ガイド記事 2 本を追加しました。" },
-  { date: "2026-10-29", slug: "bandstemmixer", en: "New app: Band Stem Mixer, which splits a song into vocals, drums, bass, and the rest.", ja: "新しいアプリ「Band Stem Mixer」を公開しました。曲をボーカル・ドラム・ベース・その他に分けます。" },
-  { date: "2026-10-26", slug: "looptrainer", en: "Loop Trainer: five guides on practicing with loops and slow playback.", ja: "Loop Trainer のガイド記事 5 本を公開しました。" },
-  { date: "2026-10-25", slug: "vocalladder", en: "New app: Vocal Ladder, a piano accompaniment for vocal warm-ups that moves up a semitone at a time.", ja: "新しいアプリ「Vocal Ladder」を公開しました。発声練習のピアノ伴奏を半音ずつ上げながら弾きます。" },
-  { date: "2026-10-25", slug: "looptrainer", en: "New app: Loop Trainer, for looping a section with any key and tempo.", ja: "新しいアプリ「Loop Trainer」を公開しました。キーとテンポを変えて好きな区間をループ再生します。" },
-  { date: "2026-10-25", slug: "sheetmusicplayer", en: "Sheet Music Player: seven guides, from photo tips to how music recognition works.", ja: "Sheet Music Player のガイド記事 7 本を公開しました（楽譜の撮り方から、読み取りの仕組みまで）。" },
-  { date: "2026-10-23", en: "Opened this top page with Sheet Music Player, Chord Transposer, Guitar Chord Finder, and Setlist Metronome.", ja: "このトップページを公開しました（Sheet Music Player・Chord Transposer・Guitar Chord Finder・Setlist Metronome）。" },
-];
-
 export const appPath = (lang, slug) => `/${slug}/${lang === "ja" ? "ja/" : ""}`;
 
 export const UI = {
@@ -575,8 +554,6 @@ export const UI = {
     guidesTitle: "Guides",
     guidesLead: "How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.",
     allGuides: "See all guides",
-    updatesTitle: "What's new",
-    allUpdates: "Full history",
     footer: "© 2026 ktkwmr",
     about: "About",
     guidesNav: "Guides",
@@ -610,8 +587,6 @@ export const UI = {
     guidesTitle: "ガイド",
     guidesLead: "アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。",
     allGuides: "ガイドの一覧へ",
-    updatesTitle: "更新情報",
-    allUpdates: "これまでの更新",
     footer: "© 2026 ktkwmr",
     about: "運営者情報",
     guidesNav: "ガイド",
@@ -803,20 +778,12 @@ export const CSS = `
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides and what's new */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin: 0 0 40px; }
+    /* Guides */
     .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
+    .guides-panel { margin: 0 0 40px; }
     .panel .panel-head { padding: 14px 20px; }
-    .panel .panel-head a.path { text-decoration: none; }
-    .panel .panel-head a.path:hover { color: var(--ink); text-decoration: underline; }
-    .panel-body { padding: 16px 20px 20px; }
-    .panel-body p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-    .updates { margin: 0; padding: 8px 20px 14px; list-style: none; font-size: 14px; }
-    .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
-    .updates li:first-child { border-top: 0; }
-    .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 2px; }
-    .updates a { text-decoration: none; }
-    .updates a:hover { text-decoration: underline; }
+    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
+    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -830,7 +797,6 @@ export const CSS = `
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .split { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -897,12 +863,6 @@ ${guides}
 
 // Tags in the order of TAGS, only those some app has
 export const usedTags = () => Object.keys(TAGS).filter((id) => APPS.some((a) => a.tags.includes(id)));
-
-export function updateItem(lang, u) {
-  const text = escapeHtml(u[lang]);
-  const body = u.slug ? `<a href="${appPath(lang, u.slug)}">${text}</a>` : text;
-  return `<li><time datetime="${u.date}">${u.date.replace(/-/g, ".")}</time><span>${body}</span></li>`;
-}
 
 export function renderHome(lang) {
   const ui = UI[lang];
@@ -1008,21 +968,13 @@ ${usedTags()
       </dl>
     </section>
 
-    <div class="split">
-      <section class="panel" aria-labelledby="guides-title">
-        <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
-        <div class="panel-body">
-          <p>${ui.guidesLead}</p>
-          <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
-        </div>
-      </section>
-      <section class="panel" aria-labelledby="updates-title">
-        <div class="panel-head"><h2 id="updates-title" style="font-size:15px">${ui.updatesTitle}</h2><a class="path" href="${ABOUT_PATH[lang]}#history">${ui.allUpdates}</a></div>
-        <ul class="updates">
-${UPDATES.slice(0, 5).map((u) => `          ${updateItem(lang, u)}`).join("\n")}
-        </ul>
-      </section>
-    </div>
+    <section class="panel guides-panel" aria-labelledby="guides-title">
+      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
+      <div class="panel-body">
+        <p>${ui.guidesLead}</p>
+        <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
+      </div>
+    </section>
 
     <section class="why" aria-labelledby="why-title">
       <div class="panel-head"><h2 id="why-title" style="font-size:15px">${ui.whyTitle}</h2></div>

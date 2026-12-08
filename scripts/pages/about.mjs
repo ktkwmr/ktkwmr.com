@@ -1,9 +1,9 @@
 // About this site (https://ktkwmr.com/about/ and /ja/about/): who runs ktkwmr.com, why, how the apps and guides are
-// made, contact, disclaimer, copyright, and the full update history (UPDATES in home.mjs).
+// made, contact, disclaimer, and copyright.
 // Counts and the list of apps come from APPS, so this page needs no change when an app is added.
 // Update the date at the end (最終更新 / Last updated) when the text changes.
 import { ORIGIN, escapeHtml } from "./util.mjs";
-import { APPS, UPDATES, ABOUT_PATH, GUIDES_PATH, PRIVACY_PATH, HOME_PATH, CONTACT_EMAIL, appPath, updateItem } from "./home.mjs";
+import { APPS, ABOUT_PATH, GUIDES_PATH, PRIVACY_PATH, HOME_PATH, CONTACT_EMAIL, appPath } from "./home.mjs";
 import { renderDoc } from "./layout.mjs";
 
 const ISSUES = "https://github.com/ktkwmr/ktkwmr.com/issues";
@@ -13,11 +13,6 @@ const UPDATED = "2026-12-08";
 const appList = (lang) =>
   `<ul>
 ${APPS.map((a) => `  <li><a href="${appPath(lang, a.slug)}">${escapeHtml(a.name)}</a>: ${escapeHtml(a[lang].lead)}</li>`).join("\n")}
-</ul>`;
-
-const history = (lang) =>
-  `<ul class="updates">
-${UPDATES.map((u) => `  ${updateItem(lang, u)}`).join("\n")}
 </ul>`;
 
 const T = {
@@ -42,7 +37,7 @@ ${appList("en")}
 
 <h2 id="how">How they are made</h2>
 <p>What to build comes from my own practice and from the people who use the apps. I write the apps with the help of an AI coding assistant, and try each change on a phone and a computer before it goes live.</p>
-<p>Screenshots in the <a href="${GUIDES_PATH.en}">guides</a> are taken from the real apps, and tables of keys and tempos are generated from the same data the apps use. General facts are checked against specifications and official documentation. Musical examples are my own or in the public domain. If you find a mistake, please let me know.</p>
+<p>Screenshots in the <a href="${GUIDES_PATH.en}">guides</a> are taken from the real apps, and tables of keys and tempos are generated from the same data the apps use. I write them from my own musical knowledge with the help of AI; if you find a mistake, please let me know.</p>
 
 <h2 id="contact">Contact</h2>
 <p>Questions, bug reports, and requests are welcome by email (<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>) or on <a href="${ISSUES}" rel="noopener">GitHub Issues</a>. Replies may take a few days.</p>
@@ -52,9 +47,6 @@ ${appList("en")}
 
 <h2 id="copyright">Copyright</h2>
 <p>The text, images, and design of this site are © 2026 ktkwmr. The apps' source code is open source; libraries and AI models keep their own licenses, listed in each app. Please open only music you have the right to use.</p>
-
-<h2 id="history">History</h2>
-${history("en")}
 
 <p class="updated">Last updated: ${UPDATED}</p>
 `,
@@ -80,7 +72,7 @@ ${appList("ja")}
 
 <h2 id="how">作り方</h2>
 <p>何を作るかは、自分の練習や、使ってくれる人の声から決めています。開発には AI のコーディング支援を使い、変更はスマホと PC で試してから公開しています。</p>
-<p><a href="${GUIDES_PATH.ja}">ガイド</a>の画面写真は実際のアプリから撮り、キーやテンポの表はアプリと同じデータから作っています。一般的な知識は仕様書や公式の資料で確かめ、譜例は自作か著作権の切れた曲だけを使っています。間違いに気づいたら教えてください。</p>
+<p><a href="${GUIDES_PATH.ja}">ガイド</a>の画面写真は実際のアプリから撮り、キーやテンポの表はアプリと同じデータから作っています。自身の音楽の知識と AI のサポートで作成していますが、間違いに気づいたら教えてください。</p>
 
 <h2 id="contact">お問い合わせ</h2>
 <p>質問・不具合の報告・要望は、メール（<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>）か <a href="${ISSUES}" rel="noopener">GitHub Issues</a> へどうぞ。返信に数日かかることがあります。</p>
@@ -91,19 +83,10 @@ ${appList("ja")}
 <h2 id="copyright">著作権</h2>
 <p>このサイトの文章・画像・デザインの著作権は ktkwmr にあります（© 2026 ktkwmr）。アプリのソースコードはオープンソースで、使っているライブラリや AI モデルはそれぞれのライセンスに従います（各アプリに一覧があります）。読み込む曲や楽譜は、使う権利のあるものをお使いください。</p>
 
-<h2 id="history">更新履歴</h2>
-${history("ja")}
-
 <p class="updated">最終更新：${UPDATED.replace(/-/g, "/")}</p>
 `,
   },
 };
-
-const ABOUT_CSS = `
-    .doc .updates { padding: 0; list-style: none; font-size: 14px; }
-    .doc .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
-    .doc .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 3px; }
-`;
 
 export function renderAbout(lang) {
   const p = T[lang];
@@ -117,5 +100,5 @@ export function renderAbout(lang) {
     isPartOf: { "@type": "WebSite", name: "ktkwmr", url: ORIGIN + HOME_PATH[lang] },
     mainEntity: { "@type": "Person", name: "ktkwmr", email: CONTACT_EMAIL, url: ORIGIN + ABOUT_PATH[lang], sameAs: [GITHUB] },
   };
-  return renderDoc({ lang, paths: ABOUT_PATH, title: p.title, description: p.description, heading: p.heading, body: p.body(), css: ABOUT_CSS, jsonLd, source: "about.mjs" });
+  return renderDoc({ lang, paths: ABOUT_PATH, title: p.title, description: p.description, heading: p.heading, body: p.body(), jsonLd, source: "about.mjs" });
 }

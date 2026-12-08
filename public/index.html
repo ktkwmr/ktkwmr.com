@@ -414,20 +414,12 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides and what's new */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin: 0 0 40px; }
+    /* Guides */
     .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
+    .guides-panel { margin: 0 0 40px; }
     .panel .panel-head { padding: 14px 20px; }
-    .panel .panel-head a.path { text-decoration: none; }
-    .panel .panel-head a.path:hover { color: var(--ink); text-decoration: underline; }
-    .panel-body { padding: 16px 20px 20px; }
-    .panel-body p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-    .updates { margin: 0; padding: 8px 20px 14px; list-style: none; font-size: 14px; }
-    .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
-    .updates li:first-child { border-top: 0; }
-    .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 2px; }
-    .updates a { text-decoration: none; }
-    .updates a:hover { text-decoration: underline; }
+    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
+    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -441,7 +433,6 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .split { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -1059,25 +1050,13 @@
       </dl>
     </section>
 
-    <div class="split">
-      <section class="panel" aria-labelledby="guides-title">
-        <div class="panel-head"><h2 id="guides-title" style="font-size:15px">Guides</h2><span class="path">/guides/</span></div>
-        <div class="panel-body">
-          <p>How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.</p>
-          <a class="btn ghost" href="/guides/">See all guides</a>
-        </div>
-      </section>
-      <section class="panel" aria-labelledby="updates-title">
-        <div class="panel-head"><h2 id="updates-title" style="font-size:15px">What's new</h2><a class="path" href="/about/#history">Full history</a></div>
-        <ul class="updates">
-          <li><time datetime="2026-12-08">2026.12.08</time><span>Added this site's About page and a list of all guides.</span></li>
-          <li><time datetime="2026-12-05">2026.12.05</time><span><a href="/sheetmusicharmonizer/">New app: Sheet Music Harmonizer, which adds harmony lines to a photographed score.</a></span></li>
-          <li><time datetime="2026-12-05">2026.12.05</time><span>Apps are now tagged by what you start from and what they are for.</span></li>
-          <li><time datetime="2026-12-01">2026.12.01</time><span><a href="/partpracticeplayer/">New app: Part Practice Player, which turns a choir score into a practice track for your part.</a></span></li>
-          <li><time datetime="2026-11-28">2026.11.28</time><span>Published the privacy policy for the whole site.</span></li>
-        </ul>
-      </section>
-    </div>
+    <section class="panel guides-panel" aria-labelledby="guides-title">
+      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">Guides</h2><span class="path">/guides/</span></div>
+      <div class="panel-body">
+        <p>How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.</p>
+        <a class="btn ghost" href="/guides/">See all guides</a>
+      </div>
+    </section>
 
     <section class="why" aria-labelledby="why-title">
       <div class="panel-head"><h2 id="why-title" style="font-size:15px">Every app, the same promises</h2></div>

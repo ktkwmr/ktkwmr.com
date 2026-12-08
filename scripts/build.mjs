@@ -2,11 +2,11 @@
 // Generates the domain's top page and its sitemap:
 //   public/index.html, public/ja/index.html  (https://ktkwmr.com/ and /ja/: a list of all apps)
 //   public/privacy/index.html, public/ja/privacy/index.html  (the privacy policy for the whole domain)
-//   public/about/index.html, public/ja/about/index.html      (who runs the site, how the apps are made, history)
+//   public/about/index.html, public/ja/about/index.html      (who runs the site, how the apps are made)
 //   public/guides/index.html, public/ja/guides/index.html    (every app's guides in one list)
 //   public/sitemap.xml                       (the pages above; each app's sitemap is listed in public/robots.txt)
 //
-// The top page is written in scripts/pages/home.mjs (the apps are listed in its APPS, the history in UPDATES), the
+// The top page is written in scripts/pages/home.mjs (the apps are listed in its APPS), the
 // policy in scripts/pages/privacy.mjs, About in about.mjs, the list of guides in guides.mjs. The header, footer,
 // and frame of the text pages are in layout.mjs.
 //

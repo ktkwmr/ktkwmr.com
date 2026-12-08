@@ -223,20 +223,12 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides and what's new */
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin: 0 0 40px; }
+    /* Guides */
     .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
+    .guides-panel { margin: 0 0 40px; }
     .panel .panel-head { padding: 14px 20px; }
-    .panel .panel-head a.path { text-decoration: none; }
-    .panel .panel-head a.path:hover { color: var(--ink); text-decoration: underline; }
-    .panel-body { padding: 16px 20px 20px; }
-    .panel-body p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-    .updates { margin: 0; padding: 8px 20px 14px; list-style: none; font-size: 14px; }
-    .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
-    .updates li:first-child { border-top: 0; }
-    .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 2px; }
-    .updates a { text-decoration: none; }
-    .updates a:hover { text-decoration: underline; }
+    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
+    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -250,7 +242,6 @@
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .split { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -288,10 +279,6 @@
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
     .doc thead th { background: var(--hover-fill); }
     .doc .updated { color: var(--subtle); font-size: 13px; }
-
-    .doc .updates { padding: 0; list-style: none; font-size: 14px; }
-    .doc .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
-    .doc .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 3px; }
 
   </style>
   <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
@@ -342,7 +329,7 @@
 
 <h2 id="how">How they are made</h2>
 <p>What to build comes from my own practice and from the people who use the apps. I write the apps with the help of an AI coding assistant, and try each change on a phone and a computer before it goes live.</p>
-<p>Screenshots in the <a href="/guides/">guides</a> are taken from the real apps, and tables of keys and tempos are generated from the same data the apps use. General facts are checked against specifications and official documentation. Musical examples are my own or in the public domain. If you find a mistake, please let me know.</p>
+<p>Screenshots in the <a href="/guides/">guides</a> are taken from the real apps, and tables of keys and tempos are generated from the same data the apps use. I write them from my own musical knowledge with the help of AI; if you find a mistake, please let me know.</p>
 
 <h2 id="contact">Contact</h2>
 <p>Questions, bug reports, and requests are welcome by email (<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>) or on <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a>. Replies may take a few days.</p>
@@ -352,26 +339,6 @@
 
 <h2 id="copyright">Copyright</h2>
 <p>The text, images, and design of this site are © 2026 ktkwmr. The apps' source code is open source; libraries and AI models keep their own licenses, listed in each app. Please open only music you have the right to use.</p>
-
-<h2 id="history">History</h2>
-<ul class="updates">
-  <li><time datetime="2026-12-08">2026.12.08</time><span>Added this site's About page and a list of all guides.</span></li>
-  <li><time datetime="2026-12-05">2026.12.05</time><span><a href="/sheetmusicharmonizer/">New app: Sheet Music Harmonizer, which adds harmony lines to a photographed score.</a></span></li>
-  <li><time datetime="2026-12-05">2026.12.05</time><span>Apps are now tagged by what you start from and what they are for.</span></li>
-  <li><time datetime="2026-12-01">2026.12.01</time><span><a href="/partpracticeplayer/">New app: Part Practice Player, which turns a choir score into a practice track for your part.</a></span></li>
-  <li><time datetime="2026-11-28">2026.11.28</time><span>Published the privacy policy for the whole site.</span></li>
-  <li><time datetime="2026-11-27">2026.11.27</time><span><a href="/vocalharmonymaker/">New app: Vocal Harmony Maker, which creates harmony vocals from a song in the singer's own voice.</a></span></li>
-  <li><time datetime="2026-11-22">2026.11.22</time><span><a href="/karaoketrainer/">New app: Karaoke Trainer, which shows your pitch over the song's melody as you sing.</a></span></li>
-  <li><time datetime="2026-11-10">2026.11.10</time><span><a href="/notenamer/">New app: Note Namer, which writes note names under every note of a photographed score.</a></span></li>
-  <li><time datetime="2026-11-02">2026.11.02</time><span><a href="/demotrackmaker/">New app: Demo Track Maker, which builds a band backing from a chord progression.</a></span></li>
-  <li><time datetime="2026-10-31">2026.10.31</time><span><a href="/bandstemmixer/">Band Stem Mixer: key change and two new guides.</a></span></li>
-  <li><time datetime="2026-10-29">2026.10.29</time><span><a href="/bandstemmixer/">New app: Band Stem Mixer, which splits a song into vocals, drums, bass, and the rest.</a></span></li>
-  <li><time datetime="2026-10-26">2026.10.26</time><span><a href="/looptrainer/">Loop Trainer: five guides on practicing with loops and slow playback.</a></span></li>
-  <li><time datetime="2026-10-25">2026.10.25</time><span><a href="/vocalladder/">New app: Vocal Ladder, a piano accompaniment for vocal warm-ups that moves up a semitone at a time.</a></span></li>
-  <li><time datetime="2026-10-25">2026.10.25</time><span><a href="/looptrainer/">New app: Loop Trainer, for looping a section with any key and tempo.</a></span></li>
-  <li><time datetime="2026-10-25">2026.10.25</time><span><a href="/sheetmusicplayer/">Sheet Music Player: seven guides, from photo tips to how music recognition works.</a></span></li>
-  <li><time datetime="2026-10-23">2026.10.23</time><span>Opened this top page with Sheet Music Player, Chord Transposer, Guitar Chord Finder, and Setlist Metronome.</span></li>
-</ul>
 
 <p class="updated">Last updated: 2026-12-08</p>
 
