@@ -5,6 +5,9 @@
 // many there are (counts are computed). The apps live in their own repositories, so their
 // names, descriptions, and guide lists are copied here by hand.
 //
+// Articles one app shares word for word with another (canonical to the other app's article) are left out of `guides`,
+// so the list of guides has each article once: Note Namer's photo-tips and fix-errors are Sheet Music Player's.
+//
 // To add an app: add its icon to ICON (the same paths as its icons/icon.svg) and an entry to APPS
 // (cards are shown in that order) with tags from TAGS (one or more), and a PREVIEW: a small picture that shows what the app does
 // (its main screen, simplified). The preview is required; the build stops without one, because the
@@ -12,9 +15,13 @@
 // list is left out.
 
 import { ORIGIN, escapeHtml } from "./util.mjs";
+import { siteHeader, siteFooter } from "./layout.mjs";
 
 export const HOME_PATH = { en: "/", ja: "/ja/" };
 export const PRIVACY_PATH = { en: "/privacy/", ja: "/ja/privacy/" };
+export const ABOUT_PATH = { en: "/about/", ja: "/ja/about/" };
+export const GUIDES_PATH = { en: "/guides/", ja: "/ja/guides/" };
+export const CONTACT_EMAIL = "ktkwmrdev@gmail.com";
 // Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see public/usage-events.js)
 export const USAGE_TAGS = `  <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
   <script src="/cdn-cgi/zaraz/i.js" referrerpolicy="origin"></script>
@@ -345,12 +352,12 @@ export const APPS = [
     en: {
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
-      guides: [["guide", "How to use"], ["note-name-chart", "Note name chart"], ["reading-notes", "Reading notes on the staff"], ["sharps-and-flats", "Sharps, flats, and key signatures"], ["photo-tips", "Photo tips for sheet music"], ["fix-errors", "Fixing reading mistakes"], ["faq", "FAQ"]],
+      guides: [["guide", "How to use"], ["note-name-chart", "Note name chart"], ["reading-notes", "Reading notes on the staff"], ["sharps-and-flats", "Sharps, flats, and key signatures"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
-      guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["faq", "よくある質問"]],
+      guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["faq", "よくある質問"]],
     },
   },
   {
@@ -374,12 +381,12 @@ export const APPS = [
     tags: ["sheet", "harmony", "chords", "key"],
     en: {
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
-      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload; works offline"],
+      points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload"],
       guides: [["guide", "How to use"], ["harmony-practice", "How to practice singing harmony"], ["chords", "How the chords are found, and how to fix them"], ["how-it-works", "How the harmony is written"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "楽譜の写真からハモリを自動で作ります。メロディを見つけてコードを推定し、3度上・3度下・6度下のハモリを楽譜に書き加えます。コードの修正・移調・再生、MusicXML・MIDI・MP3・PDF で保存も。",
-      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし・オフライン"],
+      points: ["ハモリは 3度上・3度下・6度下", "コードは楽譜・伴奏・メロディから推定、修正可", "ブラウザ内で処理・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["harmony-practice", "ハモリの練習のしかた"], ["chords", "コードの推定と直し方"], ["how-it-works", "ハモリを作るしくみ"], ["faq", "よくある質問"]],
     },
   },
@@ -520,16 +527,16 @@ export const APPS = [
   },
 ];
 
-const appPath = (lang, slug) => `/${slug}/${lang === "ja" ? "ja/" : ""}`;
+export const appPath = (lang, slug) => `/${slug}/${lang === "ja" ? "ja/" : ""}`;
 
 export const UI = {
   en: {
     locale: "en_US",
     title: "ktkwmr – Web apps of musicians, by musicians, for musicians",
-    description: "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser, need no sign-up, and work offline.",
+    description: "Free web apps for musicians, made by a musician: tools for chord charts, tempo, guitar chords, and more. They run in your browser and need no sign-up.",
     other: { lang: "ja", label: "日本語", href: "/ja/" },
     heading: "Web apps of musicians,<br />by musicians,<br />for musicians.",
-    lead: "Tools a player actually wanted, made one at a time. They open instantly in your browser, work offline, and never ask you to sign up.",
+    lead: "Tools a player actually wanted, made one at a time. They open instantly in your browser and never ask you to sign up.",
     cta: "See the apps",
     devices: "Works on PC, tablet, and phone",
     appsTitle: "Apps",
@@ -540,13 +547,19 @@ export const UI = {
     why: [
       ["Free, no sign-up", "No accounts, no paywalls. Open the page and start playing."],
       ["Stays on your device", "Your charts and setlists are processed and saved in your browser, never uploaded."],
-      ["Works offline", "Add any app to your home screen. After the first visit, it opens without a connection."],
       ["English and Japanese", "Every app and guide is written in both languages, chosen from your browser."],
     ],
+    purposeTitle: "Find an app by what you want to do",
+    purposeLead: "Start from what you have (sheet music, a recording) or what you want to practice.",
+    guidesTitle: "Guides",
+    guidesLead: "How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.",
+    allGuides: "See all guides",
     footer: "© 2026 ktkwmr",
+    about: "About",
+    guidesNav: "Guides",
     privacy: "Privacy policy",
+    contact: "Contact",
     cookies: "Cookie settings",
-    source: "GitHub",
     feedback: "Feedback",
     nav: "Site",
   },
@@ -556,7 +569,7 @@ export const UI = {
     description: "ミュージシャンが作った、ミュージシャンのための無料 Web アプリ。コード譜・テンポ・ギターのコードなど、演奏に役立つ道具をブラウザだけで。登録不要で、オフラインでも使えます。",
     other: { lang: "en", label: "English", href: "/?lang=en" },
     heading: "ミュージシャンの<br />ミュージシャンによる<br />ミュージシャンのための<br />Web アプリ",
-    lead: "歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、オフラインでも動き、登録は必要ありません。",
+    lead: "歌う人・弾く人が本当に欲しかった道具を作っています。ブラウザですぐ開けて、登録は必要ありません。",
     cta: "アプリを見る",
     devices: "PC・タブレット・スマホに対応",
     appsTitle: "アプリ",
@@ -567,13 +580,19 @@ export const UI = {
     why: [
       ["無料・登録不要", "アカウントも課金もありません。開いたらすぐに使えます。"],
       ["データは端末の中だけ", "コード譜やセットリストはブラウザ内で処理・保存され、サーバーには送られません。"],
-      ["オフラインで動く", "ホーム画面に追加でき、一度開けば通信がなくても使えます。"],
       ["日本語と英語", "アプリもガイドも両方の言語で。ブラウザの言語で自動で切り替わります。"],
     ],
+    purposeTitle: "やりたいことからアプリを探す",
+    purposeLead: "手元にあるもの（楽譜・音源）や、練習したいことから選べます。",
+    guidesTitle: "ガイド",
+    guidesLead: "アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。",
+    allGuides: "ガイドの一覧へ",
     footer: "© 2026 ktkwmr",
+    about: "運営者情報",
+    guidesNav: "ガイド",
     privacy: "プライバシーポリシー",
+    contact: "お問い合わせ",
     cookies: "Cookie の設定",
-    source: "GitHub",
     feedback: "ご意見・ご質問",
     nav: "サイト",
   },
@@ -742,12 +761,29 @@ export const CSS = `
     /* Shared promises */
     .why { margin: 0 0 72px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
     .why .panel-head { padding: 14px 20px; }
-    .why ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .why ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
     .why li { padding: 20px 20px 24px; border-left: 1px solid var(--line); }
     .why li:first-child { border-left: 0; }
     .why .num { display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 12px; color: var(--subtle); }
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+
+    /* Find by purpose */
+    .purpose { margin: 0 0 28px; }
+    .section-lead { margin: -8px 0 16px; color: var(--muted); }
+    .purpose-list { columns: 4 240px; column-gap: 12px; margin: 0; }
+    .purpose-list > div { break-inside: avoid; margin: 0 0 12px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .purpose-list dt { margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+    .purpose-list dd { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 14px; }
+    .purpose-list dd a { text-decoration: none; color: var(--muted); }
+    .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Guides */
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
+    .guides-panel { margin: 0 0 40px; }
+    .panel .panel-head { padding: 14px 20px; }
+    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
+    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -761,9 +797,6 @@ export const CSS = `
     @media (max-width: 960px) {
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
-      .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .why li:nth-child(3) { border-left: 0; }
-      .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 560px) {
       body { font-size: 15px; }
@@ -773,6 +806,8 @@ export const CSS = `
       .why li { border-left: 0; border-top: 1px solid var(--line); }
       .why li:first-child { border-top: 0; }
       .site-foot nav { margin-left: 0; }
+      .head-links .hide-narrow { display: none; }
+      .head-links a { padding: 0 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .pv-beats span { animation: none; }
@@ -826,6 +861,9 @@ ${guides}
         </li>`;
 }
 
+// Tags in the order of TAGS, only those some app has
+export const usedTags = () => Object.keys(TAGS).filter((id) => APPS.some((a) => a.tags.includes(id)));
+
 export function renderHome(lang) {
   const ui = UI[lang];
   const url = ORIGIN + HOME_PATH[lang];
@@ -836,7 +874,7 @@ export function renderHome(lang) {
     url,
     description: ui.description,
     inLanguage: lang,
-    author: { "@type": "Person", name: "ktkwmr", url: "https://github.com/ktkwmr" },
+    publisher: { "@type": "Person", name: "ktkwmr", url: ORIGIN + ABOUT_PATH[lang], email: CONTACT_EMAIL },
     hasPart: APPS.map((a) => ({
       "@type": "WebApplication",
       name: a.name,
@@ -850,7 +888,7 @@ export function renderHome(lang) {
   };
 
   return `<!DOCTYPE html>
-<!-- Generated by scripts/build-pages.mjs from scripts/pages/home.mjs. Do not edit. -->
+<!-- Generated by scripts/build.mjs from scripts/pages/home.mjs. Do not edit. -->
 <html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
@@ -897,14 +935,7 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ")}
 ${USAGE_TAGS}
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="${HOME_PATH[lang]}">${MARK}<span>ktkwmr</span></a>
-      <nav class="head-links" aria-label="${ui.nav}">
-        <a href="${ui.other.href}" hreflang="${ui.other.lang}" lang="${ui.other.lang}">${ui.other.label}</a>
-      </nav>
-    </div>
-  </header>
+${siteHeader(lang, ui.other.href, HOME_PATH[lang])}
   <main class="wrap">
     <section class="hero">
       <div>
@@ -923,6 +954,28 @@ ${APPS.map((a) => card(lang, a)).join("\n")}
       </ul>
     </section>
 
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="section-head"><h2 id="purpose-title">${ui.purposeTitle}</h2></div>
+      <p class="section-lead">${ui.purposeLead}</p>
+      <dl class="purpose-list">
+${usedTags()
+  .map(
+    (id) => `        <div><dt>${escapeHtml(TAGS[id][lang])}</dt><dd>${APPS.filter((a) => a.tags.includes(id))
+      .map((a) => `<a href="${appPath(lang, a.slug)}">${escapeHtml(a.name)}</a>`)
+      .join("")}</dd></div>`
+  )
+  .join("\n")}
+      </dl>
+    </section>
+
+    <section class="panel guides-panel" aria-labelledby="guides-title">
+      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
+      <div class="panel-body">
+        <p>${ui.guidesLead}</p>
+        <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
+      </div>
+    </section>
+
     <section class="why" aria-labelledby="why-title">
       <div class="panel-head"><h2 id="why-title" style="font-size:15px">${ui.whyTitle}</h2></div>
       <ul>
@@ -930,20 +983,7 @@ ${ui.why.map(([h, p], i) => `        <li><span class="num">${String(i + 1).padSt
       </ul>
     </section>
   </main>
-  <footer class="site-foot">
-    <div class="wrap">
-      <a class="brand" href="${HOME_PATH[lang]}">${MARK}<span>ktkwmr</span></a>
-      <span>${ui.footer}</span>
-      <nav aria-label="${ui.nav}">
-        <a href="${PRIVACY_PATH[lang]}">${ui.privacy}</a>
-        <a href="#" class="cookie-settings">${ui.cookies}</a>
-        <a href="https://github.com/ktkwmr" rel="noopener">${ui.source}</a>
-        <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">${ui.feedback}</a>
-      </nav>
-    </div>
-  </footer>
-  <!-- Cloudflare Web Analytics (page views; no cookies) -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>
+${siteFooter(lang, HOME_PATH[lang])}
 </body>
 </html>
 `;
