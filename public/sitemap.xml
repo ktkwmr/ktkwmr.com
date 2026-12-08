@@ -15,6 +15,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/" />
   </url>
   <url>
+    <loc>https://ktkwmr.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/about/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/about/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/ja/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/about/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/about/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/guides/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/ja/guides/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/guides/" />
+  </url>
+  <url>
     <loc>https://ktkwmr.com/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/privacy/" />

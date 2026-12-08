@@ -12,9 +12,13 @@
 // list is left out.
 
 import { ORIGIN, escapeHtml } from "./util.mjs";
+import { siteHeader, siteFooter } from "./layout.mjs";
 
 export const HOME_PATH = { en: "/", ja: "/ja/" };
 export const PRIVACY_PATH = { en: "/privacy/", ja: "/ja/privacy/" };
+export const ABOUT_PATH = { en: "/about/", ja: "/ja/about/" };
+export const GUIDES_PATH = { en: "/guides/", ja: "/ja/guides/" };
+export const CONTACT_EMAIL = "ktkwmrdev@gmail.com";
 // Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see public/usage-events.js)
 export const USAGE_TAGS = `  <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
   <script src="/cdn-cgi/zaraz/i.js" referrerpolicy="origin"></script>
@@ -520,7 +524,28 @@ export const APPS = [
   },
 ];
 
-const appPath = (lang, slug) => `/${slug}/${lang === "ja" ? "ja/" : ""}`;
+// 更新情報（新しい順）。トップページに最新の数件、運営者情報（/about/）に全部を出す。
+// アプリの追加・大きな機能やガイドの追加・サイト全体の変更を、公開した日（本番に出た日）で足す。`slug` があればアプリへリンクする。
+export const UPDATES = [
+  { date: "2026-12-08", en: "Added this site's About page and a list of all guides.", ja: "運営者情報のページと、ガイドの一覧ページを追加しました。" },
+  { date: "2026-12-05", slug: "sheetmusicharmonizer", en: "New app: Sheet Music Harmonizer, which adds harmony lines to a photographed score.", ja: "新しいアプリ「Sheet Music Harmonizer」を公開しました。楽譜の写真からハモリを書き加えます。" },
+  { date: "2026-12-05", en: "Apps are now tagged by what you start from and what they are for.", ja: "アプリに、素材と目的のタグを付けました。" },
+  { date: "2026-12-01", slug: "partpracticeplayer", en: "New app: Part Practice Player, which turns a choir score into a practice track for your part.", ja: "新しいアプリ「Part Practice Player」を公開しました。合唱の楽譜を自分のパートの音取り音源にします。" },
+  { date: "2026-11-28", en: "Published the privacy policy for the whole site.", ja: "サイト全体のプライバシーポリシーを公開しました。" },
+  { date: "2026-11-27", slug: "vocalharmonymaker", en: "New app: Vocal Harmony Maker, which creates harmony vocals from a song in the singer's own voice.", ja: "新しいアプリ「Vocal Harmony Maker」を公開しました。曲のボーカルから、歌っている人の声のままハモリを作ります。" },
+  { date: "2026-11-22", slug: "karaoketrainer", en: "New app: Karaoke Trainer, which shows your pitch over the song's melody as you sing.", ja: "新しいアプリ「Karaoke Trainer」を公開しました。歌うと原曲のメロディに自分の音程が重なって表示されます。" },
+  { date: "2026-11-10", slug: "notenamer", en: "New app: Note Namer, which writes note names under every note of a photographed score.", ja: "新しいアプリ「Note Namer」を公開しました。楽譜の写真のすべての音符にドレミを書きます。" },
+  { date: "2026-11-02", slug: "demotrackmaker", en: "New app: Demo Track Maker, which builds a band backing from a chord progression.", ja: "新しいアプリ「Demo Track Maker」を公開しました。コード進行から伴奏を作り、歌やギターを重ねて録音できます。" },
+  { date: "2026-10-31", slug: "bandstemmixer", en: "Band Stem Mixer: key change and two new guides.", ja: "Band Stem Mixer にキー変更と、ガイド記事 2 本を追加しました。" },
+  { date: "2026-10-29", slug: "bandstemmixer", en: "New app: Band Stem Mixer, which splits a song into vocals, drums, bass, and the rest.", ja: "新しいアプリ「Band Stem Mixer」を公開しました。曲をボーカル・ドラム・ベース・その他に分けます。" },
+  { date: "2026-10-26", slug: "looptrainer", en: "Loop Trainer: five guides on practicing with loops and slow playback.", ja: "Loop Trainer のガイド記事 5 本を公開しました。" },
+  { date: "2026-10-25", slug: "vocalladder", en: "New app: Vocal Ladder, a piano accompaniment for vocal warm-ups that moves up a semitone at a time.", ja: "新しいアプリ「Vocal Ladder」を公開しました。発声練習のピアノ伴奏を半音ずつ上げながら弾きます。" },
+  { date: "2026-10-25", slug: "looptrainer", en: "New app: Loop Trainer, for looping a section with any key and tempo.", ja: "新しいアプリ「Loop Trainer」を公開しました。キーとテンポを変えて好きな区間をループ再生します。" },
+  { date: "2026-10-25", slug: "sheetmusicplayer", en: "Sheet Music Player: seven guides, from photo tips to how music recognition works.", ja: "Sheet Music Player のガイド記事 7 本を公開しました（楽譜の撮り方から、読み取りの仕組みまで）。" },
+  { date: "2026-10-23", en: "Opened this top page with Sheet Music Player, Chord Transposer, Guitar Chord Finder, and Setlist Metronome.", ja: "このトップページを公開しました（Sheet Music Player・Chord Transposer・Guitar Chord Finder・Setlist Metronome）。" },
+];
+
+export const appPath = (lang, slug) => `/${slug}/${lang === "ja" ? "ja/" : ""}`;
 
 export const UI = {
   en: {
@@ -543,10 +568,19 @@ export const UI = {
       ["Works offline", "Add any app to your home screen. After the first visit, it opens without a connection."],
       ["English and Japanese", "Every app and guide is written in both languages, chosen from your browser."],
     ],
+    purposeTitle: "Find an app by what you want to do",
+    purposeLead: "Start from what you have (sheet music, a recording) or what you want to practice.",
+    guidesTitle: "Guides",
+    guidesLead: (n) => `${n} articles on using the apps and on the music behind them: reading scores, tempo markings, keys, harmony, and more.`,
+    allGuides: "See all guides",
+    updatesTitle: "What's new",
+    allUpdates: "Full history",
     footer: "© 2026 ktkwmr",
+    about: "About",
+    guidesNav: "Guides",
     privacy: "Privacy policy",
+    contact: "Contact",
     cookies: "Cookie settings",
-    source: "GitHub",
     feedback: "Feedback",
     nav: "Site",
   },
@@ -570,10 +604,19 @@ export const UI = {
       ["オフラインで動く", "ホーム画面に追加でき、一度開けば通信がなくても使えます。"],
       ["日本語と英語", "アプリもガイドも両方の言語で。ブラウザの言語で自動で切り替わります。"],
     ],
+    purposeTitle: "やりたいことからアプリを探す",
+    purposeLead: "手元にあるもの（楽譜・音源）や、練習したいことから選べます。",
+    guidesTitle: "ガイド",
+    guidesLead: (n) => `アプリの使い方と、その背景にある音楽の知識の記事が ${n} 本。楽譜の読み方、速度記号、キー、ハモリなど。`,
+    allGuides: "ガイドの一覧へ",
+    updatesTitle: "更新情報",
+    allUpdates: "これまでの更新",
     footer: "© 2026 ktkwmr",
+    about: "運営者情報",
+    guidesNav: "ガイド",
     privacy: "プライバシーポリシー",
+    contact: "お問い合わせ",
     cookies: "Cookie の設定",
-    source: "GitHub",
     feedback: "ご意見・ご質問",
     nav: "サイト",
   },
@@ -749,6 +792,31 @@ export const CSS = `
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Find by purpose */
+    .purpose { margin: 0 0 28px; }
+    .section-lead { margin: -8px 0 16px; color: var(--muted); }
+    .purpose-list { columns: 4 240px; column-gap: 12px; margin: 0; }
+    .purpose-list > div { break-inside: avoid; margin: 0 0 12px; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .purpose-list dt { margin: 0 0 6px; font-weight: 700; font-size: 14px; }
+    .purpose-list dd { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 14px; }
+    .purpose-list dd a { text-decoration: none; color: var(--muted); }
+    .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Guides and what's new */
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; gap: 20px; margin: 0 0 40px; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
+    .panel .panel-head { padding: 14px 20px; }
+    .panel .panel-head a.path { text-decoration: none; }
+    .panel .panel-head a.path:hover { color: var(--ink); text-decoration: underline; }
+    .panel-body { padding: 16px 20px 20px; }
+    .panel-body p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .updates { margin: 0; padding: 8px 20px 14px; list-style: none; font-size: 14px; }
+    .updates li { display: flex; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
+    .updates li:first-child { border-top: 0; }
+    .updates time { flex: none; font-family: var(--mono); font-size: 12px; color: var(--subtle); padding-top: 2px; }
+    .updates a { text-decoration: none; }
+    .updates a:hover { text-decoration: underline; }
+
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
     .site-foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 24px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
@@ -762,6 +830,7 @@ export const CSS = `
       .hero { display: block; padding: 48px 0 36px; }
       .devices { display: none; }
       .why ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split { grid-template-columns: 1fr; }
       .why li:nth-child(3) { border-left: 0; }
       .why li:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
@@ -773,6 +842,8 @@ export const CSS = `
       .why li { border-left: 0; border-top: 1px solid var(--line); }
       .why li:first-child { border-top: 0; }
       .site-foot nav { margin-left: 0; }
+      .head-links .hide-narrow { display: none; }
+      .head-links a { padding: 0 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .pv-beats span { animation: none; }
@@ -826,6 +897,16 @@ ${guides}
         </li>`;
 }
 
+// Tags in the order of TAGS, only those some app has
+export const usedTags = () => Object.keys(TAGS).filter((id) => APPS.some((a) => a.tags.includes(id)));
+export const guideCount = () => APPS.reduce((n, a) => n + (a.en.guides || []).length, 0);
+
+export function updateItem(lang, u) {
+  const text = escapeHtml(u[lang]);
+  const body = u.slug ? `<a href="${appPath(lang, u.slug)}">${text}</a>` : text;
+  return `<li><time datetime="${u.date}">${u.date.replace(/-/g, ".")}</time><span>${body}</span></li>`;
+}
+
 export function renderHome(lang) {
   const ui = UI[lang];
   const url = ORIGIN + HOME_PATH[lang];
@@ -836,7 +917,7 @@ export function renderHome(lang) {
     url,
     description: ui.description,
     inLanguage: lang,
-    author: { "@type": "Person", name: "ktkwmr", url: "https://github.com/ktkwmr" },
+    publisher: { "@type": "Person", name: "ktkwmr", url: ORIGIN + ABOUT_PATH[lang], email: CONTACT_EMAIL },
     hasPart: APPS.map((a) => ({
       "@type": "WebApplication",
       name: a.name,
@@ -850,7 +931,7 @@ export function renderHome(lang) {
   };
 
   return `<!DOCTYPE html>
-<!-- Generated by scripts/build-pages.mjs from scripts/pages/home.mjs. Do not edit. -->
+<!-- Generated by scripts/build.mjs from scripts/pages/home.mjs. Do not edit. -->
 <html lang="${lang}">
 <head>
   <meta charset="UTF-8" />
@@ -897,14 +978,7 @@ ${JSON.stringify(jsonLd, null, 2).replace(/</g, "\\u003c").replace(/^/gm, "  ")}
 ${USAGE_TAGS}
 </head>
 <body>
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="${HOME_PATH[lang]}">${MARK}<span>ktkwmr</span></a>
-      <nav class="head-links" aria-label="${ui.nav}">
-        <a href="${ui.other.href}" hreflang="${ui.other.lang}" lang="${ui.other.lang}">${ui.other.label}</a>
-      </nav>
-    </div>
-  </header>
+${siteHeader(lang, ui.other.href, HOME_PATH[lang])}
   <main class="wrap">
     <section class="hero">
       <div>
@@ -923,6 +997,36 @@ ${APPS.map((a) => card(lang, a)).join("\n")}
       </ul>
     </section>
 
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="section-head"><h2 id="purpose-title">${ui.purposeTitle}</h2></div>
+      <p class="section-lead">${ui.purposeLead}</p>
+      <dl class="purpose-list">
+${usedTags()
+  .map(
+    (id) => `        <div><dt>${escapeHtml(TAGS[id][lang])}</dt><dd>${APPS.filter((a) => a.tags.includes(id))
+      .map((a) => `<a href="${appPath(lang, a.slug)}">${escapeHtml(a.name)}</a>`)
+      .join("")}</dd></div>`
+  )
+  .join("\n")}
+      </dl>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="guides-title">
+        <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
+        <div class="panel-body">
+          <p>${ui.guidesLead(guideCount())}</p>
+          <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="updates-title">
+        <div class="panel-head"><h2 id="updates-title" style="font-size:15px">${ui.updatesTitle}</h2><a class="path" href="${ABOUT_PATH[lang]}#history">${ui.allUpdates}</a></div>
+        <ul class="updates">
+${UPDATES.slice(0, 5).map((u) => `          ${updateItem(lang, u)}`).join("\n")}
+        </ul>
+      </section>
+    </div>
+
     <section class="why" aria-labelledby="why-title">
       <div class="panel-head"><h2 id="why-title" style="font-size:15px">${ui.whyTitle}</h2></div>
       <ul>
@@ -930,20 +1034,7 @@ ${ui.why.map(([h, p], i) => `        <li><span class="num">${String(i + 1).padSt
       </ul>
     </section>
   </main>
-  <footer class="site-foot">
-    <div class="wrap">
-      <a class="brand" href="${HOME_PATH[lang]}">${MARK}<span>ktkwmr</span></a>
-      <span>${ui.footer}</span>
-      <nav aria-label="${ui.nav}">
-        <a href="${PRIVACY_PATH[lang]}">${ui.privacy}</a>
-        <a href="#" class="cookie-settings">${ui.cookies}</a>
-        <a href="https://github.com/ktkwmr" rel="noopener">${ui.source}</a>
-        <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">${ui.feedback}</a>
-      </nav>
-    </div>
-  </footer>
-  <!-- Cloudflare Web Analytics (page views; no cookies) -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>
+${siteFooter(lang, HOME_PATH[lang])}
 </body>
 </html>
 `;
