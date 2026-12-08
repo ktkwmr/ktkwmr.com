@@ -5,6 +5,9 @@
 // many there are (counts are computed). The apps live in their own repositories, so their
 // names, descriptions, and guide lists are copied here by hand.
 //
+// Articles one app shares word for word with another (canonical to the other app's article) are left out of `guides`,
+// so the list of guides has each article once: Note Namer's photo-tips and fix-errors are Sheet Music Player's.
+//
 // To add an app: add its icon to ICON (the same paths as its icons/icon.svg) and an entry to APPS
 // (cards are shown in that order) with tags from TAGS (one or more), and a PREVIEW: a small picture that shows what the app does
 // (its main screen, simplified). The preview is required; the build stops without one, because the
@@ -349,12 +352,12 @@ export const APPS = [
     en: {
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
-      guides: [["guide", "How to use"], ["note-name-chart", "Note name chart"], ["reading-notes", "Reading notes on the staff"], ["sharps-and-flats", "Sharps, flats, and key signatures"], ["photo-tips", "Photo tips for sheet music"], ["fix-errors", "Fixing reading mistakes"], ["faq", "FAQ"]],
+      guides: [["guide", "How to use"], ["note-name-chart", "Note name chart"], ["reading-notes", "Reading notes on the staff"], ["sharps-and-flats", "Sharps, flats, and key signatures"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
-      guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["photo-tips", "楽譜の撮り方のコツ"], ["fix-errors", "読み取りミスの直し方"], ["faq", "よくある質問"]],
+      guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["faq", "よくある質問"]],
     },
   },
   {
