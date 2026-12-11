@@ -333,6 +333,7 @@ export const TAGS = {
   harmony: { en: "Harmony", ja: "ハモリ" },
   choir: { en: "Choir", ja: "合唱" },
   notenames: { en: "Note names", ja: "ドレミ" },
+  game: { en: "Game", ja: "ゲーム" },
   ear: { en: "Learn by ear", ja: "耳コピ" },
   key: { en: "Key change", ja: "キー変更" },
   chords: { en: "Chords", ja: "コード" },
@@ -378,8 +379,8 @@ export const APPS = [
   },
   {
     slug: "noteflash",
-    name: "NoteFlash",
-    tags: ["sheet", "notenames"],
+    name: "Note Flash",
+    tags: ["sheet", "notenames", "game"],
     en: {
       lead: "A note reading game: a note or a chord appears on the staff, and you press the right piano key before time runs out. Ten small steps from the notes around middle C to the bass clef, key signatures and the grand staff.",
       points: ["10 levels, chords, and a HARD mode", "Shows the notes you miss most", "Phones and computers, no sign-up"],
