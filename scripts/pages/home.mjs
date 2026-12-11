@@ -384,10 +384,12 @@ export const APPS = [
     en: {
       lead: "A note reading game: a note or a chord appears on the staff, and you press the right piano key before time runs out. Ten small steps from the notes around middle C to the bass clef, key signatures and the grand staff.",
       points: ["10 levels, chords, and a HARD mode", "Shows the notes you miss most", "Phones and computers, no sign-up"],
+      guides: [["guide", "How to play"], ["read-faster", "Reading notes faster"], ["bass-clef", "Bass clef and ledger lines"], ["key-signatures", "Reading key signatures"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "五線譜に出た音符や和音を、時間切れになる前にピアノの鍵盤で答える譜読みゲーム。真ん中のドのまわりから、ヘ音記号・調号・大譜表まで 10 段階で少しずつ。",
       points: ["10 レベル・和音・HARD モード", "苦手な音がわかる・練習できる", "スマホ・PC 対応、登録不要"],
+      guides: [["guide", "遊び方"], ["read-faster", "譜読みを速くするコツ"], ["bass-clef", "ヘ音記号と加線の音の覚え方"], ["key-signatures", "調号をすばやく読むコツ"], ["faq", "よくある質問"]],
     },
   },
   {
