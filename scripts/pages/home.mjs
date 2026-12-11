@@ -48,6 +48,8 @@ const ICON = {
     '<path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/>',
   notenamer:
     '<path d="M5 6.5h18M5 9.5h18M5 12.5h18" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M16.3 3.6v8.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="14.4" cy="12.6" rx="2.3" ry="1.7" transform="rotate(-20 14.4 12.6)" fill="#fff"/><path d="M14 16.1l1.7 2h5.5a1.5 1.5 0 0 1 1.5 1.5v2.9a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-2.9a1.5 1.5 0 0 1 1.5-1.5h5.5z" fill="#fff"/><path d="M8.4 21.1h2.6M12.7 21.1h2.6M17 21.1h2.6" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>',
+  noteflash:
+    '<path d="M4 6.5h20M4 9.5h20M4 12.5h20" stroke="#fff" stroke-width="1"/><ellipse cx="11" cy="11" rx="2.6" ry="1.8" transform="rotate(-20 11 11)" fill="#fff"/><path d="M17.2 4.2l-3 5.2h2.6l-2.2 5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17h20v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff"/><path d="M8 17v5M12 17v5M16 17v5M20 17v5" stroke="#000" stroke-width="2" stroke-linecap="round"/>',
   demotrackmaker:
     '<g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><path d="M5 9h8M5 14h8M5 19h6"/><path d="M20.5 6v12.6"/><path d="M20.5 6c1.6.9 3 1.7 3.4 3.6"/></g><ellipse cx="18.1" cy="19" rx="2.7" ry="2.05" fill="#fff" transform="rotate(-20 18.1 19)"/>',
   karaoketrainer:
@@ -236,6 +238,20 @@ const PREVIEW = {
               </svg>
               <div class="pv-controls"><span class="chip on">C D E</span><span class="chip">ドレミ</span><span class="chip">Do Re Mi</span></div>
             </div>`,
+  // A note on the staff, the time bar running out, and the right piano key lit
+  noteflash: `
+            <div class="pv-player" aria-hidden="true">
+              <svg class="pv-sheet" viewBox="0 0 252 104">
+                <g stroke="#000" stroke-width="1"><path d="M56 6h140M56 13h140M56 20h140M56 27h140M56 34h140"/><path d="M56 6v28M196 6v28" stroke-width="1.4"/></g>
+                <ellipse cx="126" cy="16.5" rx="5" ry="3.6" transform="rotate(-20 126 16.5)" fill="#000"/>
+                <path d="M121.4 17.5v20" stroke="#000" stroke-width="1.2"/>
+                <rect x="56" y="45" width="140" height="4" rx="2" fill="#e5e5e5"/><rect x="56" y="45" width="88" height="4" rx="2" fill="#000"/>
+                <g><rect x="56" y="58" width="20" height="42" fill="#b2f2bb" stroke="#000" stroke-width="1.2"/><rect x="76" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="96" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="116" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="136" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="156" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/><rect x="176" y="58" width="20" height="42" fill="#fff" stroke="#000" stroke-width="1.2"/></g>
+                <g><rect x="70" y="58" width="12" height="25" fill="#000"/><rect x="90" y="58" width="12" height="25" fill="#000"/><rect x="130" y="58" width="12" height="25" fill="#000"/><rect x="150" y="58" width="12" height="25" fill="#000"/><rect x="170" y="58" width="12" height="25" fill="#000"/></g>
+                <path d="M62 92l3 3 6-6" fill="none" stroke="#0b5d1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="pv-controls"><span class="chip on">Lv1&#8211;10</span><span class="chip">C D E</span><span class="chip">&#12489;&#12524;&#12511;</span></div>
+            </div>`,
   // A waveform with an A-B loop, played slower with the pitch unchanged
   looptrainer: `
             <div class="pv-loop" aria-hidden="true">
@@ -358,6 +374,19 @@ export const APPS = [
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "noteflash",
+    name: "NoteFlash",
+    tags: ["sheet", "notenames"],
+    en: {
+      lead: "A note reading game: a note or a chord appears on the staff, and you press the right piano key before time runs out. Ten small steps from the notes around middle C to the bass clef, key signatures and the grand staff.",
+      points: ["10 levels, chords, and a HARD mode", "Shows the notes you miss most", "Phones and computers, no sign-up"],
+    },
+    ja: {
+      lead: "五線譜に出た音符や和音を、時間切れになる前にピアノの鍵盤で答える譜読みゲーム。真ん中のドのまわりから、ヘ音記号・調号・大譜表まで 10 段階で少しずつ。",
+      points: ["10 レベル・和音・HARD モード", "苦手な音がわかる・練習できる", "スマホ・PC 対応、登録不要"],
     },
   },
   {
