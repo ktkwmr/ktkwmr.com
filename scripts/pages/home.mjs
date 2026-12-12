@@ -469,15 +469,15 @@ export const APPS = [
   },
   {
     slug: "bandstemmixer",
-    name: "Band Stem Mixer",
+    name: "Stem Splitter",
     tags: ["audio", "band", "ear", "key"],
     en: {
-      lead: "Split a band song into vocals, drums, bass, and other with AI, right in your browser, then mute, solo, and mix the parts to practice along. It can also change the key. Audio and video files.",
+      lead: "Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.",
       points: ["Mute, solo, fader; save as MP3", "Key change (all but drums)", "No upload; best on a PC"],
       guides: [["guide", "How to use"], ["minus-one", "Practicing with your part removed"], ["learn-by-ear", "Hearing the bass and drums clearly"], ["key-change", "Changing the key"], ["how-it-works", "How AI separation works"], ["better-results", "Tips for better separation"], ["faq", "FAQ"]],
     },
     ja: {
-      lead: "バンドの曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。パートごとにミュート・ソロ・音量を変えて練習できます。キーの変更も。音声ファイルと動画に対応。",
+      lead: "曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。",
       points: ["ミュート・ソロ・音量、MP3 で保存", "キー変更（ドラム以外）", "アップロードなし・PC 推奨"],
       guides: [["guide", "使い方ガイド"], ["minus-one", "自分のパートを消して練習する"], ["learn-by-ear", "ベースとドラムを聞き取る"], ["key-change", "曲のキーを変える"], ["how-it-works", "AI 音源分離の仕組み"], ["better-results", "うまく分離するコツ"], ["faq", "よくある質問"]],
     },
