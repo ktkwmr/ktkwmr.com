@@ -31,7 +31,7 @@ export const CF_TOKEN = "5c53079cb9a64d819d1ca53e8533ca63";
 // App icons: the same as each app's icons/icon.svg (white strokes on a black rounded square)
 const ICON = {
   chordtransposer:
-    '<g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M11 7v14M17 7v14M8 12.5l12-2.5M8 18.5l12-2.5"/></g>',
+    '<g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9.6A5.8 5.8 0 1 0 15 18.4"/><path d="M20.6 6.5v6.5M18.2 8.9l2.4-2.4 2.4 2.4M20.6 15v6.5M18.2 19.1l2.4 2.4 2.4-2.4"/></g>',
   setlistmetronome:
     '<g fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10.5 6.5h7l3 15h-13z"/><path d="M14 19.5l4-10"/></g><circle cx="17.2" cy="11.5" r="1.6" fill="#fff"/>',
   guitarchordfinder:
