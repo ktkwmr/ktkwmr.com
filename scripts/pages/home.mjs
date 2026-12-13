@@ -50,6 +50,8 @@ const ICON = {
     '<path d="M5 6.5h18M5 9.5h18M5 12.5h18" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M16.3 3.6v8.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="14.4" cy="12.6" rx="2.3" ry="1.7" transform="rotate(-20 14.4 12.6)" fill="#fff"/><path d="M14 16.1l1.7 2h5.5a1.5 1.5 0 0 1 1.5 1.5v2.9a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-2.9a1.5 1.5 0 0 1 1.5-1.5h5.5z" fill="#fff"/><path d="M8.4 21.1h2.6M12.7 21.1h2.6M17 21.1h2.6" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>',
   noteflash:
     '<path d="M4 6.5h20M4 9.5h20M4 12.5h20" stroke="#fff" stroke-width="1"/><ellipse cx="11" cy="11" rx="2.6" ry="1.8" transform="rotate(-20 11 11)" fill="#fff"/><path d="M17.2 4.2l-3 5.2h2.6l-2.2 5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17h20v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff"/><path d="M8 17v5M12 17v5M16 17v5M20 17v5" stroke="#000" stroke-width="2" stroke-linecap="round"/>',
+  notechain:
+    '<g fill="#fff"><rect x="4" y="4" width="5.6" height="5.6" rx="1.6" opacity=".35"/><rect x="11.2" y="4" width="5.6" height="5.6" rx="1.6" opacity=".35"/><rect x="18.4" y="4" width="5.6" height="5.6" rx="1.6"/><rect x="4" y="11.2" width="5.6" height="5.6" rx="1.6" opacity=".35"/><rect x="11.2" y="11.2" width="5.6" height="5.6" rx="1.6"/><rect x="18.4" y="11.2" width="5.6" height="5.6" rx="1.6" opacity=".35"/><rect x="4" y="18.4" width="5.6" height="5.6" rx="1.6"/><rect x="11.2" y="18.4" width="5.6" height="5.6" rx="1.6" opacity=".35"/><rect x="18.4" y="18.4" width="5.6" height="5.6" rx="1.6" opacity=".35"/></g><path d="M6.8 21.2 21.2 6.8" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
   demotrackmaker:
     '<path d="M5 4.5v5l4-2.5z" fill="#fff"/><circle cx="14" cy="7" r="2.5" fill="#fff"/><path d="M19.5 4.8v4.4M22.5 4.8v4.4" stroke="#fff" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/><path d="M4 12.5h20" stroke="#fff" stroke-opacity=".3" stroke-width="1"/><rect x="4" y="14.5" width="11" height="3.6" rx="1.1" fill="#fff"/><rect x="16.5" y="14.5" width="7.5" height="3.6" rx="1.1" fill="#fff"/><rect x="4" y="19.7" width="7" height="3.6" rx="1.1" fill="#fff" fill-opacity="0.55"/><rect x="12.5" y="19.7" width="11.5" height="3.6" rx="1.1" fill="#fff" fill-opacity="0.55"/>',
   karaoketrainer:
@@ -252,6 +254,16 @@ const PREVIEW = {
               </svg>
               <div class="pv-controls"><span class="chip on">Lv1&#8211;10</span><span class="chip">C D E</span><span class="chip">&#12489;&#12524;&#12511;</span></div>
             </div>`,
+  // A board of note tiles with a chain traced in scale order (G major: C D E F♯ G)
+  notechain: `
+            <div class="pv-player" aria-hidden="true">
+              <svg class="pv-sheet" viewBox="0 0 252 104">
+                <g><rect x="32" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="56" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="80" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="104" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="128" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="152" y="4" width="20" height="20" rx="5" fill="#b2f2bb" stroke="#000" stroke-width="1.4"/><rect x="176" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="200" y="4" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="32" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="56" y="28" width="20" height="20" rx="5" fill="#b2f2bb" stroke="#000" stroke-width="1.4"/><rect x="80" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="104" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="128" y="28" width="20" height="20" rx="5" fill="#b2f2bb" stroke="#000" stroke-width="1.4"/><rect x="152" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="176" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="200" y="28" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="32" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="56" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="80" y="52" width="20" height="20" rx="5" fill="#b2f2bb" stroke="#000" stroke-width="1.4"/><rect x="104" y="52" width="20" height="20" rx="5" fill="#b2f2bb" stroke="#000" stroke-width="1.4"/><rect x="128" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="152" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="176" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="200" y="52" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="32" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="56" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="80" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="104" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="128" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="152" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="176" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/><rect x="200" y="76" width="20" height="20" rx="5" fill="#fff" stroke="#000" stroke-width="1"/></g>
+                <path d="M66.0 38.0 90.0 62.0 114.0 62.0 138.0 38.0 162.0 14.0" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".25"/>
+                <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="#000"><text x="42.0" y="17.6">E</text><text x="66.0" y="17.6">B</text><text x="90.0" y="17.6">D</text><text x="114.0" y="17.6">A</text><text x="138.0" y="17.6">C</text><text x="162.0" y="17.6">G</text><text x="186.0" y="17.6">E</text><text x="210.0" y="17.6">B</text><text x="42.0" y="41.6">A</text><text x="66.0" y="41.6">C</text><text x="90.0" y="41.6">G</text><text x="114.0" y="41.6">D</text><text x="138.0" y="41.6">F&#9839;</text><text x="162.0" y="41.6">B</text><text x="186.0" y="41.6">C</text><text x="210.0" y="41.6">A</text><text x="42.0" y="65.6">G</text><text x="66.0" y="65.6">E</text><text x="90.0" y="65.6">D</text><text x="114.0" y="65.6">E</text><text x="138.0" y="65.6">A</text><text x="162.0" y="65.6">F</text><text x="186.0" y="65.6">D</text><text x="210.0" y="65.6">G</text><text x="42.0" y="89.6">B</text><text x="66.0" y="89.6">A</text><text x="90.0" y="89.6">F</text><text x="114.0" y="89.6">C</text><text x="138.0" y="89.6">G</text><text x="162.0" y="89.6">E</text><text x="186.0" y="89.6">B</text><text x="210.0" y="89.6">D</text></g>
+              </svg>
+              <div class="pv-controls"><span class="chip on">C D E</span><span class="chip">&#12489;&#12524;&#12511;</span><span class="chip">&#9839; &#9837;</span></div>
+            </div>`,
   // A waveform with an A-B loop, played slower with the pitch unchanged
   looptrainer: `
             <div class="pv-loop" aria-hidden="true">
@@ -390,6 +402,19 @@ export const APPS = [
       lead: "五線譜に出た音符や和音を、時間切れになる前にピアノの鍵盤で答える譜読みゲーム。真ん中のドのまわりから、ヘ音記号・調号・大譜表まで 10 段階で少しずつ。",
       points: ["10 レベル・和音・HARD モード", "苦手な音がわかる・練習できる", "スマホ・PC 対応、登録不要"],
       guides: [["guide", "遊び方"], ["read-faster", "譜読みを速くするコツ"], ["bass-clef", "ヘ音記号と加線の音の覚え方"], ["key-signatures", "調号をすばやく読むコツ"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "notechain",
+    name: "NoteChain",
+    tags: ["notenames", "game"],
+    en: {
+      lead: "A music puzzle game: trace neighbouring note tiles in scale order (C D E or Do Re Mi, up or down) to clear them, against a 60-second clock. Pick any of the 15 major keys and beat your best score; on harder levels, fake notes without the key's sharp or flat are mixed in.",
+      points: ["15 major keys, 3 difficulties", "See and hear each key's scale", "Phones and computers, no sign-up"],
+    },
+    ja: {
+      lead: "音名のタイルをドレミの順になぞって消す音楽パズル。15 の長調から選んで、60 秒で自己ベストを目指します。難易度を上げると、調号の ♯・♭ がつかないニセモノが混ざります。",
+      points: ["15 の長調・3 段階の難易度", "調ごとの音階を見て・聞ける", "スマホ・PC 対応、登録不要"],
     },
   },
   {
