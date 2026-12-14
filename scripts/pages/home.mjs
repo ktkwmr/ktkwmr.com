@@ -420,10 +420,12 @@ export const APPS = [
     en: {
       lead: "A music puzzle game: trace neighbouring note tiles in scale order (C D E or Do Re Mi, up or down) to clear them, against a 60-second clock. Pick any of the 15 major keys and beat your best score; on harder levels, fake notes without the key's sharp or flat are mixed in.",
       points: ["15 major keys, 3 difficulties", "See and hear each key's scale", "Phones and computers, no sign-up"],
+      guides: [["guide", "How to play"], ["major-scales", "The 15 major scales"], ["circle-of-fifths", "The circle of fifths"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "音名のタイルをドレミの順になぞって消す音楽パズル。15 の長調から選んで、60 秒で自己ベストを目指します。難易度を上げると、調号の ♯・♭ がつかないニセモノが混ざります。",
       points: ["15 の長調・3 段階の難易度", "調ごとの音階を見て・聞ける", "スマホ・PC 対応、登録不要"],
+      guides: [["guide", "遊び方"], ["major-scales", "15の長調の音階"], ["circle-of-fifths", "五度圏"], ["faq", "よくある質問"]],
     },
   },
   {
