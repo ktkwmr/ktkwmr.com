@@ -235,41 +235,6 @@
       {
         "@type": "Article",
         "name": "使い方ガイド",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/guide/"
-      },
-      {
-        "@type": "Article",
-        "name": "自分のパートを消して練習する",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/minus-one/"
-      },
-      {
-        "@type": "Article",
-        "name": "ベースとドラムを聞き取る",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/learn-by-ear/"
-      },
-      {
-        "@type": "Article",
-        "name": "曲のキーを変える",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/key-change/"
-      },
-      {
-        "@type": "Article",
-        "name": "AI 音源分離の仕組み",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/how-it-works/"
-      },
-      {
-        "@type": "Article",
-        "name": "うまく分離するコツ",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/better-results/"
-      },
-      {
-        "@type": "Article",
-        "name": "よくある質問",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/faq/"
-      },
-      {
-        "@type": "Article",
-        "name": "使い方ガイド",
         "url": "https://ktkwmr.com/looptrainer/ja/guide/"
       },
       {
@@ -391,11 +356,6 @@
         "@type": "Article",
         "name": "使い方ガイド",
         "url": "https://ktkwmr.com/setlistmetronome/ja/guide/"
-      },
-      {
-        "@type": "Article",
-        "name": "テンポ記号と BPM の目安",
-        "url": "https://ktkwmr.com/setlistmetronome/ja/tempo-markings/"
       },
       {
         "@type": "Article",
@@ -586,6 +546,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -596,12 +566,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -647,6 +611,7 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -794,21 +759,6 @@
   </ul>
   <p class="open"><a href="/vocalladder/ja/">アプリを開く: Vocal Ladder →</a></p>
 </section>
-<section class="app-guides" aria-labelledby="g-bandstemmixer">
-  <h2 id="g-bandstemmixer"><a href="/bandstemmixer/ja/">Stem Splitter</a></h2>
-  <ul class="tags"><li>音源</li><li>バンド</li><li>耳コピ</li><li>キー変更</li></ul>
-  <p class="desc">曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。</p>
-  <ul class="list">
-    <li><a href="/bandstemmixer/ja/guide/">使い方ガイド</a></li>
-    <li><a href="/bandstemmixer/ja/minus-one/">自分のパートを消して練習する</a></li>
-    <li><a href="/bandstemmixer/ja/learn-by-ear/">ベースとドラムを聞き取る</a></li>
-    <li><a href="/bandstemmixer/ja/key-change/">曲のキーを変える</a></li>
-    <li><a href="/bandstemmixer/ja/how-it-works/">AI 音源分離の仕組み</a></li>
-    <li><a href="/bandstemmixer/ja/better-results/">うまく分離するコツ</a></li>
-    <li><a href="/bandstemmixer/ja/faq/">よくある質問</a></li>
-  </ul>
-  <p class="open"><a href="/bandstemmixer/ja/">アプリを開く: Stem Splitter →</a></p>
-</section>
 <section class="app-guides" aria-labelledby="g-looptrainer">
   <h2 id="g-looptrainer"><a href="/looptrainer/ja/">Loop Trainer</a></h2>
   <ul class="tags"><li>音源</li><li>耳コピ</li><li>キー変更</li></ul>
@@ -871,7 +821,6 @@
   <p class="desc">セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。</p>
   <ul class="list">
     <li><a href="/setlistmetronome/ja/guide/">使い方ガイド</a></li>
-    <li><a href="/setlistmetronome/ja/tempo-markings/">テンポ記号と BPM の目安</a></li>
     <li><a href="/setlistmetronome/ja/time-signatures/">拍子の基本</a></li>
     <li><a href="/setlistmetronome/ja/shuffle-and-swing/">シャッフルとハネのリズム</a></li>
     <li><a href="/setlistmetronome/ja/faq/">よくある質問</a></li>
@@ -887,6 +836,7 @@
       <nav aria-label="サイト">
         <a href="/ja/about/">運営者情報</a>
         <a href="/ja/guides/" aria-current="page">ガイド</a>
+        <a href="/ja/updates/">更新履歴</a>
         <a href="/ja/privacy/">プライバシーポリシー</a>
         <a href="mailto:ktkwmrdev@gmail.com">お問い合わせ</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>

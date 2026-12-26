@@ -3,7 +3,7 @@
 //
 // Everything here is used inside functions only, so the circular import with home.mjs is safe.
 import { ORIGIN, escapeHtml } from "./util.mjs";
-import { CSS, MARK, CF_TOKEN, UI, HOME_PATH, PRIVACY_PATH, ABOUT_PATH, GUIDES_PATH, USAGE_TAGS, CONTACT_EMAIL } from "./home.mjs";
+import { CSS, MARK, CF_TOKEN, UI, HOME_PATH, PRIVACY_PATH, ABOUT_PATH, GUIDES_PATH, UPDATES_PATH, USAGE_TAGS, CONTACT_EMAIL } from "./home.mjs";
 
 // `other`: the URL of this page in the other language. `current`: the path of this page (marked in the menus).
 export function siteHeader(lang, other, current) {
@@ -32,6 +32,7 @@ export function siteFooter(lang, current) {
       <nav aria-label="${ui.nav}">
         <a href="${ABOUT_PATH[lang]}"${mark(ABOUT_PATH[lang])}>${ui.about}</a>
         <a href="${GUIDES_PATH[lang]}"${mark(GUIDES_PATH[lang])}>${ui.guidesNav}</a>
+        <a href="${UPDATES_PATH[lang]}"${mark(UPDATES_PATH[lang])}>${ui.updates}</a>
         <a href="${PRIVACY_PATH[lang]}"${mark(PRIVACY_PATH[lang])}>${ui.privacy}</a>
         <a href="mailto:${CONTACT_EMAIL}">${ui.contact}</a>
         <a href="#" class="cookie-settings">${ui.cookies}</a>
@@ -51,6 +52,7 @@ export const DOC_CSS = `
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }

@@ -22,6 +22,7 @@ public/
   privacy/  ja/privacy/                    # generated: the privacy policy for the whole domain (scripts/pages/privacy.mjs)
   about/  ja/about/                        # generated: who runs the site, how the apps and guides are made (scripts/pages/about.mjs)
   guides/  ja/guides/                      # generated: every app's guides in one list (scripts/pages/guides.mjs)
+  updates/  ja/updates/                    # generated: what changed, by date (scripts/pages/updates.mjs)
   usage-events.js    # usage analytics (Cloudflare Zaraz → GA4, only after consent); a copy of webapp-baseline templates/public/__slug__/usage-events.js
   robots.txt         # Sitemap: lines for the top page and every app
   ads.txt            # Google AdSense (authorized sellers)
@@ -34,6 +35,8 @@ scripts/
   pages/about.mjs    # About (operator, how the apps are made, contact, disclaimer)
   pages/guides.mjs   # the list of all guides
   pages/privacy.mjs  # the privacy policy for the whole domain (the Zaraz cookie banner links to it)
+  pages/app-notes.mjs  # what each app saves, sends, and records, and its notes and credits (used by privacy.mjs and about.mjs)
+  pages/updates.mjs  # the list of updates
   build.mjs          # writes the top page and sitemap.xml (--check to verify)
   og-image.html      # source of og-image.png
   render-images.mjs  # renders og-image.png and the icons (needs Playwright)
@@ -51,10 +54,10 @@ The same when an app adds, renames, or removes a guide, or changes its name, des
 
 ## Privacy and analytics / プライバシーと計測
 
-`/privacy/` (`/ja/privacy/`) is the privacy policy for the whole domain: the top page and what every app shares (Cloudflare, Web Analytics without cookies, and Google Analytics through Cloudflare Zaraz only if you choose “Accept all” in the cookie banner). The banner's text in the Zaraz dashboard links to it. Each app has its own policy as well (`/<slug>/privacy/`).
+`/privacy/` (`/ja/privacy/`) is the privacy policy for the whole domain: the top page and what every app shares (Cloudflare, Web Analytics without cookies, and Google Analytics through Cloudflare Zaraz only if you choose “Accept all” in the cookie banner). The banner's text in the Zaraz dashboard links to it. It is the only policy: what each app saves, sends, and records is in section 6 (`/privacy/#<slug>`, from `scripts/pages/app-notes.mjs`), and `/<slug>/privacy/` redirects there.
 The top page, the policy, and the 404 page load `/cdn-cgi/zaraz/i.js` and `/usage-events.js` (events start with `home_`: taps `home_tap` and time on the page `home_engaged`). The footer has “Cookie settings”, which opens the banner again.
 
-`/privacy/`（`/ja/privacy/`）はドメイン全体のプライバシーポリシー（トップページと、全アプリに共通する Cloudflare・Cookie なしの閲覧数・Cookie のバナーで「すべて同意」を選んだ場合だけの Google アナリティクス）。Zaraz の管理画面のバナーの文言からリンクしています。各アプリにもそれぞれのポリシー（`/<slug>/privacy/`）があります。
+`/privacy/`（`/ja/privacy/`）はドメイン全体のプライバシーポリシー（トップページと、全アプリに共通する Cloudflare・Cookie なしの閲覧数・Cookie のバナーで「すべて同意」を選んだ場合だけの Google アナリティクス）。Zaraz の管理画面のバナーの文言からリンクしています。ポリシーはこれ 1 つで、アプリごとの内容は 6.（`/ja/privacy/#<slug>`、`scripts/pages/app-notes.mjs`）にあり、`/<slug>/privacy/` はここへ転送します。
 トップページ・ポリシー・404 は `/cdn-cgi/zaraz/i.js` と `/usage-events.js` を読みます（イベントは `home_tap`・`home_engaged`）。フッターの「Cookie の設定」でバナーを開き直せます。
 
 ## Development / 開発

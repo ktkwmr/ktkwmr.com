@@ -5,8 +5,8 @@
 // many there are (counts are computed). The apps live in their own repositories, so their
 // names, descriptions, and guide lists are copied here by hand.
 //
-// Articles one app shares word for word with another (canonical to the other app's article) are left out of `guides`,
-// so the list of guides has each article once: Note Namer's photo-tips and fix-errors are Sheet Music Player's.
+// Articles one app shares word for word with another (they redirect to the other app's article) are left out of `guides`,
+// so the list of guides has each article once: Note Namer's photo-tips and fix-errors redirect to Sheet Music Player's.
 //
 // To add an app: add its icon to ICON (the same paths as its icons/icon.svg) and an entry to APPS
 // (cards are shown in that order) with tags from TAGS (one or more), and a PREVIEW: a small picture that shows what the app does
@@ -21,6 +21,7 @@ export const HOME_PATH = { en: "/", ja: "/ja/" };
 export const PRIVACY_PATH = { en: "/privacy/", ja: "/ja/privacy/" };
 export const ABOUT_PATH = { en: "/about/", ja: "/ja/about/" };
 export const GUIDES_PATH = { en: "/guides/", ja: "/ja/guides/" };
+export const UPDATES_PATH = { en: "/updates/", ja: "/ja/updates/" };
 export const CONTACT_EMAIL = "ktkwmrdev@gmail.com";
 // Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see public/usage-events.js)
 export const USAGE_TAGS = `  <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
@@ -58,8 +59,6 @@ const ICON = {
     '<path d="M6.5 12.6v11" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M4.5 12h4" stroke="#000"/><circle cx="6.5" cy="8.3" r="4.3" fill="#fff"/><path d="M2.4 8.4h8.2" stroke="#000"/><rect x="11.5" y="19" width="7.2" height="3.2" rx="1.6" fill="#8a8a8a"/><rect x="19" y="11.5" width="6.5" height="3.2" rx="1.6" fill="#8a8a8a"/><path d="M13.1 20.6h1.4l.6-2.8 1 4.4.5-1.6h1.8l1.2-7.5h1.2l.6-2.8 1 4.4.5-1.6h.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   vocalharmonymaker:
     '<path stroke="#fb923c" stroke-width="2.6" stroke-linecap="round" fill="none" d="M5 13h3M10.5 11h3M16 8.5h2.5M21 10.5h2"/><path stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" d="M5 19.5h3M10.5 17.5h3M16 15h2.5M21 17h2"/>',
-  bandstemmixer:
-    '<path d="M4 11v6M6.5 8.5v11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14C12 14 12.5 6.5 15.5 6.5M9 14C12 14 12.5 11.5 15.5 11.5M9 14C12 14 12.5 16.5 15.5 16.5M9 14C12 14 12.5 21.5 15.5 21.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><path d="M18 6v1M20.7 5.25v2.5M23.4 5.75v1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 10.25v2.5M20.7 11v1M23.4 10.5v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 15.75v1.5M20.7 15.75v1.5M23.4 15v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 20.5v2M20.7 20v3M23.4 21v1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
 };
 const icon = (slug, cls = "app-icon") =>
   `<svg class="${cls}" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/>${ICON[slug]}</svg>`;
@@ -329,18 +328,6 @@ const PREVIEW = {
               </svg>
               <div class="pv-controls"><span class="chip on">3rd above</span><span class="chip">Guide</span><span class="chip">MP3</span></div>
             </div>`,
-  // A song split into four parts, each with its own fader (vocals muted, as when singing along)
-  bandstemmixer: `
-            <div class="pv-stems" aria-hidden="true">
-              <svg class="pv-mixer" viewBox="0 0 252 100">
-                <path d="M8 46v8 M14 40v20 M20 34v32 M26 38v24 M32 30v40 M38 36v28 M44 42v16 M50 33v34 M56 39v22 M62 45v10" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/>
-                <path d="M72 50h14M81 44l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700"><text x="98" y="23" fill="#a3a3a3">Vocals</text><text x="98" y="45">Drums</text><text x="98" y="67">Bass</text><text x="98" y="89">Other</text></g>
-                <g stroke-width="3" stroke-linecap="round"><path d="M146 20h96" stroke="#d4d4d4"/><path d="M146 42h96M146 64h96M146 86h96" stroke="#d4d4d4"/><path d="M146 42h70M146 64h82M146 86h52" stroke="#000"/></g>
-                <g stroke-width="1.4"><circle cx="216" cy="20" r="5.5" fill="#fff" stroke="#a3a3a3"/><circle cx="216" cy="42" r="5.5" fill="#fff" stroke="#000"/><circle cx="228" cy="64" r="5.5" fill="#fff" stroke="#000"/><circle cx="198" cy="86" r="5.5" fill="#fff" stroke="#000"/></g>
-              </svg>
-              <div class="pv-controls"><span class="chip on">M Vocals</span><span class="chip">S</span><span class="chip">MP3</span></div>
-            </div>`,
 };
 
 // Tags: a fixed vocabulary, so the same thing always has the same name (in both languages).
@@ -504,21 +491,6 @@ export const APPS = [
     },
   },
   {
-    slug: "bandstemmixer",
-    name: "Stem Splitter",
-    tags: ["audio", "band", "ear", "key"],
-    en: {
-      lead: "Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.",
-      points: ["Mute, solo, fader; save as MP3", "Key change (all but drums)", "No upload; best on a PC"],
-      guides: [["guide", "How to use"], ["minus-one", "Practicing with your part removed"], ["learn-by-ear", "Hearing the bass and drums clearly"], ["key-change", "Changing the key"], ["how-it-works", "How AI separation works"], ["better-results", "Tips for better separation"], ["faq", "FAQ"]],
-    },
-    ja: {
-      lead: "曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。",
-      points: ["ミュート・ソロ・音量、MP3 で保存", "キー変更（ドラム以外）", "アップロードなし・PC 推奨"],
-      guides: [["guide", "使い方ガイド"], ["minus-one", "自分のパートを消して練習する"], ["learn-by-ear", "ベースとドラムを聞き取る"], ["key-change", "曲のキーを変える"], ["how-it-works", "AI 音源分離の仕組み"], ["better-results", "うまく分離するコツ"], ["faq", "よくある質問"]],
-    },
-  },
-  {
     slug: "looptrainer",
     name: "Loop Trainer",
     tags: ["audio", "ear", "key"],
@@ -585,12 +557,12 @@ export const APPS = [
     en: {
       lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
       points: ["Switch songs with one tap", "8ths, 16ths, triplets, shuffle", "Accents and five sounds"],
-      guides: [["guide", "How to use"], ["tempo-markings", "Tempo markings and BPM"], ["time-signatures", "Time signatures explained"], ["shuffle-and-swing", "Shuffle and swing"], ["faq", "FAQ"]],
+      guides: [["guide", "How to use"], ["time-signatures", "Time signatures explained"], ["shuffle-and-swing", "Shuffle and swing"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "セットリストの曲ごとに、テンポ・拍子・リズム・音色を覚えておけるメトロノーム。",
       points: ["ワンタップで曲を切り替え", "8 分・16 分・3 連・シャッフル", "アクセントと 5 種類の音色"],
-      guides: [["guide", "使い方ガイド"], ["tempo-markings", "テンポ記号と BPM の目安"], ["time-signatures", "拍子の基本"], ["shuffle-and-swing", "シャッフルとハネのリズム"], ["faq", "よくある質問"]],
+      guides: [["guide", "使い方ガイド"], ["time-signatures", "拍子の基本"], ["shuffle-and-swing", "シャッフルとハネのリズム"], ["faq", "よくある質問"]],
     },
   },
 ];
@@ -619,12 +591,15 @@ export const UI = {
     ],
     purposeTitle: "Find an app by what you want to do",
     purposeLead: "Start from what you have (sheet music, a recording) or what you want to practice.",
-    guidesTitle: "Guides",
     guidesLead: "How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.",
     allGuides: "See all guides",
     footer: "© 2026 ktkwmr",
     about: "About",
     guidesNav: "Guides",
+    updates: "Updates",
+    pathsTitle: "Where to start",
+    pathsLead: "How the apps fit together, by what you play or sing.",
+    picksTitle: "Guides to read first",
     privacy: "Privacy policy",
     contact: "Contact",
     cookies: "Cookie settings",
@@ -652,12 +627,15 @@ export const UI = {
     ],
     purposeTitle: "やりたいことからアプリを探す",
     purposeLead: "手元にあるもの（楽譜・音源）や、練習したいことから選べます。",
-    guidesTitle: "ガイド",
     guidesLead: "アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。",
     allGuides: "ガイドの一覧へ",
     footer: "© 2026 ktkwmr",
     about: "運営者情報",
     guidesNav: "ガイド",
+    updates: "更新履歴",
+    pathsTitle: "はじめての方へ",
+    pathsLead: "歌う・弾く場面ごとに、アプリを使う順番をまとめました。",
+    picksTitle: "まず読んでほしいガイド",
     privacy: "プライバシーポリシー",
     contact: "お問い合わせ",
     cookies: "Cookie の設定",
@@ -837,6 +815,16 @@ export const CSS = `
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -847,12 +835,6 @@ export const CSS = `
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -933,6 +915,49 @@ ${guides}
 
 // Tags in the order of TAGS, only those some app has
 export const usedTags = () => Object.keys(TAGS).filter((id) => APPS.some((a) => a.tags.includes(id)));
+
+// "Where to start": how the apps work together, for four kinds of musicians. {slug} becomes a link to the app,
+// {slug/guide|label} a link to one of its guides. An unknown app or guide stops the build.
+const PATHS = [
+  {
+    en: ["Choir and chorus", "Photograph the score in {partpracticeplayer} and listen with your part louder. Once you know it, switch to “all but mine” and hold your part against the others. {vocalladder} plays the piano for your warm-up first."],
+    ja: ["合唱・コーラス", "{partpracticeplayer}で楽譜を撮り、自分のパートを大きくして聴きます。覚えたら「自分以外」に切り替えて、ほかのパートにつられずに歌えるか試します。練習前の発声には{vocalladder}を。"],
+  },
+  {
+    en: ["Singing with a guitar", "Measure your range in {karaoketrainer} to see which key suits you. Move the chord chart to that key in {chordtransposer}, check the {chordtransposer/capo-chart|capo chart}, and look up shapes you do not know in {guitarchordfinder}."],
+    ja: ["ギター弾き語り", "{karaoketrainer}で音域を測ると、曲ごとに歌いやすいキーがわかります。そのキーに{chordtransposer}でコード譜を移調し、{chordtransposer/capo-chart|カポ位置の早見表}でカポを決めます。知らない押さえ方は{guitarchordfinder}で。"],
+  },
+  {
+    en: ["Playing in a band", "Loop the hard bars slowly in {looptrainer} and let it speed up a little each time. If the recording is in another tuning, change its key to match your instrument. Keep each song's tempo in {setlistmetronome} for rehearsals and shows."],
+    ja: ["バンド", "{looptrainer}で難しい小節をゆっくりループし、1 周ごとに少しずつ速くします。録音のチューニングが違うときは、キーを自分の楽器に合わせます。曲ごとのテンポは{setlistmetronome}に入れて、リハーサルと本番で使います。"],
+  },
+  {
+    en: ["Writing songs", "Type a chord progression into {demotrackmaker} to get bass, piano, and drums, then sing over it. The guide on {demotrackmaker/make-a-demo|making a song demo} goes from the key and tempo to a file you can share."],
+    ja: ["作曲", "{demotrackmaker}にコード進行を入れると、ベース・ピアノ・ドラムの伴奏ができ、その上に歌を録音できます。キーとテンポの決め方から共有までは{demotrackmaker/make-a-demo|デモ音源の作り方}にまとめています。"],
+  },
+];
+// Guides shown on the top page
+const PICKS = [
+  { app: "sheetmusicplayer", slug: "photo-tips", en: "The same score, read from six kinds of photos and compared note by note.", ja: "同じ楽譜を 6 通りの写真で読み取り、音符がどれだけ合っていたかを比べました。" },
+  { app: "partpracticeplayer", slug: "learn-your-part", en: "Four steps from listening to your part to holding it against the others.", ja: "自分のパートを聴くところから、ほかのパートの中で保つところまでの 4 ステップ。" },
+  { app: "vocalharmonymaker", slug: "harmony", en: "Which harmony suits your voice, and how to stop being pulled to the melody.", ja: "上ハモ・下ハモの選び方と、主旋律につられないための練習法。" },
+  { app: "demotrackmaker", slug: "make-a-demo", en: "Key, tempo, backing, a guide vocal, and the mix, in order.", ja: "キーとテンポ、伴奏、仮歌、仕上げまでを順番に。" },
+];
+function appBySlug(slug) {
+  const a = APPS.find((x) => x.slug === slug);
+  if (!a) throw new Error(`home.mjs: no app "${slug}" in APPS`);
+  return a;
+}
+function guideLabel(lang, slug, guide) {
+  const g = appBySlug(slug)[lang].guides.find(([s]) => s === guide);
+  if (!g) throw new Error(`home.mjs: ${slug} has no guide "${guide}"`);
+  return g[1];
+}
+const linkApps = (lang, text) =>
+  text.replace(/\{([a-z]+)(?:\/([a-z-]+)\|([^}]+))?\}/g, (_, slug, guide, label) => {
+    if (guide) guideLabel(lang, slug, guide);
+    return `<a href="${appPath(lang, slug)}${guide ? guide + "/" : ""}">${escapeHtml(label || appBySlug(slug).name)}</a>`;
+  });
 
 export function renderHome(lang) {
   const ui = UI[lang];
@@ -1017,6 +1042,14 @@ ${siteHeader(lang, ui.other.href, HOME_PATH[lang])}
       </div>${DEVICES(ui.devices)}
     </section>
 
+    <section class="paths" aria-labelledby="paths-title">
+      <div class="section-head"><h2 id="paths-title">${ui.pathsTitle}</h2></div>
+      <p class="section-lead">${ui.pathsLead}</p>
+      <div class="path-list">
+${PATHS.map((p) => `        <div><h3>${escapeHtml(p[lang][0])}</h3><p>${linkApps(lang, p[lang][1])}</p></div>`).join("\n")}
+      </div>
+    </section>
+
     <section aria-labelledby="apps">
       <div class="section-head"><h2 id="apps">${ui.appsTitle}</h2><span class="count">${String(APPS.length).padStart(2, "0")}</span></div>
       <ul class="apps">
@@ -1038,12 +1071,13 @@ ${usedTags()
       </dl>
     </section>
 
-    <section class="panel guides-panel" aria-labelledby="guides-title">
-      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">${ui.guidesTitle}</h2><span class="path">${GUIDES_PATH[lang]}</span></div>
-      <div class="panel-body">
-        <p>${ui.guidesLead}</p>
-        <a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a>
+    <section class="paths" aria-labelledby="guides-title">
+      <div class="section-head"><h2 id="guides-title">${ui.picksTitle}</h2></div>
+      <p class="section-lead">${ui.guidesLead}</p>
+      <div class="path-list">
+${PICKS.map((g) => `        <div><h3><a href="${appPath(lang, g.app)}${g.slug}/">${escapeHtml(guideLabel(lang, g.app, g.slug))}</a></h3><p>${escapeHtml(g[lang])}</p><p class="from">${escapeHtml(appBySlug(g.app).name)}</p></div>`).join("\n")}
       </div>
+      <p class="more"><a class="btn ghost" href="${GUIDES_PATH[lang]}">${ui.allGuides}</a></p>
     </section>
 
     <section class="why" aria-labelledby="why-title">

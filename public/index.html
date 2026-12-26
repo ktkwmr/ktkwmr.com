@@ -169,20 +169,6 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Stem Splitter",
-        "url": "https://ktkwmr.com/bandstemmixer/",
-        "description": "Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.",
-        "keywords": "Audio files, Band, Learn by ear, Key change",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "WebApplication",
         "name": "Loop Trainer",
         "url": "https://ktkwmr.com/looptrainer/",
         "description": "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
@@ -433,6 +419,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -443,12 +439,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -542,8 +532,19 @@
       </figure>
     </section>
 
+    <section class="paths" aria-labelledby="paths-title">
+      <div class="section-head"><h2 id="paths-title">Where to start</h2></div>
+      <p class="section-lead">How the apps fit together, by what you play or sing.</p>
+      <div class="path-list">
+        <div><h3>Choir and chorus</h3><p>Photograph the score in <a href="/partpracticeplayer/">Part Practice Player</a> and listen with your part louder. Once you know it, switch to “all but mine” and hold your part against the others. <a href="/vocalladder/">Vocal Ladder</a> plays the piano for your warm-up first.</p></div>
+        <div><h3>Singing with a guitar</h3><p>Measure your range in <a href="/karaoketrainer/">Karaoke Trainer</a> to see which key suits you. Move the chord chart to that key in <a href="/chordtransposer/">Chord Transposer</a>, check the <a href="/chordtransposer/capo-chart/">capo chart</a>, and look up shapes you do not know in <a href="/guitarchordfinder/">Guitar Chord Finder</a>.</p></div>
+        <div><h3>Playing in a band</h3><p>Loop the hard bars slowly in <a href="/looptrainer/">Loop Trainer</a> and let it speed up a little each time. If the recording is in another tuning, change its key to match your instrument. Keep each song's tempo in <a href="/setlistmetronome/">Setlist Metronome</a> for rehearsals and shows.</p></div>
+        <div><h3>Writing songs</h3><p>Type a chord progression into <a href="/demotrackmaker/">Demo Track Maker</a> to get bass, piano, and drums, then sing over it. The guide on <a href="/demotrackmaker/make-a-demo/">making a song demo</a> goes from the key and tempo to a file you can share.</p></div>
+      </div>
+    </section>
+
     <section aria-labelledby="apps">
-      <div class="section-head"><h2 id="apps">Apps</h2><span class="count">15</span></div>
+      <div class="section-head"><h2 id="apps">Apps</h2><span class="count">14</span></div>
       <ul class="apps">
         <li class="card">
           <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><path d="M4 6.5h20M4 9.5h20M4 12.5h20M4 15.5h20" stroke="#fff" stroke-width="1" stroke-linecap="round"/><ellipse cx="9.5" cy="14" rx="2.6" ry="1.85" transform="rotate(-20 9.5 14)" fill="#fff"/><path d="M11.9 13.4V4.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="19.5" cy="19.5" r="5.5" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M18 16.8v5.4l4.4-2.7z" fill="#000"/></svg><span>Sheet Music Player</span></div>
@@ -919,44 +920,6 @@
           </div>
         </li>
         <li class="card">
-          <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><path d="M4 11v6M6.5 8.5v11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14C12 14 12.5 6.5 15.5 6.5M9 14C12 14 12.5 11.5 15.5 11.5M9 14C12 14 12.5 16.5 15.5 16.5M9 14C12 14 12.5 21.5 15.5 21.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><path d="M18 6v1M20.7 5.25v2.5M23.4 5.75v1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 10.25v2.5M20.7 11v1M23.4 10.5v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 15.75v1.5M20.7 15.75v1.5M23.4 15v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 20.5v2M20.7 20v3M23.4 21v1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span>Stem Splitter</span></div>
-          <a class="preview" href="/bandstemmixer/" tabindex="-1" aria-hidden="true">
-            <div class="pv-stems" aria-hidden="true">
-              <svg class="pv-mixer" viewBox="0 0 252 100">
-                <path d="M8 46v8 M14 40v20 M20 34v32 M26 38v24 M32 30v40 M38 36v28 M44 42v16 M50 33v34 M56 39v22 M62 45v10" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/>
-                <path d="M72 50h14M81 44l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700"><text x="98" y="23" fill="#a3a3a3">Vocals</text><text x="98" y="45">Drums</text><text x="98" y="67">Bass</text><text x="98" y="89">Other</text></g>
-                <g stroke-width="3" stroke-linecap="round"><path d="M146 20h96" stroke="#d4d4d4"/><path d="M146 42h96M146 64h96M146 86h96" stroke="#d4d4d4"/><path d="M146 42h70M146 64h82M146 86h52" stroke="#000"/></g>
-                <g stroke-width="1.4"><circle cx="216" cy="20" r="5.5" fill="#fff" stroke="#a3a3a3"/><circle cx="216" cy="42" r="5.5" fill="#fff" stroke="#000"/><circle cx="228" cy="64" r="5.5" fill="#fff" stroke="#000"/><circle cx="198" cy="86" r="5.5" fill="#fff" stroke="#000"/></g>
-              </svg>
-              <div class="pv-controls"><span class="chip on">M Vocals</span><span class="chip">S</span><span class="chip">MP3</span></div>
-            </div>
-          </a>
-          <div class="card-body">
-            <h3><a href="/bandstemmixer/">Stem Splitter</a></h3>
-            <ul class="tags" aria-label="Tags"><li>Audio files</li><li>Band</li><li>Learn by ear</li><li>Key change</li></ul>
-            <p class="desc">Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.</p>
-            <ul class="points">
-              <li>Mute, solo, fader; save as MP3</li>
-              <li>Key change (all but drums)</li>
-              <li>No upload; best on a PC</li>
-            </ul>
-            <a class="btn" href="/bandstemmixer/" aria-label="Open app: Stem Splitter">Open app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <details class="guides">
-              <summary>Guides <span class="n">7</span></summary>
-              <ul>
-                <li><a href="/bandstemmixer/guide/">How to use</a></li>
-                <li><a href="/bandstemmixer/minus-one/">Practicing with your part removed</a></li>
-                <li><a href="/bandstemmixer/learn-by-ear/">Hearing the bass and drums clearly</a></li>
-                <li><a href="/bandstemmixer/key-change/">Changing the key</a></li>
-                <li><a href="/bandstemmixer/how-it-works/">How AI separation works</a></li>
-                <li><a href="/bandstemmixer/better-results/">Tips for better separation</a></li>
-                <li><a href="/bandstemmixer/faq/">FAQ</a></li>
-              </ul>
-            </details>
-          </div>
-        </li>
-        <li class="card">
           <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A6.5 6.5 0 1 1 14 7.5"/><path d="M11.6 4.9l2.8 2.6-2.8 2.6"/></g><path d="M12 10.8v6.4l5-3.2z" fill="#fff"/></svg><span>Loop Trainer</span></div>
           <a class="preview" href="/looptrainer/" tabindex="-1" aria-hidden="true">
             <div class="pv-loop" aria-hidden="true">
@@ -1123,10 +1086,9 @@
             </ul>
             <a class="btn" href="/setlistmetronome/" aria-label="Open app: Setlist Metronome">Open app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <details class="guides">
-              <summary>Guides <span class="n">5</span></summary>
+              <summary>Guides <span class="n">4</span></summary>
               <ul>
                 <li><a href="/setlistmetronome/guide/">How to use</a></li>
-                <li><a href="/setlistmetronome/tempo-markings/">Tempo markings and BPM</a></li>
                 <li><a href="/setlistmetronome/time-signatures/">Time signatures explained</a></li>
                 <li><a href="/setlistmetronome/shuffle-and-swing/">Shuffle and swing</a></li>
                 <li><a href="/setlistmetronome/faq/">FAQ</a></li>
@@ -1142,29 +1104,33 @@
       <p class="section-lead">Start from what you have (sheet music, a recording) or what you want to practice.</p>
       <dl class="purpose-list">
         <div><dt>Sheet music</dt><dd><a href="/sheetmusicplayer/">Sheet Music Player</a><a href="/notenamer/">Note Namer</a><a href="/noteflash/">Note Flash</a><a href="/partpracticeplayer/">Part Practice Player</a><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a></dd></div>
-        <div><dt>Audio files</dt><dd><a href="/vocalharmonymaker/">Vocal Harmony Maker</a><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/bandstemmixer/">Stem Splitter</a><a href="/looptrainer/">Loop Trainer</a></dd></div>
+        <div><dt>Audio files</dt><dd><a href="/vocalharmonymaker/">Vocal Harmony Maker</a><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/looptrainer/">Loop Trainer</a></dd></div>
         <div><dt>Singing</dt><dd><a href="/partpracticeplayer/">Part Practice Player</a><a href="/vocalharmonymaker/">Vocal Harmony Maker</a><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/vocalladder/">Vocal Ladder</a></dd></div>
         <div><dt>Harmony</dt><dd><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/">Vocal Harmony Maker</a></dd></div>
         <div><dt>Choir</dt><dd><a href="/partpracticeplayer/">Part Practice Player</a><a href="/vocalladder/">Vocal Ladder</a></dd></div>
         <div><dt>Note names</dt><dd><a href="/notenamer/">Note Namer</a><a href="/noteflash/">Note Flash</a><a href="/notechain/">Note Chain</a></dd></div>
         <div><dt>Game</dt><dd><a href="/noteflash/">Note Flash</a><a href="/notechain/">Note Chain</a></dd></div>
-        <div><dt>Learn by ear</dt><dd><a href="/bandstemmixer/">Stem Splitter</a><a href="/looptrainer/">Loop Trainer</a></dd></div>
-        <div><dt>Key change</dt><dd><a href="/sheetmusicplayer/">Sheet Music Player</a><a href="/notenamer/">Note Namer</a><a href="/partpracticeplayer/">Part Practice Player</a><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/">Vocal Harmony Maker</a><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/bandstemmixer/">Stem Splitter</a><a href="/looptrainer/">Loop Trainer</a><a href="/chordtransposer/">Chord Transposer</a></dd></div>
+        <div><dt>Learn by ear</dt><dd><a href="/looptrainer/">Loop Trainer</a></dd></div>
+        <div><dt>Key change</dt><dd><a href="/sheetmusicplayer/">Sheet Music Player</a><a href="/notenamer/">Note Namer</a><a href="/partpracticeplayer/">Part Practice Player</a><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/">Vocal Harmony Maker</a><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/looptrainer/">Loop Trainer</a><a href="/chordtransposer/">Chord Transposer</a></dd></div>
         <div><dt>Chords</dt><dd><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a><a href="/demotrackmaker/">Demo Track Maker</a><a href="/chordtransposer/">Chord Transposer</a><a href="/guitarchordfinder/">Guitar Chord Finder</a></dd></div>
         <div><dt>Guitar</dt><dd><a href="/demotrackmaker/">Demo Track Maker</a><a href="/chordtransposer/">Chord Transposer</a><a href="/guitarchordfinder/">Guitar Chord Finder</a></dd></div>
-        <div><dt>Band</dt><dd><a href="/bandstemmixer/">Stem Splitter</a><a href="/setlistmetronome/">Setlist Metronome</a></dd></div>
+        <div><dt>Band</dt><dd><a href="/setlistmetronome/">Setlist Metronome</a></dd></div>
         <div><dt>Live</dt><dd><a href="/setlistmetronome/">Setlist Metronome</a></dd></div>
         <div><dt>Recording</dt><dd><a href="/karaoketrainer/">Karaoke Trainer</a><a href="/demotrackmaker/">Demo Track Maker</a></dd></div>
         <div><dt>Songwriting</dt><dd><a href="/demotrackmaker/">Demo Track Maker</a></dd></div>
       </dl>
     </section>
 
-    <section class="panel guides-panel" aria-labelledby="guides-title">
-      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">Guides</h2><span class="path">/guides/</span></div>
-      <div class="panel-body">
-        <p>How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.</p>
-        <a class="btn ghost" href="/guides/">See all guides</a>
+    <section class="paths" aria-labelledby="guides-title">
+      <div class="section-head"><h2 id="guides-title">Guides to read first</h2></div>
+      <p class="section-lead">How to use each app, and the basics behind it: reading scores, tempo markings, keys, harmony.</p>
+      <div class="path-list">
+        <div><h3><a href="/sheetmusicplayer/photo-tips/">Photo tips for sheet music</a></h3><p>The same score, read from six kinds of photos and compared note by note.</p><p class="from">Sheet Music Player</p></div>
+        <div><h3><a href="/partpracticeplayer/learn-your-part/">How to learn your choir part</a></h3><p>Four steps from listening to your part to holding it against the others.</p><p class="from">Part Practice Player</p></div>
+        <div><h3><a href="/vocalharmonymaker/harmony/">Practicing harmonies</a></h3><p>Which harmony suits your voice, and how to stop being pulled to the melody.</p><p class="from">Vocal Harmony Maker</p></div>
+        <div><h3><a href="/demotrackmaker/make-a-demo/">Making a song demo</a></h3><p>Key, tempo, backing, a guide vocal, and the mix, in order.</p><p class="from">Demo Track Maker</p></div>
       </div>
+      <p class="more"><a class="btn ghost" href="/guides/">See all guides</a></p>
     </section>
 
     <section class="why" aria-labelledby="why-title">
@@ -1183,6 +1149,7 @@
       <nav aria-label="Site">
         <a href="/about/">About</a>
         <a href="/guides/">Guides</a>
+        <a href="/updates/">Updates</a>
         <a href="/privacy/">Privacy policy</a>
         <a href="mailto:ktkwmrdev@gmail.com">Contact</a>
         <a href="#" class="cookie-settings">Cookie settings</a>
