@@ -190,6 +190,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -200,12 +210,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -251,11 +255,14 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
     .doc thead th { background: var(--hover-fill); }
     .doc .updated { color: var(--subtle); font-size: 13px; }
+
+    .doc h4 { margin: 14px 0 4px; font-size: 14px; }
 
   </style>
   <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
@@ -276,15 +283,17 @@
   <main class="wrap doc">
     <h1>Privacy policy</h1>
 
-<p class="lead">This policy covers https://ktkwmr.com/ (the list of apps) and what all the apps on ktkwmr.com have in common. Each app also has its own privacy policy, which explains what the app does with the files you open (see “Each app” below). In short: the music, charts, and recordings you use in the apps stay on your device.</p>
+<p class="lead">This policy covers https://ktkwmr.com/ and every app on ktkwmr.com. Sections 1 to 5 apply to all of them; section 6 says what each app does with the files you open, what it saves, and what it records. In short: the music, charts, and recordings you use in the apps stay on your device.</p>
 
 <h2 id="operator">1. Operator</h2>
 <p>ktkwmr (an individual; see <a href="/about/">About</a>). Questions: <a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a> or <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a>.</p>
 
 <h2 id="files">2. Your files</h2>
-<p>The apps work inside your browser. The files you open, what you type, and what you record are processed on your device and are not uploaded. What an app saves in your browser (settings, recent songs) is listed in its own policy; you can remove it by clearing the site's data in your browser.</p>
+<p>The apps work inside your browser. The files you open, what you type, and what you record are processed on your device and are not uploaded. There are no accounts, and we do not ask for your name, email address, or other personal information.</p>
+<p>What each app saves in your browser (settings, recent songs) stays on your device and is not sent to us; it is listed in section 6. To delete it, clear the data of this site (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
 
 <h2 id="external">3. Information sent outside</h2>
+<p>Your browser sends information to the following services. Together with “Extra information sent outside” in section 6, this list serves as the notice of external transmission required under Japan's Telecommunications Business Act.</p>
 <div class="table-wrap">
   <table>
     <thead><tr><th scope="col">Service</th><th scope="col">When</th><th scope="col">Information sent</th><th scope="col">Purpose</th></tr></thead>
@@ -293,10 +302,11 @@
       <tr><th scope="row"><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Web Analytics</a> (Cloudflare, Inc.)</th><td>Every page view</td><td>IP address, browser information, the URL of the page, referrer, page load time. No cookies are used.</td><td>Counting page views</td></tr>
       <tr><th scope="row"><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Zaraz</a> (Cloudflare, Inc.)</th><td>Every page view, and when you use an app (such as tapping a button)</td><td>IP address, browser information, the URL of the page, referrer, and the usage events in section 5</td><td>Showing the cookie banner, and passing usage events on to Google Analytics only if you agree</td></tr>
       <tr><th scope="row"><a href="https://policies.google.com/privacy" rel="noopener">Google Analytics</a> (Google LLC)</th><td>Only if you choose “Accept all” in the cookie banner. Sent from Cloudflare's servers, not from your browser</td><td>A random ID for your browser, the URL of the page, referrer, browser information, approximate location from a shortened IP address, and the usage events in section 5</td><td>Understanding how the site is used, to improve it</td></tr>
+      <tr><th scope="row"><a href="https://policies.google.com/technologies/ads" rel="noopener">Google AdSense</a> (Google LLC)</th><td>When you open the app screen of Sheet Music Player, Note Namer, Part Practice Player (not the guides or other pages)</td><td>Cookies and other identifiers, IP address, browser information (user agent), the URL of the page, referrer, and which ads were shown and clicked</td><td>Showing ads (which may be based on your visits to this and other sites), measuring them, and preventing fraud</td></tr>
     </tbody>
   </table>
 </div>
-<p>Some apps also download libraries or an AI model from other hosts (such as jsDelivr or Hugging Face). Each app's policy lists them. Your files are not sent with them.</p>
+<p>Some apps also download libraries from another host (jsDelivr); section 6 says which. Your files are not sent with them.</p>
 
 <h2 id="cookies">4. Cookies</h2>
 <p>The site uses cookies for analytics (and, in some apps, for ads; see below):</p>
@@ -304,35 +314,269 @@
   <li><b>Your choice in the cookie banner</b> (set by Cloudflare Zaraz when you choose), so the banner is not shown again. One choice applies to every app on ktkwmr.com.</li>
   <li><b>A random ID for Google Analytics</b>, only if you choose “Accept all”, to count returning visits. It does not contain your name or other personal details.</li>
 </ul>
-<p>You can change your choice at any time from “Cookie settings” at the bottom of each page. Some apps show ads from Google AdSense on the app screen, and Google and its partners set cookies for them. Each app's policy (below) says whether the app shows ads. This page shows no ads.</p>
+<p>You can change your choice at any time from “Cookie settings” at the bottom of each page. That choice is for analytics.</p>
+<p id="ads"><b>Advertising:</b> the app screens of Sheet Music Player, Note Namer, Part Practice Player (not the guides or other pages) show ads from <b>Google AdSense</b>, and Google and its partners set cookies for them. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a>, or opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a>. See also <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses cookies in advertising</a>. In the EEA, the UK, and Switzerland, Google's consent message asks for your choice before personalized ads are shown. Your sheet music is never sent to ad vendors.</p>
 
 <h2 id="analytics">5. Analytics</h2>
 <p>Page views are counted with <b>Cloudflare Web Analytics</b>, without cookies and without tracking visitors across sites.</p>
-<p>Only if you agree in the cookie banner, <b>Google Analytics</b> (through <b>Cloudflare Zaraz</b>) also records how the apps and guides are used, so we can improve them: the pages viewed and for how long, where you came from, the buttons and links tapped and the settings changed (by name, and for settings their value), how long sound was played, and the kind, length, number, and result of what an app did (such as “an MP3 file of 4 minutes, separated in 40 seconds”). Each app's policy lists exactly what it records.</p>
+<p>Only if you agree in the cookie banner, <b>Google Analytics</b> (through <b>Cloudflare Zaraz</b>) also records how the apps and guides are used, so we can improve them: the pages viewed and for how long, where you came from, the buttons and links tapped and the settings changed (by name, and for settings their value), how long sound was played, and the kind, length, number, and result of what an app did (such as “an MP3 file of 4 minutes, separated in 40 seconds”). Section 6 lists what each app records.</p>
 <p>File names, titles, the names you give to things, what you type, and the music, charts, and recordings themselves are never sent. The data goes to Google from Cloudflare's servers (your browser does not connect to Google), with the end of your IP address removed. Google signals and advertising features are turned off, and the data is kept for 14 months. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>. If you choose “Reject all”, or do not choose, nothing is sent to Google Analytics.</p>
 
 <h2 id="apps">6. Each app</h2>
+<p><a href="#sheetmusicplayer">Sheet Music Player</a> · <a href="#notenamer">Note Namer</a> · <a href="#noteflash">Note Flash</a> · <a href="#notechain">Note Chain</a> · <a href="#partpracticeplayer">Part Practice Player</a> · <a href="#sheetmusicharmonizer">Sheet Music Harmonizer</a> · <a href="#vocalharmonymaker">Vocal Harmony Maker</a> · <a href="#karaoketrainer">Karaoke Trainer</a> · <a href="#vocalladder">Vocal Ladder</a> · <a href="#looptrainer">Loop Trainer</a> · <a href="#demotrackmaker">Demo Track Maker</a> · <a href="#chordtransposer">Chord Transposer</a> · <a href="#guitarchordfinder">Guitar Chord Finder</a> · <a href="#setlistmetronome">Setlist Metronome</a></p>
+<h3 id="sheetmusicplayer"><a href="/sheetmusicplayer/">Sheet Music Player</a></h3>
+<p>The photos, images, and PDFs you open are read (optical music recognition and tempo marking recognition) only in your browser, with a reading engine that is downloaded from this site and runs on your device. The files, the notes read from them, and the sound are never sent to our server or to anyone else.</p>
+<h4>Camera</h4>
+<p>When you take a photo in the app, your browser asks for permission to use the camera. The camera image is shown only on your screen, and the photo you take is read in the same way as a file you open. It is not saved and not sent anywhere. The camera is turned off when you take the photo or close the camera window.</p>
+<h4>Saved in your browser</h4>
 <ul>
-  <li><a href="/sheetmusicplayer/privacy/">Sheet Music Player</a></li>
-  <li><a href="/notenamer/privacy/">Note Namer</a></li>
-  <li><a href="/noteflash/privacy/">Note Flash</a></li>
-  <li><a href="/notechain/privacy/">Note Chain</a></li>
-  <li><a href="/partpracticeplayer/privacy/">Part Practice Player</a></li>
-  <li><a href="/sheetmusicharmonizer/privacy/">Sheet Music Harmonizer</a></li>
-  <li><a href="/vocalharmonymaker/privacy/">Vocal Harmony Maker</a></li>
-  <li><a href="/karaoketrainer/privacy/">Karaoke Trainer</a></li>
-  <li><a href="/vocalladder/privacy/">Vocal Ladder</a></li>
-  <li><a href="/bandstemmixer/privacy/">Stem Splitter</a></li>
-  <li><a href="/looptrainer/privacy/">Loop Trainer</a></li>
-  <li><a href="/demotrackmaker/privacy/">Demo Track Maker</a></li>
-  <li><a href="/chordtransposer/privacy/">Chord Transposer</a></li>
-  <li><a href="/guitarchordfinder/privacy/">Guitar Chord Finder</a></li>
-  <li><a href="/setlistmetronome/privacy/">Setlist Metronome</a></li>
+  <li><b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, and the transposition, so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.</li>
+  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly.</li>
 </ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped (by name, such as “Play” or “Save MIDI”);</li>
+  <li>how long music was played;</li>
+  <li>the kind, number, and result of the files read (such as “PDF, 2 files, 3 pages, read in 40 seconds”, or the kind of error), and which files were saved or shared (MusicXML, MIDI, MP3).</li>
+</ul>
+<p>The app screen shows ads from Google AdSense (see section 4).</p>
 
-<h2 id="changes">7. Changes</h2>
+<h3 id="notenamer"><a href="/notenamer/">Note Namer</a></h3>
+<p>The photos, images, and PDFs you open are read (optical music recognition and tempo marking recognition) only in your browser, with a reading engine that is downloaded from this site and runs on your device. The files, the notes read from them, and the sound are never sent to our server or to anyone else.</p>
+<h4>Camera</h4>
+<p>When you take a photo in the app, your browser asks for permission to use the camera. The camera image is shown only on your screen, and the photo you take is read in the same way as a file you open. It is not saved and not sent anywhere. The camera is turned off when you take the photo or close the camera window.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, and the transposition, so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.</li>
+  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Note names: Do Re Mi” or “Transpose: +2”);</li>
+  <li>how long music was played;</li>
+  <li>the kind, number, and result of the files read (such as “PDF, 2 files, 3 pages, read in 40 seconds”, or the kind of error), the note name system used, and which were printed, saved, or shared (print, image, MusicXML) and how many pages;</li>
+</ul>
+<p>The app screen shows ads from Google AdSense (see section 4).</p>
+
+<h3 id="noteflash"><a href="/noteflash/">Note Flash</a></h3>
+<p>The questions, your answers, scores, and sounds are all made and judged in your browser. They are never sent to our server or to anyone else.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Settings:</b> key labels, hints, colors, volume, and sound effects.</li>
+  <li><b>Records:</b> the best score and rank of each stage and how often you missed or were slow on each note (used for "Practice weak notes").</li>
+  <li><b>App files:</b> the pages of this site you have opened, so the app starts quickly and works offline.</li>
+</ul>
+<p>“Reset all records” in Settings removes the records. To delete everything, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
+<p>This app's own pages do not show the cookie banner, use Google Analytics, or show ads.</p>
+
+<h3 id="notechain"><a href="/notechain/">Note Chain</a></h3>
+<p>The board, your moves, scores, and sounds are all made and judged in your browser. They are never sent to our server or to anyone else.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Settings:</b> how note names are written (C D E, Do Re Mi, and others), colors, sound on or off, and the difficulty you chose.</li>
+  <li><b>Records:</b> the best score and the number of games for each key and difficulty, the last key you played, and whether you have finished the tutorial.</li>
+  <li><b>App files:</b> the pages of this site you have opened, so the app starts quickly and works offline.</li>
+</ul>
+<p>“Reset all records” in Settings removes the records. To delete everything, clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
+<p>This app's own pages do not show the cookie banner, use Google Analytics, or show ads.</p>
+
+<h3 id="partpracticeplayer"><a href="/partpracticeplayer/">Part Practice Player</a></h3>
+<p>The photos, images, and PDFs you open are read (optical music recognition and tempo marking recognition) only in your browser, with a reading engine that is downloaded from this site and runs on your device. The files, the notes read from them, and the sound are never sent to our server or to anyone else.</p>
+<h4>Camera</h4>
+<p>When you take a photo in the app, your browser asks for permission to use the camera. The camera image is shown only on your screen, and the photo you take is read in the same way as a file you open. It is not saved and not sent anywhere. The camera is turned off when you take the photo or close the camera window.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, the transposition, and the part settings (your part, part names, and mix), so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.</li>
+  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped (by name, such as “Play” or “Save MIDI”);</li>
+  <li>how long music was played;</li>
+  <li>the kind, number, and result of the files read (such as “PDF, 2 files, 3 pages, read in 40 seconds, 5 parts, 4 of them sung”, or the kind of error), the kind of part chosen (sung part, accompaniment …; not its name), and which files were saved or shared (MusicXML, MIDI, MP3).</li>
+</ul>
+<p>The app screen shows ads from Google AdSense (see section 4).</p>
+
+<h3 id="sheetmusicharmonizer"><a href="/sheetmusicharmonizer/">Sheet Music Harmonizer</a></h3>
+<p>The photos, images, and PDFs you open are read (optical music recognition and tempo marking recognition) only in your browser, with a reading engine that is downloaded from this site and runs on your device. The melody, the chords, and the harmony are worked out in your browser too. The files, the notes read from them, the harmony, and the sound are never sent to our server or to anyone else.</p>
+<h4>Camera</h4>
+<p>When you take a photo in the app, your browser asks for permission to use the camera. The camera image is shown only on your screen, and the photo you take is read in the same way as a file you open. It is not saved and not sent anywhere. The camera is turned off when you take the photo or close the camera window.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, the transposition, and the settings (the melody, the harmony parts, the chords you changed, the notes you moved, and the mix), so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.</li>
+  <li><b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped (by name, such as “Play” or “Save MIDI”);</li>
+  <li>how long music was played;</li>
+  <li>the kind, number, and result of the files read (such as “PDF, 2 files, 3 pages, read in 40 seconds, 3 parts”, or the kind of error), how the melody and the chords were found (such as “the part with lyrics”, “from the accompaniment”), which harmony parts are chosen (such as “3rd above”), whether a chord was changed (not which one), and which files were saved or shared (MusicXML, MIDI, MP3, PDF, PNG).</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="vocalharmonymaker"><a href="/vocalharmonymaker/">Vocal Harmony Maker</a></h3>
+<p>The audio file you choose is read, separated into the vocals and the accompaniment by the AI model, analyzed (tempo, chords, and the vocal melody, to make a harmony part), moved to another key when you ask, and played only in your browser. The file, the separated parts, the results of the analysis, and their names are never sent to our server or to anyone else. Saving a part or a mix as an MP3 file only saves it on your device. The app does not use the microphone.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>The AI model:</b> the model files (about 75 MB) downloaded the first time you separate a song, so it is not downloaded again.</li>
+  <li><b>Mixer settings:</b> the level and mute of each part, and the master volume.</li>
+  <li><b>App files:</b> the pages and files of this site and the ONNX Runtime library, so the app opens quickly.</li>
+</ul>
+<p>Your songs, the separated parts, the chords, and the harmony are not saved in the browser; they are gone when you close or reload the page. To delete the data above, use “Reset mixer” and ⚙ → “Delete the AI model” in the app, or clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
+<h4>Extra information sent outside</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a> (a CDN run by Prospect One and its partners): when you separate a song (until the library is saved in your browser). Information sent: IP address, browser information (user agent), the URL of the library file, the page that requested it (referrer), date and time. Purpose: downloading ONNX Runtime Web, the library that runs the AI model, and (when you save a file) lamejs, which makes the MP3.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Harmony: 3rd above” or “Key: +2”);</li>
+  <li>how long music was played;</li>
+  <li>the kind and length of the song file opened (such as “MP3, 4.2 minutes”), and how the separation went (how long it took, which processing was used, or the kind of error);</li>
+  <li>each time the harmony is made: the part chosen (such as 3rd above), the key change, whether the chords were edited, whether the key is minor, the tempo, and the number of notes (not the notes or chords themselves);</li>
+  <li>which parts were saved as MP3;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="karaoketrainer"><a href="/karaoketrainer/">Karaoke Trainer</a></h3>
+<p>The audio or video file you choose is read (for a video, only its sound), separated into the vocals and the accompaniment by the AI model, analyzed (the melody line of the vocals), moved to another key when you ask, and played only in your browser. The file, the separated audio, the melody line, and the file name are never sent to our server or to anyone else.</p>
+<p><b>Microphone:</b> the app uses the microphone only while you sing (“Sing”), measure your vocal range, or measure the delay, and only after your browser asks for your permission. Your voice is analyzed (its pitch) and recorded only in your browser; the recording and the results are never sent anywhere. Your last take of each song is kept on your device with the song (singing again replaces it; “Delete my voice” deletes it). “Save my voice only (WAV)” and “Save with the song (MP3)” only save a file on your device. A file saved with the song contains the song: use it only for your own practice, and do not post, share, or distribute it.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>The AI model:</b> the model files (about 75 MB) downloaded the first time you load a song, so they are not downloaded again.</li>
+  <li><b>Songs you loaded:</b> the separated vocals and accompaniment, the melody line, the file name, and the length of the last songs you loaded (up to 8), so they open at once next time. Your original file is not copied.</li>
+  <li><b>The lyrics model:</b> only if you use “Recognize the lyrics”, the speech recognition model (Whisper, about 250 MB to 1.7 GB depending on the model you choose) and its library, so they are not downloaded again.</li>
+  <li><b>Lyrics:</b> only if you recognize or paste lyrics, the lyrics of the song with their timing and your fixes, kept with the song on this device. They are never sent or shared.</li>
+  <li><b>Your last take of each song:</b> kept with the song each time you stop singing, replacing the one before. “Delete the recording” (next to “Sing”) deletes it.</li>
+  <li><b>Your vocal range:</b> only if you measure it (the lowest and highest notes).</li>
+  <li><b>Settings:</b> the vocal and accompaniment levels, how strict the judging is, the delay correction, the microphone options, and whether to show the headphones notice. While a song is being separated, a short note of the progress is kept, so that if the page closes unexpectedly the app can tell you where it stopped.</li>
+  <li><b>App files:</b> the pages and files of this site and the ONNX Runtime library (and Transformers.js, if you used the lyrics recognition), so the app opens quickly.</li>
+</ul>
+<p>To delete them, use ⚙ → “Delete saved songs”, ⚙ → “Delete the AI model”, and “Delete” in “My vocal range” in the app, or clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
+<h4>Extra information sent outside</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a> (a CDN run by Prospect One and its partners): when you load a new song, or use “Recognize the lyrics” for the first time (until the library is saved in your browser). Information sent: IP address, browser information (user agent), the URL of the library file, the page that requested it (referrer), date and time. Nothing about your song or your voice is sent. Purpose: downloading ONNX Runtime Web, the library that runs the AI model; Transformers.js (with its own ONNX Runtime Web), which runs the lyrics recognition, when you use it; and (when you save your singing with the song as MP3) lamejs, which makes the MP3.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Key: −2” or “Tempo: 90%”);</li>
+  <li>how long music was played;</li>
+  <li>the kind and length of the song file opened (such as “MP3, 4.2 minutes”), and how the separation went (how long it took, which processing was used, or the kind of error), and the same for the lyrics recognition (never the lyrics themselves);</li>
+  <li>for each take you sing: how long your voice was heard, the key and tempo, and the judging strictness setting;</li>
+  <li>whether a song was saved as MP3, and with which parts;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="vocalladder"><a href="/vocalladder/">Vocal Ladder</a></h3>
+<p>The practice sets and settings you enter are processed, and the piano sound is made, only in your browser. They are never sent to our server or to anyone else. The app does not use the microphone and does not record your voice.</p>
+<p><b>Export and import:</b> Export saves all your practice sets and saved patterns as one file on your device (or passes it to your device's share menu, which you choose where to send). Import reads a file you choose on your device. Neither sends the file to us. If you send an exported file to someone, it contains every set, with the set names and exercise names you typed, so do not put personal information you do not want to share in them.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Your practice sets:</b> the name of each set, and the name, notes, start and end keys, step, tempo, and piano settings of each exercise, which set and exercise are selected, your saved patterns (name and notes), the sound, and the volume, so you can continue next time.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, so the app opens quickly.</li>
+</ul>
+<p>To delete this data, use ⚙ → “Delete all saved data” in the app, or clear this site's data (site data, cookies, and storage for ktkwmr.com) in your browser settings.</p>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Start key: C4” or “Tempo: 100”);</li>
+  <li>when an exercise is played and stopped, with the kind of pattern (a built-in one, one of yours, or typed), the number of keys, the tempo, and how long it played;</li>
+  <li>the number of sets and patterns exported or imported, and whether it worked;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="looptrainer"><a href="/looptrainer/">Loop Trainer</a></h3>
+<p>Audio files you open are read, decoded, slowed down, and played only in your browser. They are never uploaded to our server or to anyone else, and the loops and settings you choose are not sent either.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Settings for each song:</b> the file name and size of each audio file you open (to recognize it next time), the loop points, saved loops and their names, speed, key, count-in tempo, and the last playback position, so you can continue next time. The audio itself is not saved.</li>
+  <li><b>Practice preferences:</b> the volume, the speed-up, count-in, and snapping settings, and whether the install hint has been shown or closed.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, and the SoundTouchJS library, so the app opens quickly.</li>
+</ul>
+<h4>Extra information sent outside</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a> (the jsDelivr open-source CDN and the CDN providers it uses): when you open an audio file for the first time (later it is loaded from your browser's storage). Information sent: IP address, browser information (user agent), the requested file (the SoundTouchJS library), date and time. Nothing about your audio is sent. Purpose: delivering the library that changes the speed and key.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Speed: 80” or “Key: −2”);</li>
+  <li>the kind of audio file opened (such as “MP3, 4.2 minutes”), whether it worked, whether the beats were found and the tempo;</li>
+  <li>when the song is played and paused, with the speed, key, and whether a loop, count-in, or speed-up was on, how long it played, and the length and number of saved loops;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="demotrackmaker"><a href="/demotrackmaker/">Demo Track Maker</a></h3>
+<p>The chords you type, the backing made from them, the sound you record with the microphone, the audio files you open, and the effects and mix are all processed only in your browser. None of them, and none of their names, are sent to our server or to anyone else. The microphone is used only while a track is armed for recording, after your browser asks for your permission. Exporting a project, a mixdown (WAV or MP3), a track, or MIDI only saves a file on your device.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Your project:</b> the project name, tempo, chords, backing settings and edits, effects, and the audio of each track (IndexedDB), so you can continue after reloading.</li>
+  <li><b>The last mixdown format:</b> WAV or MP3 and the MP3 quality (localStorage).</li>
+  <li><b>App files:</b> the pages and files of this site, and the MP3 encoder once it has been used, so the app opens quickly (Cache Storage).</li>
+</ul>
+<p>To delete your project, use “Clear all” in the app. To delete everything, clear this site's data (site data and storage for ktkwmr.com) in your browser settings. If you want to keep a project, export it as a zip file first.</p>
+<h4>Extra information sent outside</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a> (a CDN run by Prospect One and its partners): only when you choose MP3 for a mixdown (until the encoder is saved in your browser). Information sent: IP address, browser information (user agent), the URL of the library file, the page that requested it (referrer), date and time. Your audio is not sent. Purpose: downloading lamejs, the library that converts the mixdown to MP3 on your device.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Key: +2” or “Backing pattern: 8-beat rock”);</li>
+  <li>when you play, pause, and record, with the number of tracks and bars, the tempo, whether the backing is on, and the length of the take (such as “3 tracks, 16 bars, 120 BPM, recorded 12.5 seconds”);</li>
+  <li>which files were exported or imported (project, mixdown, MIDI, track; WAV or MP3 and its quality), their length, and whether it worked;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="chordtransposer"><a href="/chordtransposer/">Chord Transposer</a></h3>
+<p>Chord charts you type or paste and files you open (text, PDF, and images) are processed only in your browser. They are never uploaded to our server or to anyone else.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Your work and settings:</b> the chord chart you are working on, the transpose and #/♭ settings, the text size, and the name of the file you opened, so you can continue next time.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, so the app loads faster next time.</li>
+  <li><b>OCR language data:</b> the Japanese and English data for reading text from images, after you first open an image or a scanned PDF.</li>
+</ul>
+<h4>Extra information sent outside</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms" rel="noopener">jsDelivr</a> (cdn.jsdelivr.net): when you open a PDF or an image. Information sent: IP address, browser information, requested URL, date and time. <b>Your file is not sent.</b> Purpose: downloading the PDF.js and Tesseract.js libraries and the OCR language data.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Transpose: +2”);</li>
+  <li>the kind and result of the files opened (such as “PDF, opened in 3 seconds”, or the kind of error), and whether a chord chart was pasted, previewed, printed, or saved;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="guitarchordfinder"><a href="/guitarchordfinder/">Guitar Chord Finder</a></h3>
+<p>The tunings, chords, and shapes you choose are processed, and the sounds are made, only in your browser. They are never sent to our server or to anyone else.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Your settings:</b> the tuning, chord, slash-chord bass, playback mode, the selected tab, and the shape on the fretboard, so you can continue next time.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, so the app opens quickly.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “String 6: D” or “Root: G”);</li>
+  <li>the tuning and chord you looked up or identified (such as “D A D G A D, Gsus4, 12 shapes”), and which shapes were played;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h3 id="setlistmetronome"><a href="/setlistmetronome/">Setlist Metronome</a></h3>
+<p>The songs and settings you enter are processed, and the sounds are made, only in your browser. They are never sent to our server or to anyone else.</p>
+<h4>Saved in your browser</h4>
+<ul>
+  <li><b>Your setlist:</b> the song title, tempo (BPM), time signature, rhythm, swing, sound, accents, and volume of each song, and which song is selected, so you can continue next time.</li>
+  <li><b>App files:</b> the pages and files of this site you have opened, so the app opens quickly.</li>
+</ul>
+<h4>Recorded in Google Analytics, only if you agree</h4>
+<ul>
+  <li>the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “BPM: 120”);</li>
+  <li>when the metronome is started and stopped, with the tempo, time signature, beat, and sound (such as “120 BPM, 4/4, eighth notes, click”), how long it played, and the number of songs in the setlist;</li>
+</ul>
+<p>This app does not show ads.</p>
+
+<h2 id="third-party">7. Sharing with third parties</h2>
+<p>We do not collect personal information that identifies you, and we do not sell or provide it to third parties, except where required by law.</p>
+
+<h2 id="changes">8. Changes</h2>
 <p>We may update this policy when the site changes. The updated policy applies from the time it is posted here.</p>
-<p>Effective: November 28, 2026 (last updated: November 29, 2026)</p>
+<p>Effective: November 28, 2026 (last updated: December 26, 2026)</p>
 
   </main>
   <footer class="site-foot">
@@ -342,6 +586,7 @@
       <nav aria-label="Site">
         <a href="/about/">About</a>
         <a href="/guides/">Guides</a>
+        <a href="/updates/">Updates</a>
         <a href="/privacy/" aria-current="page">Privacy policy</a>
         <a href="mailto:ktkwmrdev@gmail.com">Contact</a>
         <a href="#" class="cookie-settings">Cookie settings</a>

@@ -14,9 +14,12 @@ https://ktkwmr.com/ のトップページ（アプリ一覧）と、ドメイン
 
 ## ルール
 - Google AdSense（パブリッシャー ID `pub-5703073140543525`）: `public/ads.txt` と、トップページの `<head>` の確認用 meta（`google-adsense-account`、`home.mjs`）。広告のコード（`adsbygoogle.js`）はここには入れない（広告はアプリの画面にだけ出す。ポリシーにはアプリ名を書かず「一部のアプリ」とする）。
-- 手で編集するのは `scripts/`、`public/robots.txt`・`ads.txt`・`404.html`・`_headers`・`_redirects`・`icon.svg`・`usage-events.js`。生成ファイル（`public/index.html`・`public/ja/index.html`・`public/privacy/`・`public/about/`・`public/guides/`（それぞれ `ja/` も）・`public/sitemap.xml`）は `node scripts/build.mjs` で作り直す（`--check` で確認）。`og-image.png`・`icons/` は `node scripts/render-images.mjs`。
-- `/about/`（`scripts/pages/about.mjs`）は運営者情報（AdSense の審査で運営者・作り方・問い合わせ先を示すページ）、`/guides/`（`guides.mjs`）は全アプリのガイドの一覧（`APPS` の `guides` から生成）。共通のヘッダー・フッター・文書ページの枠は `layout.mjs`。フッターには運営者情報・ガイド・ポリシー・お問い合わせ（メール）を出し、GitHub へのリンクは運営者情報の中にだけ置く。
-- `/privacy/` はドメイン全体のプライバシーポリシー（`scripts/pages/privacy.mjs`）。Zaraz の同意バナーの文言からリンクしている。全アプリに共通する送信先・Cookie・GA4 の扱いを変えたら、ここと各アプリのポリシーを一緒に直す。
+- 手で編集するのは `scripts/`、`public/robots.txt`・`ads.txt`・`404.html`・`_headers`・`_redirects`・`icon.svg`・`usage-events.js`。生成ファイル（`public/index.html`・`public/ja/index.html`・`public/privacy/`・`public/about/`・`public/guides/`・`public/updates/`（それぞれ `ja/` も）・`public/sitemap.xml`）は `node scripts/build.mjs` で作り直す（`--check` で確認）。`og-image.png`・`icons/` は `node scripts/render-images.mjs`。
+- `/about/`（`scripts/pages/about.mjs`）は運営者情報（AdSense の審査で運営者・作り方・問い合わせ先を示すページ）、`/guides/`（`guides.mjs`）は全アプリのガイドの一覧（`APPS` の `guides` から生成）。共通のヘッダー・フッター・文書ページの枠は `layout.mjs`。フッターには運営者情報・ガイド・ポリシー・お問い合わせ（メール）を出し、GitHub へのリンクは運営者情報の中にだけ置く。運営者の紹介文は本人の言葉（2026-12-26）なので、勝手に書き換えない。
+- `/privacy/`（`scripts/pages/privacy.mjs`）は全アプリ共通の**唯一の**プライバシーポリシー。アプリごとの内容（ファイルの扱い・保存するデータ・追加の外部送信・計測・広告の有無）は 6. に `#<slug>` で出し、元データは `scripts/pages/app-notes.mjs`。運営者情報の「アプリごとの注意とライセンス」も同じファイルから作る。アプリ側の `/<slug>/privacy/`・`/<slug>/about/` はここへ 301（2026-12-26 に統合。ほぼ同じ文面が 60 ページあり、AdSense の「有用性の低いコンテンツ」の一因と考えたため）。韓国語（Note Namer・Note Flash の `ko/`）だけは各アプリに残っている。**アプリが保存・送信・記録する内容を変えたら、`app-notes.mjs` と `PRIVACY_MODIFIED` を直す PR をこのリポジトリに出す。** Zaraz の同意バナーの文言からもリンクしている。
+- `/updates/`（`updates.mjs`）は更新履歴。利用者が気づく変更だけを、公開した日付で上に足す（細かい修正は載せない）。
+- トップページの「はじめての方へ」（`PATHS`）と「まず読んでほしいガイド」（`PICKS`）は、無いアプリ・ガイドを指すとビルドが止まる。
+- Stem Splitter（`bandstemmixer`）は 2026-12-26 に公開終了（学習済みの重みが研究目的限定で、広告のあるドメインに置けないため）。ルート `ktkwmr.com/bandstemmixer*` は `ktkwmr/BandStemMixer` の Worker が 404 と転送を返す。
 - 利用状況の計測（Cloudflare Zaraz → GA4、同意した人だけ。ベースライン §17）: トップページ・ポリシー・404 で `/cdn-cgi/zaraz/i.js` と `usage-events.js`（ベースラインの雛形のコピー、`PREFIX` は `home`）を読む。フッターに「Cookie の設定」。
 - カードのアプリ名（`APPS` の `name`）は英単語をスペースで区切る（`Note Chain`・`Note Flash`。アプリ側の表記が `NoteChain` でも）。つないだ書き方は `build.mjs` が止める。
 - アプリ名はデータ（`home.mjs` の `APPS`・`ICON`）にだけ書く。ヘッダー・説明文・OGP 画像には書かない（アプリが増えても直さずに済むように）。

@@ -169,20 +169,6 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Stem Splitter",
-        "url": "https://ktkwmr.com/bandstemmixer/ja/",
-        "description": "曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。",
-        "keywords": "音源, バンド, 耳コピ, キー変更",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "WebApplication",
         "name": "Loop Trainer",
         "url": "https://ktkwmr.com/looptrainer/ja/",
         "description": "手持ちの音源のキーとテンポを自由に変えて、好きな区間をループ再生。スロー再生でも音程は変わらないので、耳コピ・フレーズ練習に。",
@@ -425,6 +411,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -435,12 +431,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -534,8 +524,19 @@
       </figure>
     </section>
 
+    <section class="paths" aria-labelledby="paths-title">
+      <div class="section-head"><h2 id="paths-title">はじめての方へ</h2></div>
+      <p class="section-lead">歌う・弾く場面ごとに、アプリを使う順番をまとめました。</p>
+      <div class="path-list">
+        <div><h3>合唱・コーラス</h3><p><a href="/partpracticeplayer/ja/">Part Practice Player</a>で楽譜を撮り、自分のパートを大きくして聴きます。覚えたら「自分以外」に切り替えて、ほかのパートにつられずに歌えるか試します。練習前の発声には<a href="/vocalladder/ja/">Vocal Ladder</a>を。</p></div>
+        <div><h3>ギター弾き語り</h3><p><a href="/karaoketrainer/ja/">Karaoke Trainer</a>で音域を測ると、曲ごとに歌いやすいキーがわかります。そのキーに<a href="/chordtransposer/ja/">Chord Transposer</a>でコード譜を移調し、<a href="/chordtransposer/ja/capo-chart/">カポ位置の早見表</a>でカポを決めます。知らない押さえ方は<a href="/guitarchordfinder/ja/">Guitar Chord Finder</a>で。</p></div>
+        <div><h3>バンド</h3><p><a href="/looptrainer/ja/">Loop Trainer</a>で難しい小節をゆっくりループし、1 周ごとに少しずつ速くします。録音のチューニングが違うときは、キーを自分の楽器に合わせます。曲ごとのテンポは<a href="/setlistmetronome/ja/">Setlist Metronome</a>に入れて、リハーサルと本番で使います。</p></div>
+        <div><h3>作曲</h3><p><a href="/demotrackmaker/ja/">Demo Track Maker</a>にコード進行を入れると、ベース・ピアノ・ドラムの伴奏ができ、その上に歌を録音できます。キーとテンポの決め方から共有までは<a href="/demotrackmaker/ja/make-a-demo/">デモ音源の作り方</a>にまとめています。</p></div>
+      </div>
+    </section>
+
     <section aria-labelledby="apps">
-      <div class="section-head"><h2 id="apps">アプリ</h2><span class="count">15</span></div>
+      <div class="section-head"><h2 id="apps">アプリ</h2><span class="count">14</span></div>
       <ul class="apps">
         <li class="card">
           <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><path d="M4 6.5h20M4 9.5h20M4 12.5h20M4 15.5h20" stroke="#fff" stroke-width="1" stroke-linecap="round"/><ellipse cx="9.5" cy="14" rx="2.6" ry="1.85" transform="rotate(-20 9.5 14)" fill="#fff"/><path d="M11.9 13.4V4.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="19.5" cy="19.5" r="5.5" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M18 16.8v5.4l4.4-2.7z" fill="#000"/></svg><span>Sheet Music Player</span></div>
@@ -911,44 +912,6 @@
           </div>
         </li>
         <li class="card">
-          <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><path d="M4 11v6M6.5 8.5v11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14C12 14 12.5 6.5 15.5 6.5M9 14C12 14 12.5 11.5 15.5 11.5M9 14C12 14 12.5 16.5 15.5 16.5M9 14C12 14 12.5 21.5 15.5 21.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/><path d="M18 6v1M20.7 5.25v2.5M23.4 5.75v1.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 10.25v2.5M20.7 11v1M23.4 10.5v2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 15.75v1.5M20.7 15.75v1.5M23.4 15v3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M18 20.5v2M20.7 20v3M23.4 21v1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span>Stem Splitter</span></div>
-          <a class="preview" href="/bandstemmixer/ja/" tabindex="-1" aria-hidden="true">
-            <div class="pv-stems" aria-hidden="true">
-              <svg class="pv-mixer" viewBox="0 0 252 100">
-                <path d="M8 46v8 M14 40v20 M20 34v32 M26 38v24 M32 30v40 M38 36v28 M44 42v16 M50 33v34 M56 39v22 M62 45v10" stroke="#a3a3a3" stroke-width="3" stroke-linecap="round"/>
-                <path d="M72 50h14M81 44l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700"><text x="98" y="23" fill="#a3a3a3">Vocals</text><text x="98" y="45">Drums</text><text x="98" y="67">Bass</text><text x="98" y="89">Other</text></g>
-                <g stroke-width="3" stroke-linecap="round"><path d="M146 20h96" stroke="#d4d4d4"/><path d="M146 42h96M146 64h96M146 86h96" stroke="#d4d4d4"/><path d="M146 42h70M146 64h82M146 86h52" stroke="#000"/></g>
-                <g stroke-width="1.4"><circle cx="216" cy="20" r="5.5" fill="#fff" stroke="#a3a3a3"/><circle cx="216" cy="42" r="5.5" fill="#fff" stroke="#000"/><circle cx="228" cy="64" r="5.5" fill="#fff" stroke="#000"/><circle cx="198" cy="86" r="5.5" fill="#fff" stroke="#000"/></g>
-              </svg>
-              <div class="pv-controls"><span class="chip on">M Vocals</span><span class="chip">S</span><span class="chip">MP3</span></div>
-            </div>
-          </a>
-          <div class="card-body">
-            <h3><a href="/bandstemmixer/ja/">Stem Splitter</a></h3>
-            <ul class="tags" aria-label="タグ"><li>音源</li><li>バンド</li><li>耳コピ</li><li>キー変更</li></ul>
-            <p class="desc">曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。</p>
-            <ul class="points">
-              <li>ミュート・ソロ・音量、MP3 で保存</li>
-              <li>キー変更（ドラム以外）</li>
-              <li>アップロードなし・PC 推奨</li>
-            </ul>
-            <a class="btn" href="/bandstemmixer/ja/" aria-label="アプリを開く: Stem Splitter">アプリを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <details class="guides">
-              <summary>ガイド <span class="n">7</span></summary>
-              <ul>
-                <li><a href="/bandstemmixer/ja/guide/">使い方ガイド</a></li>
-                <li><a href="/bandstemmixer/ja/minus-one/">自分のパートを消して練習する</a></li>
-                <li><a href="/bandstemmixer/ja/learn-by-ear/">ベースとドラムを聞き取る</a></li>
-                <li><a href="/bandstemmixer/ja/key-change/">曲のキーを変える</a></li>
-                <li><a href="/bandstemmixer/ja/how-it-works/">AI 音源分離の仕組み</a></li>
-                <li><a href="/bandstemmixer/ja/better-results/">うまく分離するコツ</a></li>
-                <li><a href="/bandstemmixer/ja/faq/">よくある質問</a></li>
-              </ul>
-            </details>
-          </div>
-        </li>
-        <li class="card">
           <div class="panel-head"><svg class="app-icon" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#000"/><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A6.5 6.5 0 1 1 14 7.5"/><path d="M11.6 4.9l2.8 2.6-2.8 2.6"/></g><path d="M12 10.8v6.4l5-3.2z" fill="#fff"/></svg><span>Loop Trainer</span></div>
           <a class="preview" href="/looptrainer/ja/" tabindex="-1" aria-hidden="true">
             <div class="pv-loop" aria-hidden="true">
@@ -1115,10 +1078,9 @@
             </ul>
             <a class="btn" href="/setlistmetronome/ja/" aria-label="アプリを開く: Setlist Metronome">アプリを開く<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <details class="guides">
-              <summary>ガイド <span class="n">5</span></summary>
+              <summary>ガイド <span class="n">4</span></summary>
               <ul>
                 <li><a href="/setlistmetronome/ja/guide/">使い方ガイド</a></li>
-                <li><a href="/setlistmetronome/ja/tempo-markings/">テンポ記号と BPM の目安</a></li>
                 <li><a href="/setlistmetronome/ja/time-signatures/">拍子の基本</a></li>
                 <li><a href="/setlistmetronome/ja/shuffle-and-swing/">シャッフルとハネのリズム</a></li>
                 <li><a href="/setlistmetronome/ja/faq/">よくある質問</a></li>
@@ -1134,29 +1096,33 @@
       <p class="section-lead">手元にあるもの（楽譜・音源）や、練習したいことから選べます。</p>
       <dl class="purpose-list">
         <div><dt>楽譜</dt><dd><a href="/sheetmusicplayer/ja/">Sheet Music Player</a><a href="/notenamer/ja/">Note Namer</a><a href="/noteflash/ja/">Note Flash</a><a href="/partpracticeplayer/ja/">Part Practice Player</a><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a></dd></div>
-        <div><dt>音源</dt><dd><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/bandstemmixer/ja/">Stem Splitter</a><a href="/looptrainer/ja/">Loop Trainer</a></dd></div>
+        <div><dt>音源</dt><dd><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/looptrainer/ja/">Loop Trainer</a></dd></div>
         <div><dt>歌</dt><dd><a href="/partpracticeplayer/ja/">Part Practice Player</a><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/vocalladder/ja/">Vocal Ladder</a></dd></div>
         <div><dt>ハモリ</dt><dd><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a></dd></div>
         <div><dt>合唱</dt><dd><a href="/partpracticeplayer/ja/">Part Practice Player</a><a href="/vocalladder/ja/">Vocal Ladder</a></dd></div>
         <div><dt>ドレミ</dt><dd><a href="/notenamer/ja/">Note Namer</a><a href="/noteflash/ja/">Note Flash</a><a href="/notechain/ja/">Note Chain</a></dd></div>
         <div><dt>ゲーム</dt><dd><a href="/noteflash/ja/">Note Flash</a><a href="/notechain/ja/">Note Chain</a></dd></div>
-        <div><dt>耳コピ</dt><dd><a href="/bandstemmixer/ja/">Stem Splitter</a><a href="/looptrainer/ja/">Loop Trainer</a></dd></div>
-        <div><dt>キー変更</dt><dd><a href="/sheetmusicplayer/ja/">Sheet Music Player</a><a href="/notenamer/ja/">Note Namer</a><a href="/partpracticeplayer/ja/">Part Practice Player</a><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/bandstemmixer/ja/">Stem Splitter</a><a href="/looptrainer/ja/">Loop Trainer</a><a href="/chordtransposer/ja/">Chord Transposer</a></dd></div>
+        <div><dt>耳コピ</dt><dd><a href="/looptrainer/ja/">Loop Trainer</a></dd></div>
+        <div><dt>キー変更</dt><dd><a href="/sheetmusicplayer/ja/">Sheet Music Player</a><a href="/notenamer/ja/">Note Namer</a><a href="/partpracticeplayer/ja/">Part Practice Player</a><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/looptrainer/ja/">Loop Trainer</a><a href="/chordtransposer/ja/">Chord Transposer</a></dd></div>
         <div><dt>コード</dt><dd><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a><a href="/demotrackmaker/ja/">Demo Track Maker</a><a href="/chordtransposer/ja/">Chord Transposer</a><a href="/guitarchordfinder/ja/">Guitar Chord Finder</a></dd></div>
         <div><dt>ギター</dt><dd><a href="/demotrackmaker/ja/">Demo Track Maker</a><a href="/chordtransposer/ja/">Chord Transposer</a><a href="/guitarchordfinder/ja/">Guitar Chord Finder</a></dd></div>
-        <div><dt>バンド</dt><dd><a href="/bandstemmixer/ja/">Stem Splitter</a><a href="/setlistmetronome/ja/">Setlist Metronome</a></dd></div>
+        <div><dt>バンド</dt><dd><a href="/setlistmetronome/ja/">Setlist Metronome</a></dd></div>
         <div><dt>ライブ</dt><dd><a href="/setlistmetronome/ja/">Setlist Metronome</a></dd></div>
         <div><dt>録音</dt><dd><a href="/karaoketrainer/ja/">Karaoke Trainer</a><a href="/demotrackmaker/ja/">Demo Track Maker</a></dd></div>
         <div><dt>作曲</dt><dd><a href="/demotrackmaker/ja/">Demo Track Maker</a></dd></div>
       </dl>
     </section>
 
-    <section class="panel guides-panel" aria-labelledby="guides-title">
-      <div class="panel-head"><h2 id="guides-title" style="font-size:15px">ガイド</h2><span class="path">/ja/guides/</span></div>
-      <div class="panel-body">
-        <p>アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。</p>
-        <a class="btn ghost" href="/ja/guides/">ガイドの一覧へ</a>
+    <section class="paths" aria-labelledby="guides-title">
+      <div class="section-head"><h2 id="guides-title">まず読んでほしいガイド</h2></div>
+      <p class="section-lead">アプリの使い方と、楽譜の読み方・速度記号・キー・ハモリなどの基本。</p>
+      <div class="path-list">
+        <div><h3><a href="/sheetmusicplayer/ja/photo-tips/">楽譜の撮り方のコツ</a></h3><p>同じ楽譜を 6 通りの写真で読み取り、音符がどれだけ合っていたかを比べました。</p><p class="from">Sheet Music Player</p></div>
+        <div><h3><a href="/partpracticeplayer/ja/learn-your-part/">合唱の音取りのやり方</a></h3><p>自分のパートを聴くところから、ほかのパートの中で保つところまでの 4 ステップ。</p><p class="from">Part Practice Player</p></div>
+        <div><h3><a href="/vocalharmonymaker/ja/harmony/">ハモリの練習</a></h3><p>上ハモ・下ハモの選び方と、主旋律につられないための練習法。</p><p class="from">Vocal Harmony Maker</p></div>
+        <div><h3><a href="/demotrackmaker/ja/make-a-demo/">デモ音源の作り方</a></h3><p>キーとテンポ、伴奏、仮歌、仕上げまでを順番に。</p><p class="from">Demo Track Maker</p></div>
       </div>
+      <p class="more"><a class="btn ghost" href="/ja/guides/">ガイドの一覧へ</a></p>
     </section>
 
     <section class="why" aria-labelledby="why-title">
@@ -1175,6 +1141,7 @@
       <nav aria-label="サイト">
         <a href="/ja/about/">運営者情報</a>
         <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/updates/">更新履歴</a>
         <a href="/ja/privacy/">プライバシーポリシー</a>
         <a href="mailto:ktkwmrdev@gmail.com">お問い合わせ</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>

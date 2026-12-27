@@ -235,41 +235,6 @@
       {
         "@type": "Article",
         "name": "How to use",
-        "url": "https://ktkwmr.com/bandstemmixer/guide/"
-      },
-      {
-        "@type": "Article",
-        "name": "Practicing with your part removed",
-        "url": "https://ktkwmr.com/bandstemmixer/minus-one/"
-      },
-      {
-        "@type": "Article",
-        "name": "Hearing the bass and drums clearly",
-        "url": "https://ktkwmr.com/bandstemmixer/learn-by-ear/"
-      },
-      {
-        "@type": "Article",
-        "name": "Changing the key",
-        "url": "https://ktkwmr.com/bandstemmixer/key-change/"
-      },
-      {
-        "@type": "Article",
-        "name": "How AI separation works",
-        "url": "https://ktkwmr.com/bandstemmixer/how-it-works/"
-      },
-      {
-        "@type": "Article",
-        "name": "Tips for better separation",
-        "url": "https://ktkwmr.com/bandstemmixer/better-results/"
-      },
-      {
-        "@type": "Article",
-        "name": "FAQ",
-        "url": "https://ktkwmr.com/bandstemmixer/faq/"
-      },
-      {
-        "@type": "Article",
-        "name": "How to use",
         "url": "https://ktkwmr.com/looptrainer/guide/"
       },
       {
@@ -391,11 +356,6 @@
         "@type": "Article",
         "name": "How to use",
         "url": "https://ktkwmr.com/setlistmetronome/guide/"
-      },
-      {
-        "@type": "Article",
-        "name": "Tempo markings and BPM",
-        "url": "https://ktkwmr.com/setlistmetronome/tempo-markings/"
       },
       {
         "@type": "Article",
@@ -586,6 +546,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -596,12 +566,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -647,6 +611,7 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -794,21 +759,6 @@
   </ul>
   <p class="open"><a href="/vocalladder/">Open the app: Vocal Ladder →</a></p>
 </section>
-<section class="app-guides" aria-labelledby="g-bandstemmixer">
-  <h2 id="g-bandstemmixer"><a href="/bandstemmixer/">Stem Splitter</a></h2>
-  <ul class="tags"><li>Audio files</li><li>Band</li><li>Learn by ear</li><li>Key change</li></ul>
-  <p class="desc">Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.</p>
-  <ul class="list">
-    <li><a href="/bandstemmixer/guide/">How to use</a></li>
-    <li><a href="/bandstemmixer/minus-one/">Practicing with your part removed</a></li>
-    <li><a href="/bandstemmixer/learn-by-ear/">Hearing the bass and drums clearly</a></li>
-    <li><a href="/bandstemmixer/key-change/">Changing the key</a></li>
-    <li><a href="/bandstemmixer/how-it-works/">How AI separation works</a></li>
-    <li><a href="/bandstemmixer/better-results/">Tips for better separation</a></li>
-    <li><a href="/bandstemmixer/faq/">FAQ</a></li>
-  </ul>
-  <p class="open"><a href="/bandstemmixer/">Open the app: Stem Splitter →</a></p>
-</section>
 <section class="app-guides" aria-labelledby="g-looptrainer">
   <h2 id="g-looptrainer"><a href="/looptrainer/">Loop Trainer</a></h2>
   <ul class="tags"><li>Audio files</li><li>Learn by ear</li><li>Key change</li></ul>
@@ -871,7 +821,6 @@
   <p class="desc">A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.</p>
   <ul class="list">
     <li><a href="/setlistmetronome/guide/">How to use</a></li>
-    <li><a href="/setlistmetronome/tempo-markings/">Tempo markings and BPM</a></li>
     <li><a href="/setlistmetronome/time-signatures/">Time signatures explained</a></li>
     <li><a href="/setlistmetronome/shuffle-and-swing/">Shuffle and swing</a></li>
     <li><a href="/setlistmetronome/faq/">FAQ</a></li>
@@ -887,6 +836,7 @@
       <nav aria-label="Site">
         <a href="/about/">About</a>
         <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/updates/">Updates</a>
         <a href="/privacy/">Privacy policy</a>
         <a href="mailto:ktkwmrdev@gmail.com">Contact</a>
         <a href="#" class="cookie-settings">Cookie settings</a>

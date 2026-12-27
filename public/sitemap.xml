@@ -16,12 +16,14 @@
   </url>
   <url>
     <loc>https://ktkwmr.com/about/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/about/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/about/" />
   </url>
   <url>
     <loc>https://ktkwmr.com/ja/about/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/about/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/about/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/about/" />
@@ -39,13 +41,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/guides/" />
   </url>
   <url>
+    <loc>https://ktkwmr.com/updates/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/updates/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/updates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/updates/" />
+  </url>
+  <url>
+    <loc>https://ktkwmr.com/ja/updates/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/updates/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/updates/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/updates/" />
+  </url>
+  <url>
     <loc>https://ktkwmr.com/privacy/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/privacy/" />
   </url>
   <url>
     <loc>https://ktkwmr.com/ja/privacy/</loc>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ktkwmr.com/privacy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ktkwmr.com/ja/privacy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ktkwmr.com/privacy/" />

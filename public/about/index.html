@@ -26,7 +26,7 @@
     "name": "About ktkwmr.com",
     "url": "https://ktkwmr.com/about/",
     "inLanguage": "en",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-26",
     "isPartOf": {
       "@type": "WebSite",
       "name": "ktkwmr",
@@ -214,6 +214,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -224,12 +234,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -275,6 +279,7 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -303,11 +308,15 @@
 <p class="lead">Web apps for people who sing and play: practicing your part from sheet music, adding harmony, changing the key of a song, and more.</p>
 
 <h2 id="operator">Who runs this site</h2>
-<p>ktkwmr.com is run by ktkwmr, an engineer who sings, plays guitar, and writes songs. I build these apps to turn the “I wish I had this” of people around me (myself, the musicians I play with, my family) into something real, a little every day.</p>
+<p>ktkwmr.com is run by ktkwmr, a software engineer who sings, plays guitar, and writes songs.</p>
+<p>I picked up the guitar in high school and started playing on the street. At university I led the guitar club. These days I work as a software engineer, and my wife and I play live as a duo from time to time.</p>
 <ul>
   <li>Contact: <a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a></li>
   <li>Source code: <a href="https://github.com/ktkwmr" rel="noopener">github.com/ktkwmr</a></li>
 </ul>
+
+<h2 id="why">Why I started</h2>
+<p>When I practiced guitar or singing, I could not find many tools that fit the way I use them. So I thought: why not make them myself? I want to keep making tools, and not only for practice, that bring music closer and make it more fun.</p>
 
 <h2 id="principles">The apps</h2>
 <p>All apps are free and need no sign-up. The scores, recordings, and chord charts you open are processed in your browser and are not sent to a server. Some apps download a library or an AI model the first time, but never your files. Every app and guide is in English and Japanese.</p>
@@ -322,7 +331,6 @@
   <li><a href="/vocalharmonymaker/">Vocal Harmony Maker</a>: Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.</li>
   <li><a href="/karaoketrainer/">Karaoke Trainer</a>: Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.</li>
   <li><a href="/vocalladder/">Vocal Ladder</a>: A piano accompanist for vocal warm-ups: it plays an exercise such as Do-Re-Mi-Fa-Sol-Fa-Mi-Re-Do and moves it up a half step at a time, from the key you start on to the key you end on.</li>
-  <li><a href="/bandstemmixer/">Stem Splitter</a>: Split a song into vocals, drums, bass, and other with AI, right in your browser. Mute your instrument and play along (drumless, bassless, minus one), or solo a part to learn it by ear. It can also change the key. Audio and video files.</li>
   <li><a href="/looptrainer/">Loop Trainer</a>: Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.</li>
   <li><a href="/demotrackmaker/">Demo Track Maker</a>: Type a chord progression and get bass, piano and drums that vary like a real band, then record your voice or guitar on top to make a demo of your song. Effects, and export to WAV, MP3, MIDI or a project file.</li>
   <li><a href="/chordtransposer/">Chord Transposer</a>: Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.</li>
@@ -331,19 +339,115 @@
 </ul>
 
 <h2 id="how">How they are made</h2>
-<p>What to build comes from my own practice and from the people who use the apps. I write the apps with the help of an AI coding assistant, and try each change on a phone and a computer before it goes live.</p>
+<p>What to build comes from my own practice and from the people who use the apps. I write the apps with the help of an AI coding assistant, and try each change on a phone and a computer before it goes live. What changed is listed in <a href="/updates/">Updates</a>.</p>
 <p>Screenshots in the <a href="/guides/">guides</a> are taken from the real apps, and tables of keys and tempos are generated from the same data the apps use. I write them from my own musical knowledge with the help of AI; if you find a mistake, please let me know.</p>
 
 <h2 id="contact">Contact</h2>
 <p>Questions, bug reports, and requests are welcome by email (<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>) or on <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a>. Replies may take a few days.</p>
+<p>If something goes wrong in an app, please tell me what you did, the kind of file, your device, and your browser. GitHub Issues are public: do not include personal information, and do not attach scores or recordings you do not have the rights to.</p>
 
 <h2 id="disclaimer">Disclaimer</h2>
-<p>Reading scores, finding chords, separating parts, and detecting pitch are done automatically and can be wrong. Check the results before you rely on them on stage. The apps and guides are provided as they are, and may change or end without notice.</p>
+<p>Reading scores, finding chords, separating parts, and detecting pitch are done automatically and can be wrong. Check the results before you rely on them on stage. The apps and guides are provided as they are, and may change or end without notice. We are not responsible for any loss or damage resulting from the use of this site, or for the content of other websites it links to.</p>
 
 <h2 id="copyright">Copyright</h2>
 <p>The text, images, and design of this site are © 2026 ktkwmr. The apps' source code is open source; libraries and AI models keep their own licenses, listed in each app. Please open only music you have the right to use.</p>
 
-<p class="updated">Last updated: 2026-12-08</p>
+<h2 id="app-notes">Notes and credits for each app</h2>
+<h3 id="app-sheetmusicplayer">Sheet Music Player</h3>
+<ul>
+  <li>The app reads sheet music automatically. We do not guarantee that the notes, rhythms, tempo, or anything else it reads, or the information on this site, are correct or complete. Check the result before you rely on it.</li>
+  <li>Use only sheet music you are allowed to use. The app does not send it anywhere, but you are responsible for how you use the results (for example the saved MusicXML).</li>
+  <li>The app reads sheet music with <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>, an open-source optical music recognition program licensed under the GNU Affero General Public License v3 (AGPL-3.0). The app's source code is published under the same <a href="https://github.com/ktkwmr/SheetMusicPlayer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> on <a href="https://github.com/ktkwmr/SheetMusicPlayer" rel="noopener">GitHub</a>.</li>
+  <li>Other libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-notenamer">Note Namer</h3>
+<ul>
+  <li>The app reads sheet music automatically. We do not guarantee that the notes, rhythms, tempo, or anything else it reads, or the information on this site, are correct or complete. Check the result before you rely on it.</li>
+  <li>Use only sheet music you are allowed to use. The app does not send it anywhere, but you are responsible for how you use the results (for example the saved MusicXML).</li>
+  <li>The app reads sheet music with <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>, an open-source optical music recognition program licensed under the GNU Affero General Public License v3 (AGPL-3.0). The app's source code is published under the same <a href="https://github.com/ktkwmr/NoteNamer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> on <a href="https://github.com/ktkwmr/NoteNamer" rel="noopener">GitHub</a>.</li>
+  <li>Other libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-noteflash">Note Flash</h3>
+<ul>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE" rel="noopener">MIT License</a> on <a href="https://github.com/ktkwmr/NoteFlash" rel="noopener">GitHub</a>.</li>
+  <li>The clefs, note heads, and accidentals are drawn with outlines from the <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a> music font by Steinberg Media Technologies, licensed under the SIL Open Font License 1.1. The full list is under Settings → About in the app.</li>
+</ul>
+<h3 id="app-notechain">Note Chain</h3>
+<ul>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/NoteChain/blob/main/LICENSE" rel="noopener">MIT License</a> on <a href="https://github.com/ktkwmr/NoteChain" rel="noopener">GitHub</a>.</li>
+  <li>The treble clef, note heads, sharps, and flats on the staff are drawn with outlines from the <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a> music font by Steinberg Media Technologies, licensed under the SIL Open Font License 1.1. The full license is under Menu → About in the app.</li>
+</ul>
+<h3 id="app-partpracticeplayer">Part Practice Player</h3>
+<ul>
+  <li>The app reads sheet music automatically. We do not guarantee that the notes, rhythms, tempo, or anything else it reads, or the information on this site, are correct or complete. Check the result before you rely on it.</li>
+  <li>Use only sheet music you are allowed to use. The app does not send it anywhere, but you are responsible for how you use the results (for example the saved MusicXML).</li>
+  <li>The app reads sheet music with <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>, an open-source optical music recognition program licensed under the GNU Affero General Public License v3 (AGPL-3.0). The app's source code is published under the same <a href="https://github.com/ktkwmr/PartPracticePlayer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> on <a href="https://github.com/ktkwmr/PartPracticePlayer" rel="noopener">GitHub</a>.</li>
+  <li>Other libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-sheetmusicharmonizer">Sheet Music Harmonizer</h3>
+<ul>
+  <li>The app reads sheet music automatically. We do not guarantee that the notes, rhythms, tempo, or anything else it reads, or the information on this site, are correct or complete. Check the result before you rely on it.</li>
+  <li>Use only sheet music you are allowed to use. The app does not send it anywhere, but you are responsible for how you use the results (for example the saved MusicXML).</li>
+  <li>The app reads sheet music with <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>, an open-source optical music recognition program licensed under the GNU Affero General Public License v3 (AGPL-3.0). The app's source code is published under the same <a href="https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> on <a href="https://github.com/ktkwmr/SheetMusicHarmonizer" rel="noopener">GitHub</a>.</li>
+  <li>Other libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-vocalharmonymaker">Vocal Harmony Maker</h3>
+<ul>
+  <li>The separation is done by an AI model and is not perfect: some of the accompaniment can remain in the vocals (and so in the harmony voice), and some of the voice can be lost. The tempo, chords, and harmony are also estimated automatically and can be wrong. We do not guarantee the quality of the separated parts or that the information on this site is correct or complete.</li>
+  <li>Separation needs a lot of memory and processing. On some devices it can be slow or fail, and the device can get warm.</li>
+  <li>Separate only recordings you made or have the rights to use. Publishing or distributing separated parts or harmonized versions of other people's songs may infringe copyright. You are responsible for how you use the files.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/VocalHarmonyMaker/blob/main/LICENSE" rel="noopener">MIT License</a>. The libraries used by the app are listed under Settings → About in the app.</li>
+  <li>The AI model is Spleeter (2 stems) by Deezer, whose code and trained models are released under the MIT License, converted to ONNX by the sherpa-onnx project (Apache License 2.0). This site serves the model files itself, with their licenses listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-karaoketrainer">Karaoke Trainer</h3>
+<ul>
+  <li>The separation is done by an AI model and is not perfect: some of the accompaniment can stay in the vocals and the other way round. The melody line and the judging of your pitch are made automatically and can be wrong, for example with backing vocals, harmonies, or spoken parts. They are a guide for practice, not a score or an evaluation of your singing. We do not guarantee the results or that the information on this site is correct or complete.</li>
+  <li>Separation needs memory and processing. On some devices it can be slow or fail, and the device can get warm.</li>
+  <li>Use song files you bought or recorded, for your own practice. Publishing or distributing separated audio of other people's songs may infringe copyright. You are responsible for how you use the files.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/KaraokeTrainer/blob/main/LICENSE" rel="noopener">MIT License</a>. The libraries used by the app are listed under Settings → About in the app.</li>
+  <li>The AI model is Spleeter (2 stems) by Deezer, whose code and trained models are published under the MIT License, converted to ONNX by the sherpa-onnx project (Apache License 2.0). This site serves the model files itself. The licenses of the model and the libraries are listed under ⚙ → About in the app.</li>
+</ul>
+<h3 id="app-vocalladder">Vocal Ladder</h3>
+<ul>
+  <li>We try to make the app accurate, but we do not guarantee that its notes, timing, sounds, or the information on this site are correct or complete. Timing can vary with your device, browser, and Bluetooth headphones or speakers.</li>
+  <li>The app plays accompaniment only and does not teach or judge your singing. Warm up within a comfortable range, and stop if your voice hurts or feels tired. For vocal problems, ask a voice teacher or a doctor.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/VocalLadder/blob/main/LICENSE" rel="noopener">MIT License</a>. Libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-looptrainer">Loop Trainer</h3>
+<ul>
+  <li>We try to make the app accurate, but we do not guarantee that its playback, sound quality, timing, or the information on this site are correct or complete. Slowing down or changing the key changes the sound a little, and timing can vary with your device, browser, and Bluetooth headphones or speakers.</li>
+  <li>Use the app only with audio you have the right to use. You are responsible for the files you open.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/LoopTrainer/blob/main/LICENSE" rel="noopener">MIT License</a>. The audio processing uses <a href="https://github.com/cutterbl/SoundTouchJS" rel="noopener">SoundTouchJS</a> (LGPL-2.1), loaded unmodified from jsDelivr as a separate file. Its license is shown under Settings → About in the app.</li>
+</ul>
+<h3 id="app-demotrackmaker">Demo Track Maker</h3>
+<ul>
+  <li>Demo Track Maker is a sketchpad for song demos, practice backing tracks, and arrangement ideas. It is not meant to replace a recording studio or a DAW (digital audio workstation): for detailed editing and mixing, export the tracks as WAV or the backing as MIDI and continue in a DAW.</li>
+  <li>The backing is generated automatically from patterns, with synthesized sounds. We do not guarantee that it suits your song, or that the information on this site is correct or complete.</li>
+  <li>Recording timing depends on the device and the audio interface. Use “Recording latency” in the app's settings to line up the takes.</li>
+  <li>Your project is kept in your browser. It can be lost if the browser's data is cleared. Export the projects you want to keep as zip files.</li>
+  <li>Record and publish only songs you wrote or have the rights to use. You are responsible for how you use the files you make.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/DemoTrackMaker/blob/main/LICENSE" rel="noopener">MIT License</a>. The library used by the app (lamejs, for MP3, based on <a href="https://lame.sourceforge.io/" rel="noopener">LAME</a>) is listed under Settings → About in the app.</li>
+  <li>The backing patterns and sounds are made by the app; you may use the backing you make in your own songs and demos.</li>
+</ul>
+<h3 id="app-chordtransposer">Chord Transposer</h3>
+<ul>
+  <li>We try to make the app and the articles accurate, but we do not guarantee that transposition results, text read from PDFs or images, or the information in the articles are correct or complete. Please check the result before you perform or share it.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/ChordTransposer/blob/main/LICENSE" rel="noopener">MIT License</a>. Libraries used by the app are listed under Settings → About in the app.</li>
+  <li>The example songs in the articles (<i>Amazing Grace</i> and 「故郷」) are in the public domain. The chords added to them are simple examples written for this site.</li>
+  <li>Chord charts you open or type in the app are processed only on your device. Respect the copyright of the songs you use.</li>
+</ul>
+<h3 id="app-guitarchordfinder">Guitar Chord Finder</h3>
+<ul>
+  <li>We try to make the app accurate, but we do not guarantee that the chord shapes, chord names, or sounds it shows are correct, complete, or the best way to play. Please check them on your instrument.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/GuitarChordFinder/blob/main/LICENSE" rel="noopener">MIT License</a>. Libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+<h3 id="app-setlistmetronome">Setlist Metronome</h3>
+<ul>
+  <li>We try to make the app accurate, but we do not guarantee that its timing, sounds, or the information on this site are correct or complete. Timing can vary with your device, browser, and Bluetooth headphones or speakers.</li>
+  <li>The app's source code is published under the <a href="https://github.com/ktkwmr/SetlistMetronome/blob/main/LICENSE" rel="noopener">MIT License</a>. Libraries used by the app are listed under Settings → About in the app.</li>
+</ul>
+
+<p class="updated">Last updated: 2026-12-26</p>
 
   </main>
   <footer class="site-foot">
@@ -353,6 +457,7 @@
       <nav aria-label="Site">
         <a href="/about/" aria-current="page">About</a>
         <a href="/guides/">Guides</a>
+        <a href="/updates/">Updates</a>
         <a href="/privacy/">Privacy policy</a>
         <a href="mailto:ktkwmrdev@gmail.com">Contact</a>
         <a href="#" class="cookie-settings">Cookie settings</a>

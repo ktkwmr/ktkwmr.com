@@ -26,7 +26,7 @@
     "name": "運営者情報 – ktkwmr.com",
     "url": "https://ktkwmr.com/ja/about/",
     "inLanguage": "ja",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-26",
     "isPartOf": {
       "@type": "WebSite",
       "name": "ktkwmr",
@@ -214,6 +214,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -224,12 +234,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -275,6 +279,7 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -303,11 +308,15 @@
 <p class="lead">歌う人・弾く人のための Web アプリのサイトです。楽譜から自分のパートを練習する、ハモリを付ける、曲のキーを変える、といった場面で使えます。</p>
 
 <h2 id="operator">運営者</h2>
-<p>ktkwmr.com は、歌とギターと作曲をやるエンジニア ktkwmr が運営しています。自分が欲しいもの、音楽仲間が欲しいもの、家族が欲しいものなど、身近な人の「こういうのが欲しかった」を具現化したいと思い、日々作成しています。</p>
+<p>ktkwmr.com は、歌とギターと作曲をやるソフトウェアエンジニア ktkwmr が運営しています。</p>
+<p>高校時代にギターを始め、ストリートライブをするようになりました。大学ではギターサークルの代表を務めました。社会人になってからは、ソフトウェアエンジニアとして仕事をしながら、妻とユニットを組んで不定期にライブを開催しています。</p>
 <ul>
   <li>お問い合わせ：<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a></li>
   <li>ソースコード：<a href="https://github.com/ktkwmr" rel="noopener">github.com/ktkwmr</a></li>
 </ul>
+
+<h2 id="why">作り始めたきっかけ</h2>
+<p>楽器や歌を練習するとき、自分の使い方に合ったツールがあまりなく、「だったら作ってしまおう！」と思ったのがきっかけです。練習ツールだけでなく、音楽がもっと身近に、もっと楽しくなるようなツールを作っていきたいと思っています。</p>
 
 <h2 id="principles">アプリについて</h2>
 <p>どのアプリも無料で、登録は要りません。開いた楽譜・音源・コード譜はブラウザの中で処理し、サーバーには送りません。最初にライブラリや AI モデルをダウンロードするアプリもありますが、ファイルを送ることはありません。アプリもガイドも日本語と英語で用意しています。</p>
@@ -322,7 +331,6 @@
   <li><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a>: 曲のボーカルにハモリを付けます。AI でボーカルをブラウザの中で分離し、コードを推定して、3 度・5 度の上ハモ・下ハモを歌っている人の声のまま作成。練習用のガイド音つきです。</li>
   <li><a href="/karaoketrainer/ja/">Karaoke Trainer</a>: 手持ちの曲を読み込むと、AI でボーカルを小さくでき、歌うと原曲のメロディに自分の音程が重なって表示されます。どこで高すぎた・低すぎたかが一目でわかります。歌いやすい音域を計測する機能もあり、キー変更にも対応。</li>
   <li><a href="/vocalladder/ja/">Vocal Ladder</a>: 発声練習のピアノ伴奏を自動で。ドレミファソファミレドなどの練習を、開始のキーから終了のキーまで半音ずつ上げながら弾きます。</li>
-  <li><a href="/bandstemmixer/ja/">Stem Splitter</a>: 曲を AI でボーカル・ドラム・ベース・その他の 4 パートに、ブラウザの中で分離。自分の楽器のパートを消して一緒に弾いたり（ドラムレス・ベースレス・マイナスワン）、ソロにして耳コピしたりできます。キーの変更も。音声ファイルと動画に対応。</li>
   <li><a href="/looptrainer/ja/">Loop Trainer</a>: 手持ちの音源のキーとテンポを自由に変えて、好きな区間をループ再生。スロー再生でも音程は変わらないので、耳コピ・フレーズ練習に。</li>
   <li><a href="/demotrackmaker/ja/">Demo Track Maker</a>: コード進行を入れると、人が弾くように変化するベース・ピアノ・ドラムの伴奏を自動で作成。その上に歌やギターを重ねて録音し、デモ音源を作れます。エフェクト、WAV・MP3・MIDI・プロジェクトへの書き出しも。</li>
   <li><a href="/chordtransposer/ja/">Chord Transposer</a>: コード譜を半音単位で移調。貼り付けたテキストのほか、TXT・PDF・画像ファイルも OCR で読み込めます。</li>
@@ -331,19 +339,115 @@
 </ul>
 
 <h2 id="how">作り方</h2>
-<p>何を作るかは、自分の練習や、使ってくれる人の声から決めています。開発には AI のコーディング支援を使い、変更はスマホと PC で試してから公開しています。</p>
+<p>何を作るかは、自分の練習や、使ってくれる人の声から決めています。開発には AI のコーディング支援を使い、変更はスマホと PC で試してから公開しています。変えたことは<a href="/ja/updates/">更新履歴</a>にまとめています。</p>
 <p><a href="/ja/guides/">ガイド</a>の画面写真は実際のアプリから撮り、キーやテンポの表はアプリと同じデータから作っています。自身の音楽の知識と AI のサポートで作成していますが、間違いに気づいたら教えてください。</p>
 
 <h2 id="contact">お問い合わせ</h2>
 <p>質問・不具合の報告・要望は、メール（<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>）か <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> へどうぞ。返信に数日かかることがあります。</p>
+<p>アプリの動きがおかしいときは、したこと、ファイルの種類、端末とブラウザを教えてください。GitHub Issues の内容は公開されます。個人情報は書かず、権利を持っていない楽譜や音源は添付しないでください。</p>
 
 <h2 id="disclaimer">免責事項</h2>
-<p>楽譜の読み取り・コードの推定・パートの分離・音程の検出は自動で行うため、間違うことがあります。本番で使う前に確かめてください。アプリとガイドは現状のまま提供し、予告なく変更・終了することがあります。</p>
+<p>楽譜の読み取り・コードの推定・パートの分離・音程の検出は自動で行うため、間違うことがあります。本番で使う前に確かめてください。アプリとガイドは現状のまま提供し、予告なく変更・終了することがあります。本サイトの利用によって生じた損害と、本サイトからリンクしている外部サイトの内容について、運営者は責任を負いません。</p>
 
 <h2 id="copyright">著作権</h2>
 <p>このサイトの文章・画像・デザインの著作権は ktkwmr にあります（© 2026 ktkwmr）。アプリのソースコードはオープンソースで、使っているライブラリや AI モデルはそれぞれのライセンスに従います（各アプリに一覧があります）。読み込む曲や楽譜は、使う権利のあるものをお使いください。</p>
 
-<p class="updated">最終更新：2026/12/08</p>
+<h2 id="app-notes">アプリごとの注意とライセンス</h2>
+<h3 id="app-sheetmusicplayer">Sheet Music Player</h3>
+<ul>
+  <li>アプリは楽譜を自動で読み取ります。読み取った音符・リズム・テンポなどや、本サイトの情報が正確・完全であることを保証するものではありません。結果は確かめてからお使いください。</li>
+  <li>楽譜は、使用が認められているものだけをお使いください。アプリが楽譜をどこかに送ることはありませんが、読み取り結果（保存した MusicXML など）の利用についてはご自身の責任となります。</li>
+  <li>楽譜の読み取りには、オープンソースの光学楽譜認識プログラム <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>（GNU Affero General Public License v3、AGPL-3.0）を使用しています。アプリのソースコードも同じ <a href="https://github.com/ktkwmr/SheetMusicPlayer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> で <a href="https://github.com/ktkwmr/SheetMusicPlayer" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>そのほかにアプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-notenamer">Note Namer</h3>
+<ul>
+  <li>アプリは楽譜を自動で読み取ります。読み取った音符・リズム・テンポなどや、本サイトの情報が正確・完全であることを保証するものではありません。結果は確かめてからお使いください。</li>
+  <li>楽譜は、使用が認められているものだけをお使いください。アプリが楽譜をどこかに送ることはありませんが、読み取り結果（保存した MusicXML など）の利用についてはご自身の責任となります。</li>
+  <li>楽譜の読み取りには、オープンソースの光学楽譜認識プログラム <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>（GNU Affero General Public License v3、AGPL-3.0）を使用しています。アプリのソースコードも同じ <a href="https://github.com/ktkwmr/NoteNamer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> で <a href="https://github.com/ktkwmr/NoteNamer" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>そのほかにアプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-noteflash">Note Flash</h3>
+<ul>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/NoteFlash/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で <a href="https://github.com/ktkwmr/NoteFlash" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>音部記号・符頭・臨時記号は、Steinberg Media Technologies の楽譜フォント <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a>（SIL Open Font License 1.1）の字形で描いています。一覧はアプリの「設定 → このアプリについて」にあります。</li>
+</ul>
+<h3 id="app-notechain">Note Chain</h3>
+<ul>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/NoteChain/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で <a href="https://github.com/ktkwmr/NoteChain" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>五線譜のト音記号・符頭・♯・♭は、Steinberg Media Technologies の楽譜フォント <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a>（SIL Open Font License 1.1）の字形で描いています。ライセンスの全文はアプリの「メニュー → このアプリについて」にあります。</li>
+</ul>
+<h3 id="app-partpracticeplayer">Part Practice Player</h3>
+<ul>
+  <li>アプリは楽譜を自動で読み取ります。読み取った音符・リズム・テンポなどや、本サイトの情報が正確・完全であることを保証するものではありません。結果は確かめてからお使いください。</li>
+  <li>楽譜は、使用が認められているものだけをお使いください。アプリが楽譜をどこかに送ることはありませんが、読み取り結果（保存した MusicXML など）の利用についてはご自身の責任となります。</li>
+  <li>楽譜の読み取りには、オープンソースの光学楽譜認識プログラム <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>（GNU Affero General Public License v3、AGPL-3.0）を使用しています。アプリのソースコードも同じ <a href="https://github.com/ktkwmr/PartPracticePlayer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> で <a href="https://github.com/ktkwmr/PartPracticePlayer" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>そのほかにアプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-sheetmusicharmonizer">Sheet Music Harmonizer</h3>
+<ul>
+  <li>アプリは楽譜を自動で読み取ります。読み取った音符・リズム・テンポなどや、本サイトの情報が正確・完全であることを保証するものではありません。結果は確かめてからお使いください。</li>
+  <li>楽譜は、使用が認められているものだけをお使いください。アプリが楽譜をどこかに送ることはありませんが、読み取り結果（保存した MusicXML など）の利用についてはご自身の責任となります。</li>
+  <li>楽譜の読み取りには、オープンソースの光学楽譜認識プログラム <a href="https://github.com/liebharc/homr" rel="noopener">homr</a>（GNU Affero General Public License v3、AGPL-3.0）を使用しています。アプリのソースコードも同じ <a href="https://github.com/ktkwmr/SheetMusicHarmonizer/blob/main/LICENSE" rel="noopener">AGPL-3.0</a> で <a href="https://github.com/ktkwmr/SheetMusicHarmonizer" rel="noopener">GitHub</a> に公開しています。</li>
+  <li>そのほかにアプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-vocalharmonymaker">Vocal Harmony Maker</h3>
+<ul>
+  <li>分離は AI モデルが行うもので、完全ではありません。ボーカルに伴奏が残ったり（ハモリの声にも出ます）、声の一部が欠けたりすることがあります。テンポ・コード・ハモリも自動の推定で、間違うことがあります。分離したパートの品質や、本サイトの情報が正確・完全であることを保証するものではありません。</li>
+  <li>分離には多くのメモリと処理が必要です。端末によっては時間がかかったり失敗したりし、端末が熱くなることがあります。</li>
+  <li>分離するのは、自分で録音した音源か、使う権利のある音源だけにしてください。ほかの人の曲を分離したパートやハモリを付けたものを公開・配布すると、著作権の侵害になることがあります。ファイルの使い方は利用者の責任となります。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/VocalHarmonyMaker/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+  <li>AI モデルは Deezer の Spleeter（2 パート）です。コードと学習済みモデルは MIT ライセンスで公開されており、sherpa-onnx プロジェクト（Apache License 2.0）が ONNX 形式に変換したものを、本サイトから配信しています。ライセンスはアプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-karaoketrainer">Karaoke Trainer</h3>
+<ul>
+  <li>分離は AI モデルが行うもので、完全ではありません。ボーカルに伴奏の一部が残ったり、その逆が起きたりします。メロディの線や音程の判定も自動で作るもので、コーラスやハモリ、セリフの部分などでは間違うことがあります。練習の目安であり、点数や歌の評価ではありません。結果や、本サイトの情報が正確・完全であることを保証するものではありません。</li>
+  <li>分離にはメモリと処理が必要です。端末によっては時間がかかったり失敗したりし、端末が熱くなることがあります。</li>
+  <li>購入した曲や自分で録音した曲のファイルを、自分の練習に使ってください。ほかの人の曲を分離した音声を公開・配布すると、著作権の侵害になることがあります。ファイルの使い方は利用者の責任となります。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/KaraokeTrainer/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+  <li>AI モデルは Deezer の Spleeter（2 分割）です。コードと学習済みモデルは MIT ライセンスで公開されており、sherpa-onnx プロジェクト（Apache License 2.0）が ONNX 形式に変換したものを、本サイトから配信しています。モデルとライブラリのライセンスは、アプリの ⚙ →「このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-vocalladder">Vocal Ladder</h3>
+<ul>
+  <li>アプリの内容はできるだけ正確になるよう努めていますが、音の高さ・リズム・音色・本サイトの情報が正確・完全であることを保証するものではありません。リズムのずれ方は、端末・ブラウザ・Bluetooth のイヤホンやスピーカーによって変わることがあります。</li>
+  <li>このアプリは伴奏を弾くだけで、歌い方の指導や評価はしません。無理のない音域で練習し、のどに痛みや疲れを感じたら中止してください。声の不調は、ボイストレーナーや医師にご相談ください。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/VocalLadder/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-looptrainer">Loop Trainer</h3>
+<ul>
+  <li>アプリの内容はできるだけ正確になるよう努めていますが、再生・音質・タイミング・本サイトの情報が正確・完全であることを保証するものではありません。速度やキーを変えると音は多少変わります。タイミングは端末・ブラウザ・Bluetooth のイヤホンやスピーカーによって変わることがあります。</li>
+  <li>アプリは、利用する権利のある音源でお使いください。開いたファイルについては利用者の責任となります。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/LoopTrainer/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。音声処理には <a href="https://github.com/cutterbl/SoundTouchJS" rel="noopener">SoundTouchJS</a>（LGPL-2.1）を使用しており、jsDelivr から改変せずに別ファイルとして読み込んでいます。そのライセンスはアプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-demotrackmaker">Demo Track Maker</h3>
+<ul>
+  <li>Demo Track Maker は、曲のデモ・練習用の伴奏・アレンジのアイデアを手早く形にするための道具です。録音スタジオや DAW（音楽制作ソフト）の代わりではありません。細かい編集やミックスは、トラックを WAV、伴奏を MIDI に書き出して DAW で行ってください。</li>
+  <li>伴奏はパターンと合成した音で自動的に作るものです。曲に合うことや、本サイトの情報が正確・完全であることを保証するものではありません。</li>
+  <li>録音のタイミングは端末やオーディオインターフェースによって変わります。アプリの設定の「録音のずれ補正」で合わせてください。</li>
+  <li>プロジェクトはブラウザの中に保存しています。ブラウザのデータを消すと失われることがあります。残したいプロジェクトは zip に書き出してください。</li>
+  <li>録音・公開するのは、自分で作った曲か、使う権利のある曲だけにしてください。作ったファイルの使い方は利用者の責任となります。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/DemoTrackMaker/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリ（MP3 変換の lamejs。<a href="https://lame.sourceforge.io/" rel="noopener">LAME</a> がもと）は、アプリの「設定 → このアプリについて」に掲載しています。</li>
+  <li>伴奏のパターンと音はアプリが作るもので、作った伴奏はご自身の曲やデモに使えます。</li>
+</ul>
+<h3 id="app-chordtransposer">Chord Transposer</h3>
+<ul>
+  <li>アプリと記事の内容はできるだけ正確になるよう努めていますが、移調の結果、PDF や画像から読み取った文字、記事の情報が正確・完全であることを保証するものではありません。演奏や共有の前に、結果を確認してください。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/ChordTransposer/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+  <li>記事で例に使っている曲（<i>Amazing Grace</i> と「故郷」）は、著作権の保護期間が終了しています。付けているコードは、本サイトで説明用に簡単に付けたものです。</li>
+  <li>アプリで開いたり入力したりしたコード譜は、お使いの端末の中だけで処理されます。曲の著作権には十分ご注意ください。</li>
+</ul>
+<h3 id="app-guitarchordfinder">Guitar Chord Finder</h3>
+<ul>
+  <li>アプリの内容はできるだけ正確になるよう努めていますが、表示する押さえ方・コード名・音が正確・完全であること、最適な弾き方であることを保証するものではありません。実際の楽器で確かめてください。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/GuitarChordFinder/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+<h3 id="app-setlistmetronome">Setlist Metronome</h3>
+<ul>
+  <li>アプリの内容はできるだけ正確になるよう努めていますが、リズムの正確さ・音・本サイトの情報が正確・完全であることを保証するものではありません。リズムのずれ方は、端末・ブラウザ・Bluetooth のイヤホンやスピーカーによって変わることがあります。</li>
+  <li>アプリのソースコードは <a href="https://github.com/ktkwmr/SetlistMetronome/blob/main/LICENSE" rel="noopener">MIT ライセンス</a>で公開しています。アプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。</li>
+</ul>
+
+<p class="updated">最終更新：2026/12/26</p>
 
   </main>
   <footer class="site-foot">
@@ -353,6 +457,7 @@
       <nav aria-label="サイト">
         <a href="/ja/about/" aria-current="page">運営者情報</a>
         <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/updates/">更新履歴</a>
         <a href="/ja/privacy/">プライバシーポリシー</a>
         <a href="mailto:ktkwmrdev@gmail.com">お問い合わせ</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>

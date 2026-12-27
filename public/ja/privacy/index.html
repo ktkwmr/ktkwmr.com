@@ -190,6 +190,16 @@
     .why h3 { margin: 0 0 6px; font-size: 15px; }
     .why p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
 
+    /* Where to start, and the guides to read first */
+    .paths { margin: 0 0 56px; }
+    .path-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+    .path-list > div { padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .path-list h3 { margin: 0 0 6px; font-size: 16px; }
+    .path-list p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .path-list p a { color: var(--ink); }
+    .path-list .from { margin-top: 6px; color: var(--subtle); font-size: 12px; }
+    .paths .more { margin: 16px 0 0; }
+
     /* Find by purpose */
     .purpose { margin: 0 0 28px; }
     .section-lead { margin: -8px 0 16px; color: var(--muted); }
@@ -200,12 +210,6 @@
     .purpose-list dd a { text-decoration: none; color: var(--muted); }
     .purpose-list dd a:hover { color: var(--ink); text-decoration: underline; }
 
-    /* Guides */
-    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--paper-shadow); }
-    .guides-panel { margin: 0 0 40px; }
-    .panel .panel-head { padding: 14px 20px; }
-    .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px 20px; }
-    .panel-body p { margin: 0; color: var(--muted); font-size: 14px; }
 
     /* Footer */
     .site-foot { background: var(--paper); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
@@ -251,11 +255,14 @@
     .doc p, .doc ul, .doc ol, .doc dl { margin: 0 0 12px; }
     .doc .lead { color: var(--muted); }
     .doc a { color: inherit; }
+    .doc [id] { scroll-margin-top: 72px; }
     .table-wrap { overflow-x: auto; margin: 0 0 12px; }
     .doc table { border-collapse: collapse; font-size: 13px; line-height: 1.6; min-width: 640px; }
     .doc th, .doc td { border: 1px solid var(--line-strong); padding: 8px 10px; text-align: left; vertical-align: top; }
     .doc thead th { background: var(--hover-fill); }
     .doc .updated { color: var(--subtle); font-size: 13px; }
+
+    .doc h4 { margin: 14px 0 4px; font-size: 14px; }
 
   </style>
   <!-- Usage analytics: Cloudflare Zaraz → Google Analytics 4, only after consent (see /usage-events.js) -->
@@ -276,15 +283,17 @@
   <main class="wrap doc">
     <h1>プライバシーポリシー</h1>
 
-<p class="lead">このポリシーは、https://ktkwmr.com/（アプリの一覧）と、ktkwmr.com のすべてのアプリに共通することについて説明します。各アプリにもそれぞれのプライバシーポリシーがあり、開いたファイルをアプリがどう扱うかはそちらに書いています（下の「各アプリ」）。要点は、アプリで使う曲・コード譜・録音は端末の外に出ないことです。</p>
+<p class="lead">このポリシーは、https://ktkwmr.com/と、ktkwmr.com のすべてのアプリを対象としています。1.〜5. は全アプリに共通で、開いたファイルの扱い・保存するデータ・記録する内容はアプリごとに 6. に書いています。要点は、アプリで使う曲・コード譜・録音は端末の外に出ないことです。</p>
 
 <h2 id="operator">1. 運営者</h2>
 <p>ktkwmr（個人。<a href="/ja/about/">運営者情報</a>）。お問い合わせはメール（<a href="mailto:ktkwmrdev@gmail.com">ktkwmrdev@gmail.com</a>）か <a href="https://github.com/ktkwmr/ktkwmr.com/issues" rel="noopener">GitHub Issues</a> へ。</p>
 
 <h2 id="files">2. あなたのファイル</h2>
-<p>アプリはブラウザの中で動きます。開いたファイル、入力した内容、録音した音は端末の中で処理し、アップロードしません。アプリがブラウザに保存するもの（設定・最近の曲など）は各アプリのポリシーに書いています。ブラウザでこのサイトのデータを削除すると消えます。</p>
+<p>アプリはブラウザの中で動きます。開いたファイル、入力した内容、録音した音は端末の中で処理し、アップロードしません。アカウント登録はなく、氏名やメールアドレスなどの個人情報をお聞きすることもありません。</p>
+<p>アプリがブラウザに保存するもの（設定・最近の曲など）は端末の中にだけあり、運営者には送られません。内容は 6. に書いています。消したいときは、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
 
 <h2 id="external">3. 外部への送信</h2>
+<p>お使いのブラウザから次のサービスに情報が送信されます。6. の「このアプリだけの外部への送信」と合わせて、電気通信事業法の外部送信規律に基づく公表を兼ねています。</p>
 <div class="table-wrap">
   <table>
     <thead><tr><th scope="col">送信先</th><th scope="col">タイミング</th><th scope="col">送信される情報</th><th scope="col">利用目的</th></tr></thead>
@@ -293,10 +302,11 @@
       <tr><th scope="row"><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Web Analytics</a>（Cloudflare, Inc.）</th><td>ページを開いたとき</td><td>IP アドレス、ブラウザの情報、閲覧したページの URL、参照元、ページの表示速度。Cookie は使いません。</td><td>ページの閲覧数の集計</td></tr>
       <tr><th scope="row"><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Zaraz</a>（Cloudflare, Inc.）</th><td>ページを開いたとき、アプリを操作したとき（ボタンを押したときなど）</td><td>IP アドレス、ブラウザの情報、閲覧したページの URL、参照元、5. に書いた操作の情報</td><td>Cookie のバナーの表示と、同意した場合に限り Google アナリティクスへ操作の情報を渡すこと</td></tr>
       <tr><th scope="row"><a href="https://policies.google.com/privacy" rel="noopener">Google アナリティクス</a>（Google LLC）</th><td>Cookie のバナーで「すべて同意」を選んだ場合のみ。お使いのブラウザからではなく Cloudflare のサーバーから送信</td><td>ブラウザごとのランダムな ID、閲覧したページの URL、参照元、ブラウザの情報、末尾を削った IP アドレスから推定するおおよその地域、5. に書いた操作の情報</td><td>サイトの使われ方を知り、改善すること</td></tr>
+      <tr><th scope="row"><a href="https://policies.google.com/technologies/ads" rel="noopener">Google AdSense</a>（Google LLC）</th><td>Sheet Music Player・Note Namer・Part Practice Player のアプリの画面を開いたとき（ガイドなどのページでは送信しません）</td><td>Cookie などの識別子、IP アドレス、ブラウザの情報（ユーザーエージェント）、閲覧したページの URL、参照元、表示・クリックされた広告の情報</td><td>広告の表示（本サイトやほかのサイトへのアクセス情報に基づくものを含む）、効果の測定、不正の防止</td></tr>
     </tbody>
   </table>
 </div>
-<p>アプリによっては、ライブラリや AI モデルをほかのホスト（jsDelivr・Hugging Face など）からダウンロードします。各アプリのポリシーに書いています。ファイルの内容は送りません。</p>
+<p>アプリによっては、ライブラリをほかのホスト（jsDelivr）からダウンロードします。どのアプリかは 6. に書いています。ファイルの内容は送りません。</p>
 
 <h2 id="cookies">4. Cookie</h2>
 <p>アクセス解析のために Cookie を使います（一部のアプリでは広告にも。下記）。</p>
@@ -304,35 +314,269 @@
   <li><b>Cookie のバナーでの選択：</b>選んだときに Cloudflare Zaraz が保存し、バナーを再び出さないようにします。1 回の選択が ktkwmr.com のすべてのアプリに効きます。</li>
   <li><b>Google アナリティクス用のランダムな ID：</b>「すべて同意」を選んだ場合のみ。再訪を数えるためのもので、氏名などの個人の情報は含みません。</li>
 </ul>
-<p>選択は、各ページの下にある「Cookie の設定」からいつでも変えられます。一部のアプリは、アプリの画面に Google AdSense の広告を表示し、Google とそのパートナーが広告用の Cookie を保存します。広告を表示するかどうかは各アプリのポリシー（下記）に書いています。このページには広告はありません。</p>
+<p>選択は、各ページの下にある「Cookie の設定」からいつでも変えられます。この選択はアクセス解析についてのものです。</p>
+<p id="ads"><b>広告：</b>Sheet Music Player・Note Namer・Part Practice Player のアプリの画面（ガイドなどのページを除く）に <b>Google AdSense</b> の広告を表示し、Google とそのパートナーが広告用の Cookie を保存します。Google などの第三者配信事業者は Cookie を使用して、ユーザーが本サイトやほかのサイトに過去にアクセスした際の情報に基づいて広告を配信します。Google が広告 Cookie を使用することにより、Google やそのパートナーは、本サイトやインターネット上のほかのサイトへのアクセス情報に基づいて、適切な広告を表示できます。パーソナライズ広告は <a href="https://adssettings.google.com/" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a> で、第三者配信事業者による Cookie のパーソナライズ広告への使用を無効にできます。<a href="https://policies.google.com/technologies/ads" rel="noopener">Google による広告での Cookie の使用</a>もご覧ください。EEA・英国・スイスでは、パーソナライズ広告を表示する前に Google の同意メッセージで選択を求めます。楽譜の内容が広告配信事業者に送られることはありません。</p>
 
 <h2 id="analytics">5. アクセス解析</h2>
 <p>ページの閲覧数は <b>Cloudflare Web Analytics</b> で、Cookie を使わず、サイトをまたいだ追跡もせずに数えています。</p>
-<p>また、Cookie のバナーで同意した場合に限り、アプリと記事の使われ方を知って改善するため、<b>Cloudflare Zaraz</b> を通じて <b>Google アナリティクス</b>で次の情報を記録します：見たページと開いていた時間、どこから来たか、押したボタンやリンク・変えた設定（名前と、設定はその値）、音を鳴らした時間、アプリがしたことの種類・長さ・数・結果（「4 分の MP3 ファイルを 40 秒で分離」など）。アプリごとに記録する内容は、各アプリのポリシーに書いています。</p>
+<p>また、Cookie のバナーで同意した場合に限り、アプリと記事の使われ方を知って改善するため、<b>Cloudflare Zaraz</b> を通じて <b>Google アナリティクス</b>で次の情報を記録します：見たページと開いていた時間、どこから来たか、押したボタンやリンク・変えた設定（名前と、設定はその値）、音を鳴らした時間、アプリがしたことの種類・長さ・数・結果（「4 分の MP3 ファイルを 40 秒で分離」など）。アプリごとに記録する内容は 6. に書いています。</p>
 <p>ファイル名・タイトル・あなたが付けた名前・入力した文字、曲・コード譜・録音そのものは送りません。データは Cloudflare のサーバーから IP アドレスの末尾を削って Google に送り、お使いのブラウザが Google に直接つながることはありません。Google シグナルと広告の機能は使わず、データの保持期間は 14 か月です。Google によるデータの使われ方は<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>をご覧ください。「すべて拒否」を選んだ場合や、選ばなかった場合は、Google アナリティクスには何も送られません。</p>
 
 <h2 id="apps">6. 各アプリ</h2>
+<p><a href="#sheetmusicplayer">Sheet Music Player</a> · <a href="#notenamer">Note Namer</a> · <a href="#noteflash">Note Flash</a> · <a href="#notechain">Note Chain</a> · <a href="#partpracticeplayer">Part Practice Player</a> · <a href="#sheetmusicharmonizer">Sheet Music Harmonizer</a> · <a href="#vocalharmonymaker">Vocal Harmony Maker</a> · <a href="#karaoketrainer">Karaoke Trainer</a> · <a href="#vocalladder">Vocal Ladder</a> · <a href="#looptrainer">Loop Trainer</a> · <a href="#demotrackmaker">Demo Track Maker</a> · <a href="#chordtransposer">Chord Transposer</a> · <a href="#guitarchordfinder">Guitar Chord Finder</a> · <a href="#setlistmetronome">Setlist Metronome</a></p>
+<h3 id="sheetmusicplayer"><a href="/sheetmusicplayer/ja/">Sheet Music Player</a></h3>
+<p>開いた写真・画像・PDFの読み取り（楽譜認識とテンポ表記の認識）は、本サイトからダウンロードしてお使いの端末で動く読み取りエンジンによって、ブラウザの中だけで行います。ファイル、読み取った音符、再生する音が、運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>カメラ</h4>
+<p>アプリで写真を撮るとき、ブラウザがカメラの使用許可を求めます。カメラの映像はお使いの画面に表示するだけで、撮った写真は開いたファイルと同じように端末の中で読み取ります。写真を保存したり、どこかに送ったりすることはありません。撮影したとき、またはカメラの画面を閉じたときにカメラを止めます。</p>
+<h4>ブラウザに保存するデータ</h4>
 <ul>
-  <li><a href="/sheetmusicplayer/ja/privacy/">Sheet Music Player</a></li>
-  <li><a href="/notenamer/ja/privacy/">Note Namer</a></li>
-  <li><a href="/noteflash/ja/privacy/">Note Flash</a></li>
-  <li><a href="/notechain/ja/privacy/">Note Chain</a></li>
-  <li><a href="/partpracticeplayer/ja/privacy/">Part Practice Player</a></li>
-  <li><a href="/sheetmusicharmonizer/ja/privacy/">Sheet Music Harmonizer</a></li>
-  <li><a href="/vocalharmonymaker/ja/privacy/">Vocal Harmony Maker</a></li>
-  <li><a href="/karaoketrainer/ja/privacy/">Karaoke Trainer</a></li>
-  <li><a href="/vocalladder/ja/privacy/">Vocal Ladder</a></li>
-  <li><a href="/bandstemmixer/ja/privacy/">Stem Splitter</a></li>
-  <li><a href="/looptrainer/ja/privacy/">Loop Trainer</a></li>
-  <li><a href="/demotrackmaker/ja/privacy/">Demo Track Maker</a></li>
-  <li><a href="/chordtransposer/ja/privacy/">Chord Transposer</a></li>
-  <li><a href="/guitarchordfinder/ja/privacy/">Guitar Chord Finder</a></li>
-  <li><a href="/setlistmetronome/ja/privacy/">Setlist Metronome</a></li>
+  <li><b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調の設定を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。</li>
+  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
 </ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク（「再生」「MIDI を保存」などの名前）</li>
+  <li>再生した時間</li>
+  <li>読み取ったファイルの種類・数・結果（「PDF 2 個・3 ページを 40 秒で読み取り」、エラーの種類など）と、保存・共有したファイルの種類（MusicXML・MIDI・MP3）</li>
+</ul>
+<p>アプリの画面に Google AdSense の広告を表示します（4. を参照）。</p>
 
-<h2 id="changes">7. 改定</h2>
+<h3 id="notenamer"><a href="/notenamer/ja/">Note Namer</a></h3>
+<p>開いた写真・画像・PDFの読み取り（楽譜認識とテンポ表記の認識）は、本サイトからダウンロードしてお使いの端末で動く読み取りエンジンによって、ブラウザの中だけで行います。ファイル、読み取った音符、再生する音が、運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>カメラ</h4>
+<p>アプリで写真を撮るとき、ブラウザがカメラの使用許可を求めます。カメラの映像はお使いの画面に表示するだけで、撮った写真は開いたファイルと同じように端末の中で読み取ります。写真を保存したり、どこかに送ったりすることはありません。撮影したとき、またはカメラの画面を閉じたときにカメラを止めます。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調の設定を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。</li>
+  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「音名：ドレミ」「移調：+2」など）</li>
+  <li>再生した時間</li>
+  <li>読み取ったファイルの種類・数・結果（「PDF 2 個・3 ページを 40 秒で読み取り」、エラーの種類など）、音名の書き方、印刷・保存・共有した形（印刷・画像・MusicXML）とページ数</li>
+</ul>
+<p>アプリの画面に Google AdSense の広告を表示します（4. を参照）。</p>
+
+<h3 id="noteflash"><a href="/noteflash/ja/">Note Flash</a></h3>
+<p>問題・答え・得点・音は、すべてブラウザの中で作り、判定します。運営者のサーバーやほかの誰にも送りません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>設定:</b> 鍵盤の表示、ヒント、色、音量、効果音。</li>
+  <li><b>記録:</b> ステージごとの最高得点・ランク、音ごとのまちがえ・遅れの回数（「苦手な音を練習」に使います）。</li>
+  <li><b>アプリのファイル:</b> 開いたことのある本サイトのページ（すばやく起動し、オフラインでも使えるようにするため）。</li>
+</ul>
+<p>記録は設定の「記録をすべてリセット」で消せます。すべてを消すには、ブラウザの設定で本サイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を消してください。</p>
+<p>このアプリのページでは、Cookie のバナー・Google アナリティクス・広告を使いません。</p>
+
+<h3 id="notechain"><a href="/notechain/ja/">Note Chain</a></h3>
+<p>盤面・なぞった手・得点・音は、すべてブラウザの中で作り、判定します。運営者のサーバーやほかの誰にも送りません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>設定:</b> 音名の表記（ドレミ、CDE など）、色分け、音のオン・オフ、選んだ難易度。</li>
+  <li><b>記録:</b> 調と難易度ごとのベストスコアと遊んだ回数、最後に遊んだ調、チュートリアルを終えたかどうか。</li>
+  <li><b>アプリのファイル:</b> 開いたことのある本サイトのページ（すばやく起動し、オフラインでも使えるようにするため）。</li>
+</ul>
+<p>記録は設定の「記録をすべて消す」で消せます。すべてを消すには、ブラウザの設定で本サイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を消してください。</p>
+<p>このアプリのページでは、Cookie のバナー・Google アナリティクス・広告を使いません。</p>
+
+<h3 id="partpracticeplayer"><a href="/partpracticeplayer/ja/">Part Practice Player</a></h3>
+<p>開いた写真・画像・PDFの読み取り（楽譜認識とテンポ表記の認識）は、本サイトからダウンロードしてお使いの端末で動く読み取りエンジンによって、ブラウザの中だけで行います。ファイル、読み取った音符、再生する音が、運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>カメラ</h4>
+<p>アプリで写真を撮るとき、ブラウザがカメラの使用許可を求めます。カメラの映像はお使いの画面に表示するだけで、撮った写真は開いたファイルと同じように端末の中で読み取ります。写真を保存したり、どこかに送ったりすることはありません。撮影したとき、またはカメラの画面を閉じたときにカメラを止めます。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調・パートの設定（自分のパート・パート名・ミキサー）を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。</li>
+  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク（「再生」「MIDI を保存」などの名前）</li>
+  <li>再生した時間</li>
+  <li>読み取ったファイルの種類・数・結果（「PDF 2 個・3 ページを 40 秒で読み取り・5 パート（うち歌 4）」、エラーの種類など）、選んだパートの種類（歌・伴奏など。名前は送りません）と、保存・共有したファイルの種類（MusicXML・MIDI・MP3）</li>
+</ul>
+<p>アプリの画面に Google AdSense の広告を表示します（4. を参照）。</p>
+
+<h3 id="sheetmusicharmonizer"><a href="/sheetmusicharmonizer/ja/">Sheet Music Harmonizer</a></h3>
+<p>開いた写真・画像・PDFの読み取り（楽譜認識とテンポ表記の認識）は、本サイトからダウンロードしてお使いの端末で動く読み取りエンジンによって、ブラウザの中だけで行います。メロディ・コード・ハモリもブラウザの中で作ります。ファイル、読み取った音符、ハモリ、再生する音が、運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>カメラ</h4>
+<p>アプリで写真を撮るとき、ブラウザがカメラの使用許可を求めます。カメラの映像はお使いの画面に表示するだけで、撮った写真は開いたファイルと同じように端末の中で読み取ります。写真を保存したり、どこかに送ったりすることはありません。撮影したとき、またはカメラの画面を閉じたときにカメラを止めます。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調・設定（メロディ・ハモリのパート・変えたコード・動かした音・ミキサー）を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。</li>
+  <li><b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク（「再生」「MIDI を保存」などの名前）</li>
+  <li>再生した時間</li>
+  <li>読み取ったファイルの種類・数・結果（「PDF 2 個・3 ページを 40 秒で読み取り・3 パート」、エラーの種類など）、メロディとコードの見つけ方（「歌詞のある段」「伴奏から」など）、選んだハモリの種類（「3度上」など）、コードを変えたかどうか（どのコードかは送りません）、保存・共有したファイルの種類（MusicXML・MIDI・MP3・PDF・PNG）</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="vocalharmonymaker"><a href="/vocalharmonymaker/ja/">Vocal Harmony Maker</a></h3>
+<p>選んだ音声ファイルの読み込み、AI モデルによるボーカルと伴奏への分離、解析（ハモリを作るためのテンポ・コード・ボーカルの旋律の推定）、キーの変更、再生は、ブラウザの中だけで行います。ファイル、分離したパート、解析の結果、ファイル名が、運営者のサーバーやほかの誰かに送られることはありません。パートやミックスを MP3 ファイルで保存しても、端末に保存するだけです。マイクは使いません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>AI モデル：</b>次から再びダウンロードしなくて済むよう、初めて分離したときにダウンロードしたモデルのファイル（約 75 MB）を保存します。</li>
+  <li><b>ミキサーの設定：</b>各パートの音量とミュート、全体の音量。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、本サイトのページやファイルと ONNX Runtime のライブラリを保存します。</li>
+</ul>
+<p>曲・分離したパート・コード・ハモリはブラウザに保存しません。ページを閉じたり再読み込みしたりすると消えます。上のデータを消したいときは、アプリの「ミキサーを元に戻す」と ⚙ →「AI モデルを削除」を使うか、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
+<h4>このアプリだけの外部への送信</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a>（Prospect One とそのパートナーが運営する CDN）：曲を分離するとき（ライブラリがブラウザに保存されるまで）。送信される情報は IP アドレス、ブラウザの情報（ユーザーエージェント）、ライブラリのファイルの URL、読み込んだページ（参照元）、日時。目的はAI モデルを動かすライブラリ ONNX Runtime Web と、（ファイルを保存するときは）MP3 を作る lamejs のダウンロード。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「ハモリ：3 度上」「キー：+2」など）</li>
+  <li>再生した時間</li>
+  <li>開いた曲のファイルの種類と長さ（「MP3・4.2 分」など）、分離の結果（かかった時間、使った処理、エラーの種類）</li>
+  <li>ハモリを作るごとに、選んだパート（3 度上など）、キーの変更、コードを編集したか、短調か、テンポ、音の数（音やコードそのものは送りません）</li>
+  <li>MP3 で保存したパート</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="karaoketrainer"><a href="/karaoketrainer/ja/">Karaoke Trainer</a></h3>
+<p>選んだ音声・動画ファイルの読み込み（動画は音声だけ）、AI モデルによるボーカルと伴奏への分離、解析（ボーカルのメロディの線）、キーの変更、再生は、ブラウザの中だけで行います。ファイル、分離した音声、メロディの線、ファイル名が、運営者のサーバーやほかの誰かに送られることはありません。</p>
+<p><b>マイク：</b>マイクは、歌うとき（「歌う」）、音域を測るとき、遅延を測るときだけ、ブラウザが許可を求めたあとに使います。あなたの声の解析（音程）と録音はブラウザの中だけで行い、録音や結果をどこかに送ることはありません。各曲の直前の1回分の録音は、曲と一緒に端末に保存します（もう一度歌うと置き換わり、「自分の声を削除」で消せます）。「自分の声だけ保存（WAV）」と「曲と一緒に保存（MP3）」も、端末にファイルを保存するだけです。曲と一緒に保存したファイルには曲が入っているので、自分の練習用だけに使い、投稿・共有・配布はしないでください。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>AI モデル：</b>次から再びダウンロードしなくて済むよう、初めて曲を読み込んだときにダウンロードしたモデルのファイル（約 75 MB）を保存します。</li>
+  <li><b>読み込んだ曲：</b>次からすぐに開けるよう、最近読み込んだ曲（8 曲まで）の分離したボーカルと伴奏、メロディの線、ファイル名、長さを保存します。元のファイルはコピーしません。</li>
+  <li><b>歌詞のモデル：</b>「歌詞を認識」を使った場合だけ、次から再びダウンロードしなくて済むよう、音声認識のモデル（Whisper。選んだモデルにより約 250 MB〜1.7 GB）とそのライブラリを保存します。</li>
+  <li><b>歌詞：</b>歌詞を認識したり貼り付けたりした場合だけ、その曲の歌詞とタイミング、あなたの修正を、曲と一緒にこの端末に保存します。送信・共有はしません。</li>
+  <li><b>各曲の直前の録音：</b>歌い終わるたびに曲と一緒に保存し、前の録音と置き換えます。「歌う」の横の「録音を削除」で消せます。</li>
+  <li><b>マイ音域：</b>測った場合だけ（一番低い音と一番高い音）。</li>
+  <li><b>設定：</b>ボーカルと伴奏の音量、判定の厳しさ、遅延の補正、マイクの設定、ヘッドホンの案内を表示するかどうか。分離の途中は、予期せずページが閉じたときにどこで止まったかを伝えられるよう、進み具合を短く記録します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、本サイトのページやファイルと ONNX Runtime のライブラリ（歌詞の認識を使った場合は Transformers.js も）を保存します。</li>
+</ul>
+<p>消したいときは、アプリの ⚙ →「保存した曲を削除」、⚙ →「AI モデルを削除」、「マイ音域」の「削除」を使うか、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
+<h4>このアプリだけの外部への送信</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a>（Prospect One とそのパートナーが運営する CDN）：新しい曲を読み込むとき、「歌詞を認識」を初めて使うとき（ライブラリがブラウザに保存されるまで）。送信される情報は IP アドレス、ブラウザの情報（ユーザーエージェント）、ライブラリのファイルの URL、読み込んだページ（参照元）、日時。曲や声の情報は送りません。目的はAI モデルを動かすライブラリ ONNX Runtime Web、（歌詞の認識を使うときは）歌詞の認識を動かす Transformers.js（専用の ONNX Runtime Web を含む）、（歌を曲と一緒に MP3 で保存するときは）MP3 を作る lamejs のダウンロード。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「キー：−2」「テンポ：90%」など）</li>
+  <li>再生した時間</li>
+  <li>開いた曲のファイルの種類と長さ（「MP3・4.2 分」など）、分離の結果（かかった時間、使った処理、エラーの種類）、歌詞の認識の結果（同じく。歌詞そのものは送りません）</li>
+  <li>歌うごとに、声が取れた時間、キーとテンポ、判定の厳しさの設定</li>
+  <li>MP3 で保存したかと、入れたパート</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="vocalladder"><a href="/vocalladder/ja/">Vocal Ladder</a></h3>
+<p>入力した練習セットや設定の処理とピアノの音の再生は、ブラウザの中だけで行います。運営者のサーバーやほかの誰かに送られることはありません。マイクは使わず、声を録音することもありません。</p>
+<p><b>エクスポートとインポート：</b>エクスポートはすべての練習セットとマイパターンを1つのファイルとして端末に保存します（または端末の共有メニューに渡し、送り先はご自身で選びます）。インポートは端末で選んだファイルを読み込みます。どちらも運営者にファイルが送られることはありません。エクスポートしたファイルをほかの人に送ると、すべてのセットと、入力したセットの名前・練習の名前が相手に渡るので、共有したくない個人情報は書かないでください。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>練習セット：</b>次に開いたときに続きから使えるよう、各セットの名前と、各練習の名前・音・開始と終了のキー・上げ下げの幅・テンポ・ピアノの設定、選択中のセットと練習、保存したマイパターン（名前と音）、音色、音量を保存します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、開いた本サイトのページやファイルを保存します。</li>
+</ul>
+<p>消したいときは、アプリの ⚙ →「保存した情報をすべて削除」を使うか、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・Cookie・ストレージ）を削除してください。</p>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「開始のキー：C4」「テンポ：100」など）</li>
+  <li>練習を再生した・止めたことと、パターンの種類（組み込み・マイパターン・入力したもの）、キーの数、テンポ、再生した時間</li>
+  <li>エクスポート・インポートしたセットとパターンの数と、うまくいったかどうか</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="looptrainer"><a href="/looptrainer/ja/">Loop Trainer</a></h3>
+<p>開いた音源ファイルの読み込み・デコード・速度やキーの変更・再生は、ブラウザの中だけで行います。運営者のサーバーやほかの誰かにアップロードされることはなく、選んだループや設定も送信されません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>曲ごとの設定：</b>次に開いたときに続きから使えるよう、開いた音源ファイルのファイル名とサイズ（同じ曲と分かるようにするため）、ループの範囲、保存したループとその名前、速度、キー、カウントインのテンポ、最後の再生位置を保存します。音源そのものは保存しません。</li>
+  <li><b>練習の設定：</b>音量、1周ごとに速くする設定、カウントインと吸着の設定、インストールの案内を表示したか・閉じたかを保存します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、開いた本サイトのページやファイルと SoundTouchJS ライブラリを保存します。</li>
+</ul>
+<h4>このアプリだけの外部への送信</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a>（オープンソースの CDN「jsDelivr」と、jsDelivr が利用する CDN 事業者）：はじめて音源ファイルを開いたとき（2 回目以降はブラウザに保存したものを使います）。送信される情報は IP アドレス、ブラウザの情報（ユーザーエージェント）、読み込むファイル（SoundTouchJS ライブラリ）、日時。音源に関する情報は送られません。目的は速度とキーを変えるライブラリの配信。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「速さ：80」「キー：−2」など）</li>
+  <li>開いた音源ファイルの種類（「MP3・4.2 分」など）、開けたかどうか、拍が見つかったかとテンポ</li>
+  <li>再生・一時停止したことと、そのときの速さ・キー・ループ・カウントイン・だんだん速くの有無、再生した時間、保存した区間の長さと数</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="demotrackmaker"><a href="/demotrackmaker/ja/">Demo Track Maker</a></h3>
+<p>入力したコード、そこから作る伴奏、マイクで録音した音、読み込んだ音声ファイル、エフェクトやミックスは、すべてブラウザの中だけで処理します。これらとその名前が、運営者のサーバーやほかの誰かに送られることはありません。マイクは、トラックを録音待機にしたときに、ブラウザが許可を求めてから使います。プロジェクト・ミックスダウン（WAV・MP3）・トラック・MIDI の書き出しは、端末にファイルを保存するだけです。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>プロジェクト：</b>再読み込みしても続きができるよう、プロジェクト名・テンポ・コード・伴奏の設定と編集・エフェクト・各トラックの音声を保存します（IndexedDB）。</li>
+  <li><b>前回のミックスダウンの形式：</b>WAV か MP3 か、MP3 の音質（localStorage）。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、本サイトのページやファイルと、一度使った MP3 変換の部品を保存します（Cache Storage）。</li>
+</ul>
+<p>プロジェクトを消すには、アプリの「すべてクリア」を使ってください。すべて消すには、ブラウザの設定でこのサイト（ktkwmr.com）のデータ（サイトデータ・ストレージ）を削除してください。残しておきたいプロジェクトは、先に zip に書き出してください。</p>
+<h4>このアプリだけの外部への送信</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a>（Prospect One とそのパートナーが運営する CDN）：ミックスダウンで MP3 を選んだときだけ（部品がブラウザに保存されるまで）。送信される情報は IP アドレス、ブラウザの情報（ユーザーエージェント）、ライブラリのファイルの URL、読み込んだページ（参照元）、日時。音声は送りません。目的はミックスダウンを端末の中で MP3 に変換するライブラリ lamejs のダウンロード。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「キー：+2」「伴奏のパターン：8 ビートのロック」など）</li>
+  <li>再生・一時停止・録音したことと、トラックと小節の数、テンポ、伴奏のオン・オフ、録音の長さ（「3 トラック・16 小節・120 BPM・12.5 秒録音」など）</li>
+  <li>書き出した・読み込んだファイルの種類（プロジェクト・ミックスダウン・MIDI・トラック、WAV か MP3 と音質）、長さ、うまくいったかどうか</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="chordtransposer"><a href="/chordtransposer/ja/">Chord Transposer</a></h3>
+<p>入力・貼り付けたコード譜や、開いたファイル（テキスト・PDF・画像）は、ブラウザの中だけで処理されます。運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>編集中の内容と設定：</b>次に開いたときに続きから使えるよう、編集中のコード譜、移調と #/♭ の設定、文字サイズ、開いたファイルの名前を保存します。</li>
+  <li><b>アプリのファイル：</b>次に速く開けるよう、開いた本サイトのページやファイルを保存します。</li>
+  <li><b>OCR 用の言語データ：</b>画像やスキャンした PDF を初めて開いたときに、文字を読み取るための日本語・英語のデータを保存します。</li>
+</ul>
+<h4>このアプリだけの外部への送信</h4>
+<ul>
+  <li><a href="https://www.jsdelivr.com/terms" rel="noopener">jsDelivr</a>（cdn.jsdelivr.net）：PDF や画像を開いたとき。送信される情報は IP アドレス、ブラウザの情報、アクセスした URL、日時。<b>ファイルの内容は送られません。</b>目的はPDF.js・Tesseract.js のライブラリと OCR 用の言語データのダウンロード。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「転調：+2」など）</li>
+  <li>開いたファイルの種類と結果（「PDF を 3 秒で読み込み」、エラーの種類など）と、コード譜を貼り付けた・プレビューした・印刷した・保存したこと</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="guitarchordfinder"><a href="/guitarchordfinder/ja/">Guitar Chord Finder</a></h3>
+<p>選んだチューニング・コード・押さえ方の処理と音の再生は、ブラウザの中だけで行います。運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>設定：</b>次に開いたときに続きから使えるよう、チューニング、コード、分数コードのベース、再生のしかた、表示中のタブ、指板の押さえ方を保存します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、開いた本サイトのページやファイルを保存します。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「6 弦：D」「ルート：G」など）</li>
+  <li>探した・判定したチューニングとコード（「D A D G A D・Gsus4・12 通り」など）と、鳴らした押さえ方</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h3 id="setlistmetronome"><a href="/setlistmetronome/ja/">Setlist Metronome</a></h3>
+<p>入力した曲や設定の処理と音の再生は、ブラウザの中だけで行います。運営者のサーバーやほかの誰かに送られることはありません。</p>
+<h4>ブラウザに保存するデータ</h4>
+<ul>
+  <li><b>セットリスト：</b>次に開いたときに続きから使えるよう、各曲の曲名・テンポ（BPM）・拍子・ビート・ハネ具合・音色・アクセント・音量と、選択中の曲を保存します。</li>
+  <li><b>アプリのファイル：</b>すぐに開けるよう、開いた本サイトのページやファイルを保存します。</li>
+</ul>
+<h4>同意した場合に Google アナリティクスで記録すること</h4>
+<ul>
+  <li>押したボタンやリンク、変えた設定（名前と、設定はその値。「BPM：120」など）</li>
+  <li>メトロノームを鳴らした・止めたことと、そのときのテンポ・拍子・ビート・音（「120 BPM・4/4・8 分音符・クリック」など）、鳴らした時間、セットリストの曲の数</li>
+</ul>
+<p>このアプリに広告はありません。</p>
+
+<h2 id="third-party">7. 第三者への提供</h2>
+<p>本サイトは、個人を特定できる情報を収集していません。法令に基づく場合を除き、個人情報を第三者に販売・提供することはありません。</p>
+
+<h2 id="changes">8. 改定</h2>
 <p>サイトの変更に合わせて、本ポリシーを改定することがあります。改定後のポリシーは、このページに掲載した時点から適用されます。</p>
-<p>制定日：2026 年 11 月 28 日（最終改定日：2026 年 11 月 29 日）</p>
+<p>制定日：2026 年 11 月 28 日（最終改定日：2026 年 12 月 26 日）</p>
 
   </main>
   <footer class="site-foot">
@@ -342,6 +586,7 @@
       <nav aria-label="サイト">
         <a href="/ja/about/">運営者情報</a>
         <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/updates/">更新履歴</a>
         <a href="/ja/privacy/" aria-current="page">プライバシーポリシー</a>
         <a href="mailto:ktkwmrdev@gmail.com">お問い合わせ</a>
         <a href="#" class="cookie-settings">Cookie の設定</a>
