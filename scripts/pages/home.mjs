@@ -467,12 +467,12 @@ export const APPS = [
     en: {
       lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
       points: ["Vocal 0–100%", "Listen back to your take with the song", "Key suggestion for your range (optional)"],
-      guides: [["guide", "How to use"], ["faq", "FAQ"]],
+      guides: [["guide", "How to use"], ["find-your-key", "Finding your key"], ["faq", "FAQ"]],
     },
     ja: {
       lead: "手持ちの曲を読み込むと、AI でボーカルを小さくでき、歌うと原曲のメロディに自分の音程が重なって表示されます。どこで高すぎた・低すぎたかが一目でわかります。歌いやすい音域を計測する機能もあり、キー変更にも対応。",
       points: ["ボーカル 0〜100%", "歌った録音を曲と重ねて聴き直し", "音域からおすすめキー（任意）"],
-      guides: [["guide", "使い方ガイド"], ["faq", "よくある質問"]],
+      guides: [["guide", "使い方ガイド"], ["find-your-key", "歌いやすいキーの見つけ方"], ["faq", "よくある質問"]],
     },
   },
   {
@@ -924,8 +924,8 @@ const PATHS = [
     ja: ["合唱・コーラス", "{partpracticeplayer}で楽譜を撮り、自分のパートを大きくして聴きます。覚えたら「自分以外」に切り替えて、ほかのパートにつられずに歌えるか試します。練習前の発声には{vocalladder}を。"],
   },
   {
-    en: ["Singing with a guitar", "Measure your range in {karaoketrainer} to see which key suits you. Move the chord chart to that key in {chordtransposer}, check the {chordtransposer/capo-chart|capo chart}, and look up shapes you do not know in {guitarchordfinder}."],
-    ja: ["ギター弾き語り", "{karaoketrainer}で音域を測ると、曲ごとに歌いやすいキーがわかります。そのキーに{chordtransposer}でコード譜を移調し、{chordtransposer/capo-chart|カポ位置の早見表}でカポを決めます。知らない押さえ方は{guitarchordfinder}で。"],
+    en: ["Singing with a guitar", "Measure your range in {karaoketrainer} to see which key suits you ({karaoketrainer/find-your-key|how to find your key}). Move the chord chart to that key in {chordtransposer}, check the {chordtransposer/capo-chart|capo chart}, and look up shapes you do not know in {guitarchordfinder}."],
+    ja: ["ギター弾き語り", "{karaoketrainer}で音域を測ると、曲ごとに歌いやすいキーがわかります（{karaoketrainer/find-your-key|自分で決める方法}）。そのキーに{chordtransposer}でコード譜を移調し、{chordtransposer/capo-chart|カポ位置の早見表}でカポを決めます。知らない押さえ方は{guitarchordfinder}で。"],
   },
   {
     en: ["Playing in a band", "Loop the hard bars slowly in {looptrainer} and let it speed up a little each time. If the recording is in another tuning, change its key to match your instrument. Keep each song's tempo in {setlistmetronome} for rehearsals and shows."],
