@@ -7,7 +7,7 @@ import { APPS, PRIVACY_PATH, appPath } from "./home.mjs";
 import { NOTES } from "./app-notes.mjs";
 import { renderDoc } from "./layout.mjs";
 
-export const PRIVACY_MODIFIED = "2026-12-26";
+export const PRIVACY_MODIFIED = "2026-12-30";
 
 const CLOUDFLARE = "https://www.cloudflare.com/privacypolicy/";
 const GOOGLE = "https://policies.google.com/privacy";

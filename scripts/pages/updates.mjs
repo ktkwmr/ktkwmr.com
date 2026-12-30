@@ -6,6 +6,7 @@ import { APPS, UPDATES_PATH, HOME_PATH, ABOUT_PATH, CONTACT_EMAIL, appPath } fro
 import { renderDoc } from "./layout.mjs";
 
 export const UPDATES = [
+  { date: "2026-12-30", app: "sheetmusicfingerings", en: "New app: puts a recorder or saxophone fingering chart under every note of a score.", ja: "新しいアプリ。楽譜のすべての音符の下に、リコーダー・サックスの運指図を付けます。" },
   { date: "2026-12-26", app: null, en: "One About page and one privacy policy now cover every app. Guides that overlapped were merged, and Stem Splitter was taken down.", ja: "アプリごとに分かれていた運営者情報とプライバシーポリシーを 1 つにまとめました。内容の重なるガイドを統合し、Stem Splitter の公開を終了しました。" },
   { date: "2026-12-22", app: "notechain", en: "Only touching tiles with the same note are cleared together, and new tiles lean toward the notes you cleared.", ja: "となりの同じ音のタイルだけが一緒に消えるようにし、補充されるタイルを消えた音に寄せました。" },
   { date: "2026-12-21", app: "sheetmusicplayer", en: "Choral scores: fixed eighth notes pushed across the bar line, and wrong octaves at the start of a line.", ja: "合唱譜の読み取りで、小節線を越えた 8 分音符と、段の頭のオクターブの読み違いを直しました。" },
