@@ -49,6 +49,8 @@ const ICON = {
     '<path d="M5 7.5h18M5 11.5h18M5 15.5h18M5 19.5h18" stroke="#fff" stroke-opacity=".3" stroke-width="1.1"/><path d="M14.6 15v-10" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="12.1" cy="11.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 11.5)" fill="#fff"/><ellipse cx="12.1" cy="15.5" rx="2.8" ry="1.9" transform="rotate(-20 12.1 15.5)" fill="#fb923c"/>',
   notenamer:
     '<path d="M5 6.5h18M5 9.5h18M5 12.5h18" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M16.3 3.6v8.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="14.4" cy="12.6" rx="2.3" ry="1.7" transform="rotate(-20 14.4 12.6)" fill="#fff"/><path d="M14 16.1l1.7 2h5.5a1.5 1.5 0 0 1 1.5 1.5v2.9a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-2.9a1.5 1.5 0 0 1 1.5-1.5h5.5z" fill="#fff"/><path d="M8.4 21.1h2.6M12.7 21.1h2.6M17 21.1h2.6" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>',
+  sheetmusicfingerings:
+    '<ellipse cx="7.9" cy="19.2" rx="3.3" ry="2.5" transform="rotate(-20 7.9 19.2)" fill="#fff"/><path d="M10.6 18V6.2c.3 2.3 3.6 2.9 3.1 6.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.6" y="3.6" width="7" height="20.8" rx="3.5" fill="#fff"/><circle cx="20.1" cy="7.4" r="1.75"/><circle cx="20.1" cy="11.8" r="1.75"/><circle cx="20.1" cy="16.2" r="1.75"/><circle cx="20.1" cy="20.6" r="1.35" fill="none" stroke="#000" stroke-width=".8"/>',
   noteflash:
     '<path d="M4 6.5h20M4 9.5h20M4 12.5h20" stroke="#fff" stroke-width="1"/><ellipse cx="11" cy="11" rx="2.6" ry="1.8" transform="rotate(-20 11 11)" fill="#fff"/><path d="M17.2 4.2l-3 5.2h2.6l-2.2 5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17h20v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#fff"/><path d="M8 17v5M12 17v5M16 17v5M20 17v5" stroke="#000" stroke-width="2" stroke-linecap="round"/>',
   notechain:
@@ -239,6 +241,27 @@ const PREVIEW = {
               </svg>
               <div class="pv-controls"><span class="chip on">C D E</span><span class="chip">ドレミ</span><span class="chip">Do Re Mi</span></div>
             </div>`,
+  // A photo of a score, then the staff with a recorder fingering chart under every note: the start of "Twinkle, Twinkle"
+  // in F, the app's sample (soprano recorder, Baroque; the holes are from the app's fingerings.json)
+  sheetmusicfingerings: `
+            <div class="pv-player" aria-hidden="true">
+              <svg class="pv-sheet" viewBox="0 0 252 104">
+                <g transform="rotate(-7 38 52)">
+                  <rect x="6" y="14" width="64" height="78" rx="2" fill="#fff" stroke="#000" stroke-width="1.2"/>
+                  <g stroke="#a3a3a3" stroke-width=".8"><path d="M14 28h48M14 32h48M14 36h48M14 40h48M14 44h48"/><path d="M14 60h48M14 64h48M14 68h48M14 72h48M14 76h48"/></g>
+                  <g fill="#000"><circle cx="22" cy="44" r="2"/><circle cx="30" cy="44" r="2"/><circle cx="38" cy="40" r="2"/><circle cx="46" cy="36" r="2"/><circle cx="54" cy="36" r="2"/><circle cx="22" cy="68" r="2"/><circle cx="32" cy="70" r="2"/><circle cx="42" cy="66" r="2"/><circle cx="52" cy="72" r="2"/></g>
+                </g>
+                <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M2 14V4h10M76 4h10v10M2 90v10h10M76 100h10V90"/></g>
+                <path d="M96 52h16M107 46l6 6-6 6" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M124 8h124M124 14h124M124 20h124M124 26h124M124 32h124" stroke="#000" stroke-width="1"/><path d="M124 8v24M248 8v24" stroke="#000" stroke-width="1.4"/>
+                <g fill="#000"><ellipse cx="140" cy="29" rx="4.4" ry="3.1" transform="rotate(-20 140 29)"/><ellipse cx="156" cy="29" rx="4.4" ry="3.1" transform="rotate(-20 156 29)"/><ellipse cx="172" cy="17" rx="4.4" ry="3.1" transform="rotate(-20 172 17)"/><ellipse cx="188" cy="17" rx="4.4" ry="3.1" transform="rotate(-20 188 17)"/><ellipse cx="204" cy="14" rx="4.4" ry="3.1" transform="rotate(-20 204 14)"/><ellipse cx="220" cy="14" rx="4.4" ry="3.1" transform="rotate(-20 220 14)"/><ellipse cx="236" cy="17" rx="4.4" ry="3.1" transform="rotate(-20 236 17)"/></g>
+                <path d="M144 28V9M160 28V9M168 18V37M184 18V37M200 15V34M216 15V34M232 18V37" stroke="#000" stroke-width="1.2"/>
+                <g fill="#fff" stroke="#a3a3a3" stroke-width=".8"><rect x="136.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="152.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="168.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="184.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="200.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="216.6" y="47.6" width="8.4" height="50" rx="4.2"/><rect x="232.6" y="47.6" width="8.4" height="50" rx="4.2"/></g>
+                <g fill="#000" stroke="#000" stroke-width=".7"><circle cx="134.4" cy="52" r="1.6"/><circle cx="140.6" cy="52" r="2.3"/><circle cx="140.6" cy="58.6" r="2.3"/><circle cx="140.6" cy="65.2" r="2.3"/><circle cx="140.6" cy="73.4" r="2.3"/><circle cx="139" cy="86.6" r="1.7"/><circle cx="142.8" cy="86.6" r="1.2"/><circle cx="139" cy="93.2" r="1.7"/><circle cx="142.8" cy="93.2" r="1.2"/><circle cx="150.4" cy="52" r="1.6"/><circle cx="156.6" cy="52" r="2.3"/><circle cx="156.6" cy="58.6" r="2.3"/><circle cx="156.6" cy="65.2" r="2.3"/><circle cx="156.6" cy="73.4" r="2.3"/><circle cx="155" cy="86.6" r="1.7"/><circle cx="158.8" cy="86.6" r="1.2"/><circle cx="155" cy="93.2" r="1.7"/><circle cx="158.8" cy="93.2" r="1.2"/><circle cx="166.4" cy="52" r="1.6"/><circle cx="172.6" cy="58.6" r="2.3"/><circle cx="182.4" cy="52" r="1.6"/><circle cx="188.6" cy="58.6" r="2.3"/><circle cx="204.6" cy="58.6" r="2.3"/><circle cx="220.6" cy="58.6" r="2.3"/><circle cx="230.4" cy="52" r="1.6"/><circle cx="236.6" cy="58.6" r="2.3"/></g>
+                <g fill="#fff" stroke="#000" stroke-width=".7"><circle cx="140.6" cy="80" r="2.3"/><circle cx="156.6" cy="80" r="2.3"/><circle cx="172.6" cy="52" r="2.3"/><circle cx="172.6" cy="65.2" r="2.3"/><circle cx="172.6" cy="73.4" r="2.3"/><circle cx="172.6" cy="80" r="2.3"/><circle cx="171" cy="86.6" r="1.7"/><circle cx="174.8" cy="86.6" r="1.2"/><circle cx="171" cy="93.2" r="1.7"/><circle cx="174.8" cy="93.2" r="1.2"/><circle cx="188.6" cy="52" r="2.3"/><circle cx="188.6" cy="65.2" r="2.3"/><circle cx="188.6" cy="73.4" r="2.3"/><circle cx="188.6" cy="80" r="2.3"/><circle cx="187" cy="86.6" r="1.7"/><circle cx="190.8" cy="86.6" r="1.2"/><circle cx="187" cy="93.2" r="1.7"/><circle cx="190.8" cy="93.2" r="1.2"/><circle cx="198.4" cy="52" r="1.6"/><circle cx="204.6" cy="52" r="2.3"/><circle cx="204.6" cy="65.2" r="2.3"/><circle cx="204.6" cy="73.4" r="2.3"/><circle cx="204.6" cy="80" r="2.3"/><circle cx="203" cy="86.6" r="1.7"/><circle cx="206.8" cy="86.6" r="1.2"/><circle cx="203" cy="93.2" r="1.7"/><circle cx="206.8" cy="93.2" r="1.2"/><circle cx="214.4" cy="52" r="1.6"/><circle cx="220.6" cy="52" r="2.3"/><circle cx="220.6" cy="65.2" r="2.3"/><circle cx="220.6" cy="73.4" r="2.3"/><circle cx="220.6" cy="80" r="2.3"/><circle cx="219" cy="86.6" r="1.7"/><circle cx="222.8" cy="86.6" r="1.2"/><circle cx="219" cy="93.2" r="1.7"/><circle cx="222.8" cy="93.2" r="1.2"/><circle cx="236.6" cy="52" r="2.3"/><circle cx="236.6" cy="65.2" r="2.3"/><circle cx="236.6" cy="73.4" r="2.3"/><circle cx="236.6" cy="80" r="2.3"/><circle cx="235" cy="86.6" r="1.7"/><circle cx="238.8" cy="86.6" r="1.2"/><circle cx="235" cy="93.2" r="1.7"/><circle cx="238.8" cy="93.2" r="1.2"/></g>
+              </svg>
+              <div class="pv-controls"><span class="chip on">Recorder</span><span class="chip">Alto sax</span><span class="chip">Tenor sax</span></div>
+            </div>`,
   // A note on the staff, the time bar running out, and the right piano key lit
   noteflash: `
             <div class="pv-player" aria-hidden="true">
@@ -346,6 +369,7 @@ export const TAGS = {
   key: { en: "Key change", ja: "キー変更" },
   chords: { en: "Chords", ja: "コード" },
   guitar: { en: "Guitar", ja: "ギター" },
+  wind: { en: "Wind instruments", ja: "管楽器" },
   band: { en: "Band", ja: "バンド" },
   live: { en: "Live", ja: "ライブ" },
   recording: { en: "Recording", ja: "録音" },
@@ -383,6 +407,21 @@ export const APPS = [
       lead: "楽譜を写真に撮ると、すべての音符の下にドレミ（音名）を書きます。調号の ♯・♭ も反映し、C D E・도레미・移動ドなどにも切り替えられます。A4 で印刷、画像で保存・共有も。",
       points: ["書き方 10 種類（移動ドも）", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
       guides: [["guide", "使い方ガイド"], ["note-name-chart", "音名の対応表"], ["reading-notes", "五線譜の音の読み方"], ["sharps-and-flats", "♯・♭と調号の読み方"], ["faq", "よくある質問"]],
+    },
+  },
+  {
+    slug: "sheetmusicfingerings",
+    name: "Sheet Music Fingerings",
+    tags: ["sheet", "notenames", "key", "wind"],
+    en: {
+      lead: "Take a photo of sheet music, and a fingering chart appears under every note, for soprano and alto recorder and for alto and tenor saxophone. Piano and vocal music can be rewritten for the saxophone.",
+      points: ["Baroque and German recorder", "Print on A4, save or share as images", "Read in your browser, no upload"],
+      guides: [["guide", "How to use"], ["soprano-recorder-fingering-chart", "Soprano recorder fingering chart"], ["alto-recorder-fingering-chart", "Alto recorder fingering chart"], ["saxophone-fingering-chart", "Saxophone fingering chart"], ["transposing-for-saxophone", "Transposing for saxophone"], ["faq", "FAQ"]],
+    },
+    ja: {
+      lead: "楽譜を写真に撮ると、すべての音符の下に運指図を付けます。ソプラノ・アルトリコーダーと、アルト・テナーサックスに対応。ピアノや歌の楽譜をサックス用に書き直すこともできます。",
+      points: ["バロック式・ジャーマン式に対応", "A4 で印刷・画像で保存・共有", "ブラウザ内で読み取り・アップロードなし"],
+      guides: [["guide", "使い方ガイド"], ["soprano-recorder-fingering-chart", "ソプラノリコーダーの運指表"], ["alto-recorder-fingering-chart", "アルトリコーダーの運指表"], ["saxophone-fingering-chart", "サックスの運指表"], ["transposing-for-saxophone", "サックス用に移調する方法"], ["faq", "よくある質問"]],
     },
   },
   {

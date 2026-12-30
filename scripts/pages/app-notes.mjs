@@ -531,6 +531,62 @@ export const NOTES = {
     "ads": false,
     "analytics": true
   },
+  "sheetmusicfingerings": {
+    "en": {
+      "app": [
+        "The photos, images, and PDFs you open are read (optical music recognition and tempo marking recognition) only in your browser, with a reading engine that is downloaded from this site and runs on your device. The files, the notes read from them, and the sound are never sent to our server or to anyone else."
+      ],
+      "camera": [
+        "When you take a photo in the app, your browser asks for permission to use the camera. The camera image is shown only on your screen, and the photo you take is read in the same way as a file you open. It is not saved and not sent anywhere. The camera is turned off when you take the photo or close the camera window."
+      ],
+      "storage": [
+        "<b>Recent scores:</b> for up to the last 10 scores you opened, the notes that were read (as MusicXML text), the title, the file name, the tempo, the transposition, and the instrument, part, and fingerings you chose, so you can open them again. The photo, image, or PDF itself is not saved. “Clear history” removes them.",
+        "<b>Your choices:</b> the instrument and the way of writing note names you chose last, so the next score starts with them.",
+        "<b>App files and the reading engine:</b> the pages of this site you have opened and the reading engine (about 130 MB), so the app starts quickly."
+      ],
+      "events": [
+        "the buttons and links tapped, and the settings changed (by name, and for settings their value, such as “Instrument: alto saxophone” or “Transpose: +2”);",
+        "how long music was played;",
+        "the kind, number, and result of the files read (such as “PDF, 2 files, 3 pages, read in 40 seconds”, or the kind of error), the note name system used, and which were printed, saved, or shared (print, image, MusicXML) and how many pages;"
+      ],
+      "notes": [
+        "The app reads sheet music automatically. We do not guarantee that the notes, rhythms, tempo, or anything else it reads, the fingerings, or the information on this site, are correct or complete. Check the result before you rely on it.",
+        "Use only sheet music you are allowed to use. The app does not send it anywhere, but you are responsible for how you use the results (for example the saved MusicXML)."
+      ],
+      "credits": [
+        "The app reads sheet music with <a href=\"https://github.com/liebharc/homr\" rel=\"noopener\">homr</a>, an open-source optical music recognition program licensed under the GNU Affero General Public License v3 (AGPL-3.0). The app's source code is published under the same <a href=\"https://github.com/ktkwmr/SheetMusicFingerings/blob/main/LICENSE\" rel=\"noopener\">AGPL-3.0</a> on <a href=\"https://github.com/ktkwmr/SheetMusicFingerings\" rel=\"noopener\">GitHub</a>.",
+        "Other libraries used by the app are listed under Settings → About in the app."
+      ]
+    },
+    "ja": {
+      "app": [
+        "開いた写真・画像・PDFの読み取り（楽譜認識とテンポ表記の認識）は、本サイトからダウンロードしてお使いの端末で動く読み取りエンジンによって、ブラウザの中だけで行います。ファイル、読み取った音符、再生する音が、運営者のサーバーやほかの誰かに送られることはありません。"
+      ],
+      "camera": [
+        "アプリで写真を撮るとき、ブラウザがカメラの使用許可を求めます。カメラの映像はお使いの画面に表示するだけで、撮った写真は開いたファイルと同じように端末の中で読み取ります。写真を保存したり、どこかに送ったりすることはありません。撮影したとき、またはカメラの画面を閉じたときにカメラを止めます。"
+      ],
+      "storage": [
+        "<b>最近開いた楽譜：</b>もう一度開けるよう、最近開いた楽譜を最大 10 曲まで、読み取った音符（MusicXML のテキスト）・タイトル・ファイル名・テンポ・移調・選んだ楽器やパート・運指を保存します。写真・画像・PDF そのものは保存しません。「履歴を消去」で消せます。",
+        "<b>設定：</b>最後に選んだ楽器と音名の書き方を保存し、次の楽譜でも使います。",
+        "<b>アプリのファイルと読み取りエンジン：</b>すぐに起動できるよう、開いた本サイトのページと読み取りエンジン（約 130MB）を保存します。"
+      ],
+      "events": [
+        "押したボタンやリンク、変えた設定（名前と、設定はその値。「楽器：アルトサックス」「移調：+2」など）",
+        "再生した時間",
+        "読み取ったファイルの種類・数・結果（「PDF 2 個・3 ページを 40 秒で読み取り」、エラーの種類など）、音名の書き方、印刷・保存・共有した形（印刷・画像・MusicXML）とページ数"
+      ],
+      "notes": [
+        "アプリは楽譜を自動で読み取ります。読み取った音符・リズム・テンポなど、運指図、本サイトの情報が正確・完全であることを保証するものではありません。結果は確かめてからお使いください。",
+        "楽譜は、使用が認められているものだけをお使いください。アプリが楽譜をどこかに送ることはありませんが、読み取り結果（保存した MusicXML など）の利用についてはご自身の責任となります。"
+      ],
+      "credits": [
+        "楽譜の読み取りには、オープンソースの光学楽譜認識プログラム <a href=\"https://github.com/liebharc/homr\" rel=\"noopener\">homr</a>（GNU Affero General Public License v3、AGPL-3.0）を使用しています。アプリのソースコードも同じ <a href=\"https://github.com/ktkwmr/SheetMusicFingerings/blob/main/LICENSE\" rel=\"noopener\">AGPL-3.0</a> で <a href=\"https://github.com/ktkwmr/SheetMusicFingerings\" rel=\"noopener\">GitHub</a> に公開しています。",
+        "そのほかにアプリが使用しているライブラリは、アプリの「設定 → このアプリについて」に掲載しています。"
+      ]
+    },
+    "ads": true,
+    "analytics": true
+  },
   "sheetmusicharmonizer": {
     "en": {
       "app": [
