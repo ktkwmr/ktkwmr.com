@@ -9,7 +9,7 @@ import { renderDoc } from "./layout.mjs";
 
 const ISSUES = "https://github.com/ktkwmr/ktkwmr.com/issues";
 const GITHUB = "https://github.com/ktkwmr";
-const UPDATED = "2026-12-26";
+const UPDATED = "2026-12-30";
 export const ABOUT_MODIFIED = UPDATED;
 
 const appList = (lang) =>
@@ -49,7 +49,7 @@ const T = {
 
 <h2 id="principles">The apps</h2>
 <p>All apps are free and need no sign-up. The scores, recordings, and chord charts you open are processed in your browser and are not sent to a server. Some apps download a library or an AI model the first time, but never your files. Every app and guide is in English and Japanese.</p>
-<p>Some apps show Google AdSense ads on the app screen. The guides, this page, and the top page have no ads. See the <a href="${PRIVACY_PATH.en}">privacy policy</a> for details.</p>
+<p>Some apps may show Google AdSense ads on the app screen. The guides, this page, and the top page have no ads. See the <a href="${PRIVACY_PATH.en}">privacy policy</a> for details.</p>
 ${appList("en")}
 
 <h2 id="how">How they are made</h2>
@@ -92,7 +92,7 @@ ${appNotes("en")}
 
 <h2 id="principles">アプリについて</h2>
 <p>どのアプリも無料で、登録は要りません。開いた楽譜・音源・コード譜はブラウザの中で処理し、サーバーには送りません。最初にライブラリや AI モデルをダウンロードするアプリもありますが、ファイルを送ることはありません。アプリもガイドも日本語と英語で用意しています。</p>
-<p>一部のアプリでは、アプリの画面に Google AdSense の広告を表示しています。ガイド・このページ・トップページに広告はありません。詳しくは<a href="${PRIVACY_PATH.ja}">プライバシーポリシー</a>をご覧ください。</p>
+<p>一部のアプリでは、アプリの画面に Google AdSense の広告を表示することがあります。ガイド・このページ・トップページに広告はありません。詳しくは<a href="${PRIVACY_PATH.ja}">プライバシーポリシー</a>をご覧ください。</p>
 ${appList("ja")}
 
 <h2 id="how">作り方</h2>
