@@ -22,6 +22,7 @@ public/
   privacy/  ja/privacy/                    # generated: the privacy policy for the whole domain (scripts/pages/privacy.mjs)
   about/  ja/about/                        # generated: who runs the site, how the apps and guides are made (scripts/pages/about.mjs)
   guides/  ja/guides/                      # generated: every app's guides in one list (scripts/pages/guides.mjs)
+  more-apps.js                             # generated: loaded by every app; shows one random other app under it (scripts/pages/more-apps.mjs)
   updates/  ja/updates/                    # generated: what changed, by date (scripts/pages/updates.mjs)
   usage-events.js    # usage analytics (Cloudflare Zaraz → GA4, only after consent); a copy of webapp-baseline templates/public/__slug__/usage-events.js
   robots.txt         # Sitemap: lines for the top page and every app
@@ -45,7 +46,7 @@ wrangler.jsonc
 
 ## Adding or updating an app / アプリの追加・更新
 
-1. `scripts/pages/home.mjs`: add the icon to `ICON` (the paths inside the app's `icons/icon.svg`) and an entry to `APPS` (name, description, points, guides; English and Japanese), with `tags` from `TAGS` (a fixed vocabulary; every one that fits: what you start from, such as sheet music or audio files, and what it is for, such as harmony or choir).
+1. `scripts/pages/home.mjs`: add the icon to `ICON` (the paths inside the app's `icons/icon.svg`) and an entry to `APPS` (name, description, points, guides; English and Japanese), with `tags` from `TAGS` (a fixed vocabulary; every one that fits: what you start from, such as sheet music or audio files, and what it is for, such as harmony or choir) and `more` (one line; every other app introduces this one at random with it, through `/more-apps.js`).
 2. `public/robots.txt`: add `Sitemap: https://ktkwmr.com/<slug>/sitemap.xml`.
 3. `node scripts/build.mjs`, then a PR.
 
