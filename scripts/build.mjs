@@ -5,6 +5,7 @@
 //   public/about/index.html, public/ja/about/index.html      (who runs the site, how the apps are made)
 //   public/guides/index.html, public/ja/guides/index.html    (every app's guides in one list)
 //   public/updates/index.html, public/ja/updates/index.html  (what changed, by date)
+//   public/more-apps.js                      (loaded by every app: shows one random other app under it)
 //   public/sitemap.xml                       (the pages above; each app's sitemap is listed in public/robots.txt)
 //
 // The top page is written in scripts/pages/home.mjs (the apps are listed in its APPS), the
@@ -24,6 +25,7 @@ import { renderPrivacy, PRIVACY_MODIFIED } from "./pages/privacy.mjs";
 import { renderAbout, ABOUT_MODIFIED } from "./pages/about.mjs";
 import { renderGuides } from "./pages/guides.mjs";
 import { renderUpdates, UPDATES_MODIFIED } from "./pages/updates.mjs";
+import { renderMoreApps } from "./pages/more-apps.mjs";
 
 const CHECK = process.argv.includes("--check");
 const PUBLIC = fileURLToPath(new URL("../public/", import.meta.url));
@@ -34,6 +36,7 @@ for (const lang of ["en", "ja"]) outputs.set(PUBLIC + PRIVACY_PATH[lang].slice(1
 for (const lang of ["en", "ja"]) outputs.set(PUBLIC + ABOUT_PATH[lang].slice(1) + "index.html", renderAbout(lang));
 for (const lang of ["en", "ja"]) outputs.set(PUBLIC + GUIDES_PATH[lang].slice(1) + "index.html", renderGuides(lang));
 for (const lang of ["en", "ja"]) outputs.set(PUBLIC + UPDATES_PATH[lang].slice(1) + "index.html", renderUpdates(lang));
+outputs.set(PUBLIC + "more-apps.js", renderMoreApps());
 
 // lastmod: only for the pages that carry a date of their own
 const MODIFIED = new Map([[ABOUT_PATH, ABOUT_MODIFIED], [PRIVACY_PATH, PRIVACY_MODIFIED], [UPDATES_PATH, UPDATES_MODIFIED]]);

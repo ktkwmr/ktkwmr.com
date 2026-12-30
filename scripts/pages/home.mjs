@@ -378,11 +378,14 @@ export const TAGS = {
 
 // 並び順 = トップページ・ポリシーの一覧の順。人気のアプリを上に、関連するアプリを隣どうしに置く
 // （楽譜 → 歌・ボーカル → 音源で練習・制作 → コード・ギター・バンド）。アプリを足すときも、末尾ではなく関連するグループに入れる。
+// more: 各アプリの下の 3 つ目のリンク（ランダムに 1 つ紹介。/more-apps.js、more-apps.mjs）に出す一言。何ができるかを短く。
+// ko は韓国語のページがあるアプリ（Note Namer・Note Flash）の上で使う（省略すると英語）。koPage: そのアプリに /ko/ があるとき。
 export const APPS = [
   {
     slug: "sheetmusicplayer",
     name: "Sheet Music Player",
     tags: ["sheet", "key"],
+    more: { en: "Play sheet music from a photo", ja: "楽譜の写真を読み取って再生", ko: "악보 사진을 읽어 재생하기" },
     en: {
       lead: "Photograph a score or open an image or PDF: the notes are read in your browser and played back, with a cursor moving along the staff.",
       points: ["Tempo read from the score, adjustable", "Fix wrong notes in a piano roll", "Phones and computers"],
@@ -398,6 +401,7 @@ export const APPS = [
     slug: "notenamer",
     name: "Note Namer",
     tags: ["sheet", "notenames", "key"],
+    more: { en: "Write the note names under your sheet music", ja: "楽譜の音符の下にドレミを書く", ko: "악보의 음표 아래에 계이름 적기", koPage: true },
     en: {
       lead: "Take a photo of sheet music, and the name of every note is written under it: C D E, Do Re Mi, ドレミ, 도레미 and more, with the sharps and flats of the key signature. Print it, or save and share it as images.",
       points: ["10 naming systems, movable Do too", "Print on A4, save or share as images", "Read in your browser, no upload"],
@@ -413,6 +417,7 @@ export const APPS = [
     slug: "sheetmusicfingerings",
     name: "Sheet Music Fingerings",
     tags: ["sheet", "notenames", "key", "wind"],
+    more: { en: "Add recorder or sax fingerings to a score", ja: "楽譜にリコーダー・サックスの運指図を付ける", ko: "악보에 리코더·색소폰 운지표 넣기" },
     en: {
       lead: "Take a photo of sheet music, and a fingering chart appears under every note, for soprano and alto recorder and for alto and tenor saxophone. Piano and vocal music can be rewritten for the saxophone.",
       points: ["Baroque and German recorder", "Print on A4, save or share as images", "Read in your browser, no upload"],
@@ -428,6 +433,7 @@ export const APPS = [
     slug: "noteflash",
     name: "Note Flash",
     tags: ["sheet", "notenames", "game"],
+    more: { en: "A game for reading notes on the staff", ja: "五線譜の音符を読むゲーム", ko: "오선보의 음표를 읽는 게임", koPage: true },
     en: {
       lead: "A note reading game: a note or a chord appears on the staff, and you press the right piano key before time runs out. Ten small steps from the notes around middle C to the bass clef, key signatures and the grand staff.",
       points: ["10 levels, chords, and a HARD mode", "Shows the notes you miss most", "Phones and computers, no sign-up"],
@@ -443,6 +449,7 @@ export const APPS = [
     slug: "notechain",
     name: "Note Chain",
     tags: ["notenames", "game"],
+    more: { en: "A puzzle of linking notes in scale order", ja: "ドレミの順につなげる音楽パズル", ko: "계이름 순서로 잇는 음악 퍼즐" },
     en: {
       lead: "A music puzzle game: trace neighbouring note tiles in scale order (C D E or Do Re Mi, up or down) to clear them, against a 60-second clock. Pick any of the 15 major keys and beat your best score; on harder levels, fake notes without the key's sharp or flat are mixed in.",
       points: ["15 major keys, 3 difficulties", "See and hear each key's scale", "Phones and computers, no sign-up"],
@@ -458,6 +465,7 @@ export const APPS = [
     slug: "partpracticeplayer",
     name: "Part Practice Player",
     tags: ["sheet", "choir", "singing", "key"],
+    more: { en: "Practice your choir part from the score", ja: "合唱の楽譜で自分のパートを練習", ko: "합창 악보로 내 파트 연습하기" },
     en: {
       lead: "Choir part practice: photograph a choral score, choose your part, and hear it louder than the others — or alone, or everything but yours. Two voices on one staff are split, and the piano becomes the accompaniment.",
       points: ["Mine louder / only / all but mine", "Slow it down, loop measures, transpose", "Phones and computers; MP3 for your choir"],
@@ -473,6 +481,7 @@ export const APPS = [
     slug: "sheetmusicharmonizer",
     name: "Sheet Music Harmonizer",
     tags: ["sheet", "harmony", "chords", "key"],
+    more: { en: "Add a harmony to a melody on sheet music", ja: "楽譜のメロディにハモリを付ける", ko: "악보의 멜로디에 화음 넣기" },
     en: {
       lead: "Add harmony to sheet music: take a photo of a score, and the app finds the melody, works out the chords, and writes a harmony part a 3rd above, a 3rd below, or a 6th below. Change the chords, transpose, play, and save it as MusicXML, MIDI, MP3, or PDF.",
       points: ["Harmony a 3rd above, a 3rd below, or a 6th below", "Chords from the score, the piano, or the melody; editable", "Read in your browser, no upload"],
@@ -488,6 +497,7 @@ export const APPS = [
     slug: "vocalharmonymaker",
     name: "Vocal Harmony Maker",
     tags: ["audio", "harmony", "singing", "key"],
+    more: { en: "Add a harmony to the vocals of a song", ja: "曲のボーカルにハモリを付ける", ko: "노래의 보컬에 화음 넣기" },
     en: {
       lead: "Add a harmony to the vocals of a song. AI separates the vocals in your browser, the app finds the chords, and adds a harmony a 3rd or a 5th above or below, sung in the singer's own voice, with a guide tone to practice along.",
       points: ["Upper / lower, 3rd / 5th", "Edit the chords, change the key", "Audio and video files; MP3 save"],
@@ -503,6 +513,7 @@ export const APPS = [
     slug: "karaoketrainer",
     name: "Karaoke Trainer",
     tags: ["audio", "singing", "key", "recording"],
+    more: { en: "Sing along and check your pitch", ja: "歌って自分の音程をチェック", ko: "노래하며 내 음정 확인하기" },
     en: {
       lead: "Load a song you have and turn the vocals down with AI. When you sing, your pitch is drawn over the original melody, so you can see at a glance where you went sharp or flat. It can also measure your comfortable vocal range, and change the key.",
       points: ["Vocal 0–100%", "Listen back to your take with the song", "Key suggestion for your range (optional)"],
@@ -518,6 +529,7 @@ export const APPS = [
     slug: "vocalladder",
     name: "Vocal Ladder",
     tags: ["singing", "choir"],
+    more: { en: "Piano accompaniment for vocal warm-ups", ja: "発声練習のピアノ伴奏を自動で", ko: "발성 연습용 피아노 반주" },
     en: {
       lead: "A piano accompanist for vocal warm-ups: it plays an exercise such as Do-Re-Mi-Fa-Sol-Fa-Mi-Re-Do and moves it up a half step at a time, from the key you start on to the key you end on.",
       points: ["Built-in and your own patterns", "Practice sets that play straight through", "Share sets as a file"],
@@ -533,6 +545,7 @@ export const APPS = [
     slug: "looptrainer",
     name: "Loop Trainer",
     tags: ["audio", "ear", "key"],
+    more: { en: "Slow down a song and loop any section", ja: "曲のテンポを落としてループ練習", ko: "곡의 템포를 늦춰 반복 연습하기" },
     en: {
       lead: "Change the key and the tempo of a song you have freely, and loop any section. Slowing down keeps the pitch, so it is made for learning by ear.",
       points: ["50–150% speed, key ±6", "Loops snap to the detected beat", "Speeds up a little on every loop"],
@@ -548,6 +561,7 @@ export const APPS = [
     slug: "demotrackmaker",
     name: "Demo Track Maker",
     tags: ["songwriting", "chords", "guitar", "recording"],
+    more: { en: "Make a backing track from chords", ja: "コード進行から伴奏を作成", ko: "코드 진행으로 반주 만들기" },
     en: {
       lead: "Type a chord progression and get bass, piano and drums that vary like a real band, then record your voice or guitar on top to make a demo of your song. Effects, and export to WAV, MP3, MIDI or a project file.",
       points: ["Backing from chords, edit any note", "Record and line up takes", "WAV / MP3 / MIDI export"],
@@ -563,6 +577,7 @@ export const APPS = [
     slug: "chordtransposer",
     name: "Chord Transposer",
     tags: ["chords", "key", "guitar"],
+    more: { en: "Transpose a chord chart to any key", ja: "コード譜を好きなキーに移調", ko: "코드 악보를 원하는 키로 조옮김" },
     en: {
       lead: "Transpose chord charts by any number of semitones. Paste text, or open TXT, PDF, and image files with built-in OCR.",
       points: ["Sharps / flats notation switch", "Reads scanned PDFs and photos", "Preview, print, and save"],
@@ -578,6 +593,7 @@ export const APPS = [
     slug: "guitarchordfinder",
     name: "Guitar Chord Finder",
     tags: ["guitar", "chords"],
+    more: { en: "Find guitar chord shapes in any tuning", ja: "ギターコードの押さえ方を探す", ko: "기타 코드 잡는 법 찾기" },
     en: {
       lead: "Chord shapes for DADGAD, Open G, Drop D, and any custom tuning, in low, middle, and high positions.",
       points: ["Tap a shape to hear it", "Name a chord from the frets", "Custom tunings"],
@@ -593,6 +609,7 @@ export const APPS = [
     slug: "setlistmetronome",
     name: "Setlist Metronome",
     tags: ["band", "live"],
+    more: { en: "A metronome that remembers each song’s tempo", ja: "曲ごとのテンポを覚えるメトロノーム", ko: "곡마다 템포를 기억하는 메트로놈" },
     en: {
       lead: "A metronome that remembers the tempo, time signature, rhythm, and sound of every song in your setlist.",
       points: ["Switch songs with one tap", "8ths, 16ths, triplets, shuffle", "Accents and five sounds"],
