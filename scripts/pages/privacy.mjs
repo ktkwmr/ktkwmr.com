@@ -16,8 +16,8 @@ const GOOGLE_PARTNERS = "https://policies.google.com/technologies/partner-sites"
 const ADS = "https://policies.google.com/technologies/ads";
 
 const W = {
-  en: { camera: "Camera", storage: "Saved in your browser", send: "Extra information sent outside", events: "Recorded in Google Analytics, only if you agree", noAnalytics: "This app's own pages do not show the cookie banner, use Google Analytics, or show ads.", ads: "The app screen shows ads from Google AdSense (see section 4).", noAds: "This app does not show ads.", and: ", " },
-  ja: { camera: "カメラ", storage: "ブラウザに保存するデータ", send: "このアプリだけの外部への送信", events: "同意した場合に Google アナリティクスで記録すること", noAnalytics: "このアプリのページでは、Cookie のバナー・Google アナリティクス・広告を使いません。", ads: "アプリの画面に Google AdSense の広告を表示します（4. を参照）。", noAds: "このアプリに広告はありません。", and: "・" },
+  en: { camera: "Camera", storage: "Saved in your browser", send: "Extra information sent outside", events: "Recorded in Google Analytics, only if you agree", noAnalytics: "This app's own pages do not show the cookie banner, use Google Analytics, or show ads.", ads: "The app screen may show ads from Google AdSense (see section 4).", noAds: "This app does not show ads.", and: ", " },
+  ja: { camera: "カメラ", storage: "ブラウザに保存するデータ", send: "このアプリだけの外部への送信", events: "同意した場合に Google アナリティクスで記録すること", noAnalytics: "このアプリのページでは、Cookie のバナー・Google アナリティクス・広告を使いません。", ads: "アプリの画面に Google AdSense の広告を表示することがあります（4. を参照）。", noAds: "このアプリに広告はありません。", and: "・" },
 };
 const adApps = (lang) => APPS.filter((a) => NOTES[a.slug].ads).map((a) => escapeHtml(a.name)).join(W[lang].and);
 const ul = (items) => `<ul>\n${items.map((x) => `  <li>${x}</li>`).join("\n")}\n</ul>`;
@@ -71,7 +71,7 @@ const T = {
   <li><b>A random ID for Google Analytics</b>, only if you choose “Accept all”, to count returning visits. It does not contain your name or other personal details.</li>
 </ul>
 <p>You can change your choice at any time from “Cookie settings” at the bottom of each page. That choice is for analytics.</p>
-<p id="ads"><b>Advertising:</b> the app screens of ${adApps("en")} (not the guides or other pages) show ads from <b>Google AdSense</b>, and Google and its partners set cookies for them. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a>, or opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a>. See also <a href="${ADS}" rel="noopener">how Google uses cookies in advertising</a>. In the EEA, the UK, and Switzerland, Google's consent message asks for your choice before personalized ads are shown. Your sheet music is never sent to ad vendors.</p>
+<p id="ads"><b>Advertising:</b> the app screens of ${adApps("en")} (not the guides or other pages) load code from <b>Google AdSense</b> and may show ads. Google and its partners may set cookies for this. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="noopener">Google's Ads Settings</a>, or opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a>. See also <a href="${ADS}" rel="noopener">how Google uses cookies in advertising</a>. In the EEA, the UK, and Switzerland, Google's consent message asks for your choice before personalized ads are shown. Your sheet music is never sent to ad vendors.</p>
 
 <h2 id="analytics">5. Analytics</h2>
 <p>Page views are counted with <b>Cloudflare Web Analytics</b>, without cookies and without tracking visitors across sites.</p>
@@ -87,7 +87,7 @@ ${eachApp("en")}
 
 <h2 id="changes">8. Changes</h2>
 <p>We may update this policy when the site changes. The updated policy applies from the time it is posted here.</p>
-<p>Effective: November 28, 2026 (last updated: December 26, 2026)</p>
+<p>Effective: November 28, 2026 (last updated: December 30, 2026)</p>
 `,
   },
   ja: {
@@ -127,7 +127,7 @@ ${eachApp("en")}
   <li><b>Google アナリティクス用のランダムな ID：</b>「すべて同意」を選んだ場合のみ。再訪を数えるためのもので、氏名などの個人の情報は含みません。</li>
 </ul>
 <p>選択は、各ページの下にある「Cookie の設定」からいつでも変えられます。この選択はアクセス解析についてのものです。</p>
-<p id="ads"><b>広告：</b>${adApps("ja")} のアプリの画面（ガイドなどのページを除く）に <b>Google AdSense</b> の広告を表示し、Google とそのパートナーが広告用の Cookie を保存します。Google などの第三者配信事業者は Cookie を使用して、ユーザーが本サイトやほかのサイトに過去にアクセスした際の情報に基づいて広告を配信します。Google が広告 Cookie を使用することにより、Google やそのパートナーは、本サイトやインターネット上のほかのサイトへのアクセス情報に基づいて、適切な広告を表示できます。パーソナライズ広告は <a href="https://adssettings.google.com/" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a> で、第三者配信事業者による Cookie のパーソナライズ広告への使用を無効にできます。<a href="${ADS}" rel="noopener">Google による広告での Cookie の使用</a>もご覧ください。EEA・英国・スイスでは、パーソナライズ広告を表示する前に Google の同意メッセージで選択を求めます。楽譜の内容が広告配信事業者に送られることはありません。</p>
+<p id="ads"><b>広告：</b>${adApps("ja")} のアプリの画面（ガイドなどのページを除く）では、<b>Google AdSense</b> のコードを読み込み、広告を表示することがあります。これに伴い、Google とそのパートナーが広告用の Cookie を保存することがあります。Google などの第三者配信事業者は Cookie を使用して、ユーザーが本サイトやほかのサイトに過去にアクセスした際の情報に基づいて広告を配信します。Google が広告 Cookie を使用することにより、Google やそのパートナーは、本サイトやインターネット上のほかのサイトへのアクセス情報に基づいて、適切な広告を表示できます。パーソナライズ広告は <a href="https://adssettings.google.com/" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a> で、第三者配信事業者による Cookie のパーソナライズ広告への使用を無効にできます。<a href="${ADS}" rel="noopener">Google による広告での Cookie の使用</a>もご覧ください。EEA・英国・スイスでは、パーソナライズ広告を表示する前に Google の同意メッセージで選択を求めます。楽譜の内容が広告配信事業者に送られることはありません。</p>
 
 <h2 id="analytics">5. アクセス解析</h2>
 <p>ページの閲覧数は <b>Cloudflare Web Analytics</b> で、Cookie を使わず、サイトをまたいだ追跡もせずに数えています。</p>
@@ -143,7 +143,7 @@ ${eachApp("ja")}
 
 <h2 id="changes">8. 改定</h2>
 <p>サイトの変更に合わせて、本ポリシーを改定することがあります。改定後のポリシーは、このページに掲載した時点から適用されます。</p>
-<p>制定日：2026 年 11 月 28 日（最終改定日：2026 年 12 月 26 日）</p>
+<p>制定日：2026 年 11 月 28 日（最終改定日：2026 年 12 月 30 日）</p>
 `,
   },
 };
